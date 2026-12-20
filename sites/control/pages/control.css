@@ -1,18 +1,19 @@
 /* The control site, on top of style.css (the look of the main site) */
+html{scrollbar-gutter:stable}
 body{font-size:16px}
-.wrap{max-width:1180px;margin:0 auto;padding:28px clamp(16px,4vw,40px) 60px}
+.wrap{max-width:1320px;margin:0 auto;padding:28px clamp(16px,4vw,40px) 60px}
 .head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .head img{width:44px;height:44px}
-.head h1{font-size:28px;margin:0;flex:1}
+.head h1{font-size:28px;margin:0;flex:1;white-space:nowrap}
 .who{color:var(--dim);font-size:14px}
 [hidden]{display:none!important}
 button,select,input,textarea{font:inherit}
 button{border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 16px;cursor:pointer;transition:background .15s,transform .15s}
 button:hover{background:var(--hover)}
 button:active{transform:scale(.97)}
-button.red,.tabs button.on{background:var(--red);border-color:var(--red);color:#fff}
+button.red,.tabs button.on,.menu button.on{background:var(--red);border-color:var(--red);color:#fff}
 button.red{font-weight:600}
-button.red:hover,.tabs button.on:hover{background:var(--red2)}
+button.red:hover,.tabs button.on:hover,.menu button.on:hover{background:var(--red2)}
 button.bad{color:var(--red)}
 button.small{padding:4px 10px;font-size:13px}
 button:disabled{opacity:.5;cursor:default}
@@ -24,6 +25,14 @@ section{padding:0}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:26px 0 18px}
 section .tabs{margin:0 0 10px}
 .tabs>span.grow{min-width:0}
+/* the menu on the right, the page beside it */
+#panel{display:grid;grid-template-columns:216px minmax(0,1fr);gap:24px;align-items:start;margin-top:26px}
+.side{position:sticky;top:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}
+.side,.menu{display:flex;flex-direction:column;gap:4px}
+.side button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:8px 14px;border-color:transparent;background:transparent;text-align:start;white-space:nowrap}
+.side button:hover{background:var(--hover)}
+.side svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.side button.red,.menu button.on{font-weight:600}
 .note{color:var(--dim);margin:30px 0;text-align:center}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
 .box h2{font-size:18px;margin:0 0 14px}
@@ -71,6 +80,7 @@ code{display:inline-block;background:var(--panel2);padding:2px 8px;border-radius
 .acts{display:flex;gap:6px;flex-wrap:wrap}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
 .row+.row,.sub+.row,img+.row{margin-top:12px}
+.row input:not([type=checkbox]),.row select{min-height:44px}
 .row.gap{margin-bottom:14px}
 .row label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--dim)}
 .row label.inline{flex-direction:row;align-items:center;gap:6px;min-height:44px}
@@ -79,10 +89,8 @@ code{display:inline-block;background:var(--panel2);padding:2px 8px;border-radius
 .price:last-child{border-bottom:0}
 .price .amt{font-size:22px;font-weight:700;direction:ltr;unicode-bidi:isolate;text-align:right}
 .price input{width:120px;direction:ltr}
+.price .dim{text-align:right}
 .report{white-space:pre-wrap;margin:8px 0}
-.box details{border:0;padding:8px 0 0}
-.box details summary{font-size:14px;font-weight:400;color:var(--dim);justify-content:flex-start}
-.box pre{white-space:pre-wrap;max-height:260px;overflow:auto;text-align:left}
 #aPrev{display:block;max-width:min(420px,100%);max-height:320px;margin:14px 0;border-radius:10px}
 /* the library */
 .bulk{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
@@ -97,6 +105,7 @@ label.pick{display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--di
 .name:hover,.name:focus{border-color:var(--line);background:var(--panel2)}
 .meta{color:var(--dim);font-size:13px;padding:0 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .sound .warn{font-size:13px;padding:0 8px}
+@media (max-width:860px){#panel{grid-template-columns:minmax(0,1fr);gap:16px}.side{position:static;flex-direction:row;overflow-x:auto}.menu{flex-direction:row}.side button{width:auto}}
 @media (max-width:640px){.head h1{font-size:22px}.price{grid-template-columns:1fr}.sound{grid-template-columns:auto auto auto 1fr}.sound .acts{grid-column:1/-1}}
 
 /* the state of the start window, beside its button */

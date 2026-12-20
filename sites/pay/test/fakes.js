@@ -79,6 +79,7 @@ global.fetch = async (url, o) => {
   if (u.host === 'sandbox-api.paddle.com') {
     const body = o && o.body ? JSON.parse(o.body) : null;
     if (u.pathname !== '/ips') calls.push({ method, path: u.pathname, body });
+    if (net.notApproved && method === 'POST' && u.pathname === '/transactions') return answer(400, { error: { type: 'request_error', code: 'transaction_checkout_url_domain_is_not_approved' } });
     return answer(200, paddleAnswer(method, u, body));
   }
   throw new Error('a request to ' + u.host + ' that no test expects');

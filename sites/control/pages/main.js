@@ -21,26 +21,27 @@ if (!KEY || !PROJECT || !API) {
     return j;
   }
 
-  // ---------- tabs ----------
+  // ---------- the menu ----------
   const loaders = Object.assign(owner(call), { lib: library(db) }); let tab = "lib";
   const tabs = [...document.querySelectorAll("#tabs button[data-t]")];
   function open(t) {
     tab = t;
     for (const b of tabs) { b.classList.toggle("on", b.dataset.t === t); b.setAttribute("aria-selected", b.dataset.t === t); b.tabIndex = b.dataset.t === t ? 0 : -1; }
     document.querySelectorAll("section[data-p]").forEach((s) => { s.hidden = s.dataset.p !== t; });
+    $("t-" + t).scrollIntoView({ block: "nearest", inline: "nearest" }); // on a phone the menu is a row that scrolls
     loaders[t]();
   }
   for (const b of tabs) {
     b.onclick = () => open(b.dataset.t);
-    b.onkeydown = (e) => { // the arrows move between the tabs, as in every tab row; the page reads from right to left
-      const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (!d) return; const on = tabs.filter((x) => !x.hidden), n = on[(on.indexOf(b) + d + on.length) % on.length]; n.focus(); open(n.dataset.t);
+    b.onkeydown = (e) => { // the arrows move in the menu: up and down beside the page, left and right when it is a row (the page reads from right to left)
+      const d = { ArrowDown: 1, ArrowLeft: 1, ArrowUp: -1, ArrowRight: -1 }[e.key]; if (!d) return; e.preventDefault(); const on = tabs.filter((x) => !x.hidden), n = on[(on.indexOf(b) + d + on.length) % on.length]; n.focus(); open(n.dataset.t);
     };
   }
   $("again").onclick = () => loaders[tab]();
 
   // ---------- the PIN ----------
   let hasPin = true;
-  function pinFace() { $("pinBtn").textContent = hasPin ? "تغيير PIN" : "اختيار PIN"; $("pinBtn").classList.toggle("red", !hasPin); }
+  function pinFace() { $("pinText").textContent = hasPin ? "تغيير PIN" : "اختيار PIN"; $("pinBtn").classList.toggle("red", !hasPin); }
   async function choosePin() {
     let pin; if (hasPin) { pin = await ask("تغيير PIN لوحة التحكم.\nاكتب PIN الحالي:", "PIN الحالي"); if (!pin) return; }
     const a = await ask((hasPin ? "" : "اختر PIN للوحة التحكم. يُطلب منك قبل كل تغيير: سعر أو كود أو إلغاء اشتراك.\n") + "اكتب PIN الجديد (من 4 إلى 8 أرقام):", "PIN الجديد"); if (!a) return;
@@ -60,7 +61,7 @@ if (!KEY || !PROJECT || !API) {
   let turn = 0;
   onAuthStateChanged(auth, async (user) => {
     const mine = ++turn, m = $("gateMsg");
-    $("out").hidden = !user; $("who").textContent = user ? user.email || user.displayName || "" : "";
+    $("out").hidden = !user; $("again").hidden = true; $("who").textContent = user ? user.email || user.displayName || "" : "";
     $("panel").hidden = true; $("gate").hidden = false; $("in").hidden = !!user; m.textContent = user ? "لحظة…" : "";
     if (!user) return;
     let who; try { who = await getDoc(doc(db, "admins", user.uid)); } catch (e) { if (mine === turn) m.textContent = "تعذّر الوصول إلى Firebase: " + e.message; return; }
@@ -71,7 +72,7 @@ if (!KEY || !PROJECT || !API) {
     }
     const boss = who.data().pro === true; m.textContent = "";
     for (const b of tabs) b.hidden = !boss && b.dataset.t !== "lib"; $("pinBtn").hidden = !boss;
-    $("gate").hidden = true; $("panel").hidden = false; open(boss ? "over" : "lib");
+    $("gate").hidden = true; $("panel").hidden = $("again").hidden = false; open(boss ? "over" : "lib");
     if (boss) try { hasPin = (await call("/admin/me")).pin; pinFace(); if (!hasPin && mine === turn) choosePin(); } catch (e) { toast(why(e)); }
   });
 }

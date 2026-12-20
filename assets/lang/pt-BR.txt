@@ -822,10 +822,9 @@ Pro {0}. ينتهي في {1} ولن يتجدد.	Pro {0}. Termina em {1} sem reno
 هذا الملف قيد التسجيل الآن	Este arquivo está sendo gravado
 المقطع أقصر من 3 ثوانٍ	O vídeo tem menos de 3 segundos
 أبلغ عن مشكلة	Relatar um problema
-مشكلة؟	Algum problema?
 اكتب ما حدث، وما كنت تفعله وقتها:	Conte o que aconteceu e o que você estava fazendo:
 إيميلك للرد (اختياري)	Seu e-mail para resposta (opcional)
-أرفق سجل البرنامج ليساعدنا	Anexar o registro do app para ajudar
+الدفع غير متاح الآن، وسيُفتح قريبًا. لم يُخصم منك شيء.	O pagamento ainda não está disponível. Ele abrirá em breve, e nada foi cobrado.
 إرسال	Enviar
 جارٍ الإرسال…	Enviando…
 اكتب المشكلة أولًا.	Escreva o problema primeiro.

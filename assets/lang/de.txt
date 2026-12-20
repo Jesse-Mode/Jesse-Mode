@@ -822,10 +822,9 @@ Pro {0}. ينتهي في {1} ولن يتجدد.	Pro {0}. Endet am {1} ohne Verl�
 هذا الملف قيد التسجيل الآن	Diese Datei wird gerade aufgenommen
 المقطع أقصر من 3 ثوانٍ	Das Video ist kürzer als 3 Sekunden
 أبلغ عن مشكلة	Problem melden
-مشكلة؟	Ein Problem?
 اكتب ما حدث، وما كنت تفعله وقتها:	Schreib, was passiert ist und was du gerade getan hast:
 إيميلك للرد (اختياري)	Deine E-Mail für eine Antwort (optional)
-أرفق سجل البرنامج ليساعدنا	App-Protokoll anhängen, um zu helfen
+الدفع غير متاح الآن، وسيُفتح قريبًا. لم يُخصم منك شيء.	Die Zahlung ist noch nicht freigeschaltet. Sie startet bald, und dir wurde nichts berechnet.
 إرسال	Senden
 جارٍ الإرسال…	Wird gesendet…
 اكتب المشكلة أولًا.	Beschreibe zuerst das Problem.

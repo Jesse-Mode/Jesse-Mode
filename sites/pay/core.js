@@ -164,7 +164,9 @@ const paddleHeaders = () => ({ Authorization: 'Bearer ' + PADDLE_API_KEY.value()
 async function paddleRaw(method, url, body) {
   const r = await fetch(url, { method, headers: paddleHeaders(), body: body ? JSON.stringify(body) : undefined });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) { console.error('paddle', method, url, r.status, JSON.stringify(j.error || j)); if (j.error && j.error.code === 'discount_code_conflict') throw new Fail('code_taken', 409); throw new Fail('payment', 502); }
+  if (!r.ok) { console.error('paddle', method, url, r.status, JSON.stringify(j.error || j)); if (j.error && j.error.code === 'discount_code_conflict') throw new Fail('code_taken', 409);
+    if (j.error && j.error.code === 'transaction_checkout_url_domain_is_not_approved') throw new Fail('pay_soon', 503); // Paddle has not approved the payment page yet (Paddle > Checkout > Website approval)
+    throw new Fail('payment', 502); }
   return j;
 }
 async function paddle(method, path, body) { return (await paddleRaw(method, PADDLE + path, body)).data; }
@@ -328,7 +330,7 @@ async function mail(m) {
 
 // A report is kept even when its email fails
 async function mailReport(r) {
-  const text = r.text + '\n\n---\nEmail: ' + (r.email || '-') + '\nVersion: ' + r.version + '\nWindows: ' + r.os + '\nDevice: ' + r.device + '\nTime: ' + new Date(r.at).toISOString() + (r.log ? '\n\n--- log ---\n' + r.log : '');
+  const text = r.text + '\n\n---\nEmail: ' + (r.email || '-') + '\nVersion: ' + r.version + '\nWindows: ' + r.os + '\nDevice: ' + r.device + '\nTime: ' + new Date(r.at).toISOString();
   const m = { subject: 'Jesse Mode report ' + r.version + ': ' + r.text.slice(0, 60).replace(/\s+/g, ' '), text };
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email)) m.reply_to = r.email;
   return mail(m);
@@ -346,7 +348,7 @@ const routes = {
     const day = new Date().toISOString().slice(0, 10), use = db.collection('reportUse').doc(b.device + '_' + day), n = ((await use.get()).data() || {}).n || 0;
     if (n >= 10) throw new Fail('limit', 429);
     await use.set({ n: n + 1, day });
-    const r = { at: Date.now(), device: b.device, text, email: String(b.email || '').trim().slice(0, 200), version: String(b.version || '').slice(0, 40), os: String(b.os || '').slice(0, 120), log: String(b.log || '').slice(-20000), mailed: false, done: false };
+    const r = { at: Date.now(), device: b.device, text, email: String(b.email || '').trim().slice(0, 200), version: String(b.version || '').slice(0, 40), os: String(b.os || '').slice(0, 120), mailed: false, done: false };
     const ref = await db.collection('reports').add(r);
     if (await mailReport(r)) await ref.update({ mailed: true });
     return { ok: true };
@@ -787,7 +789,7 @@ const adminRoutes = {
   },
   async '/admin/reports'() {
     const r = await db.collection('reports').orderBy('at', 'desc').limit(100).get();
-    return { reports: r.docs.map((x) => Object.assign({ id: x.id }, x.data())) };
+    return { mail: !!String(process.env.RESEND_API_KEY || '').trim(), reports: r.docs.map((x) => { const d = Object.assign({ id: x.id }, x.data()); delete d.log; return d; }) }; // reports of 1.0.1 and older had the app's log
   },
   async '/admin/report/done'(b, who) {
     const id = String(b.id || ''); if (!/^[A-Za-z0-9]{1,40}$/.test(id)) throw new Fail('id');

@@ -115,20 +115,6 @@
             <CheckBox x:Name="CkGpu" Content="رسم الواجهة بكرت الشاشة: حركة أنعم، وذاكرة أكثر"/>
             <TextBlock Style="{StaticResource Sub}" Text="كل تغيير يُحفظ تلقائيًا ويبقى بعد إغلاق الجهاز." Margin="0,16,0,0"/>
             <TextBlock x:Name="LbAbout" Style="{StaticResource Sub}" Text="لا يتصل بالإنترنت إلا للبحث عن تحديثات، ولحفظ إعداداتك إذا سجّلت الدخول، ولمكتبة المجتمع واشتراك Pro، ولإعلانات JesseMode وبلاغات المشاكل التي ترسلها. الأيقونات: Fluent Emoji من Microsoft (رخصة MIT). إلغاء الضوضاء: RNNoise من Mozilla وXiph.Org (رخصة BSD)." Margin="0,6,0,0"/><Button x:Name="BtnLicense" Style="{StaticResource Flat}" Content="نص رخصة RNNoise" HorizontalAlignment="Left" Margin="-8,2,0,0"/>
-            <TextBlock Style="{StaticResource H2}" Text="مشكلة؟"/>
-            <Button x:Name="BtnReport" HorizontalAlignment="Left" MinWidth="160" Content="أبلغ عن مشكلة"/>
-            <TextBlock Style="{StaticResource H2}" Text="التحديثات"/>
-            <TextBlock x:Name="LbUpdate" Style="{StaticResource Sub}" Text="يبحث JesseMode عن تحديث عند كل تشغيل، ويسألك قبل أن يثبّته." Margin="0,0,0,8"/>
-            <Button x:Name="BtnUpdate" HorizontalAlignment="Left" Padding="16,8" Content="ابحث عن تحديث الآن"/>
-            <TextBlock Style="{StaticResource H2}" Text="الموقع الرئيسي"/>
-            <TextBlock Style="{StaticResource Sub}" Text="حمّل آخر إصدار من البرنامج، أو أرسل الرابط لأصحابك ليحمّلوه." Margin="0,0,0,8"/>
-            <Button x:Name="BtnSite" Style="{StaticResource Primary}" HorizontalAlignment="Left" Padding="16,8" AutomationProperties.Name="افتح الموقع الرئيسي"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE774;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Margin="0,0,8,0"/><TextBlock Text="افتح الموقع الرئيسي"/></StackPanel></Button>
-            <TextBlock Style="{StaticResource H2}" Text="الدعم"/>
-            <TextBlock Style="{StaticResource Sub}" Text="عندك سؤال أو مشكلة، أو تحتاج مساعدة في اشتراك Pro؟ راسلنا وسنرد عليك." Margin="0,0,0,8"/>
-            <StackPanel Orientation="Horizontal">
-              <Button x:Name="BtnMail" Style="{StaticResource Primary}" Padding="16,8" AutomationProperties.Name="راسل الدعم"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE715;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Margin="0,0,8,0"/><TextBlock Text="jessestudioapp@gmail.com" FlowDirection="LeftToRight"/></StackPanel></Button>
-              <Button x:Name="BtnCopyMail" Style="{StaticResource Flat}" Content="نسخ البريد" Margin="8,0,0,0"/>
-            </StackPanel>
           </StackPanel></ScrollViewer>
           <ScrollViewer x:Name="SetAudio" Grid.Row="1" Margin="-12,0,-12,0" VerticalScrollBarVisibility="Auto" Visibility="Collapsed"><jv:Open MaxWidth="680" Width="680" HorizontalAlignment="Left" Margin="12,4,12,20">
           <TextBlock Style="{StaticResource H2}" Text="المايك"/>
@@ -158,7 +144,22 @@
           </jv:Open></ScrollViewer>
           <ScrollViewer x:Name="SetKeys" Grid.Row="1" Margin="-12,0,-12,0" VerticalScrollBarVisibility="Auto" Visibility="Collapsed"><StackPanel MaxWidth="760" Width="760" HorizontalAlignment="Left" Margin="12,4,20,16">
             <StackPanel Orientation="Horizontal"><TextBlock Text="الاختصارات" FontWeight="SemiBold" VerticalAlignment="Center"/><ContentControl Style="{StaticResource Help}" ToolTip="تعمل الاختصارات حتى داخل الألعاب وعندما يكون البرنامج مصغّرًا."/></StackPanel><StackPanel x:Name="KeyList"/></StackPanel></ScrollViewer>
-          <ScrollViewer x:Name="SetAccount" Grid.Row="1" Margin="-12,0,-12,0" VerticalScrollBarVisibility="Auto" Visibility="Collapsed"><StackPanel x:Name="AccBody" MaxWidth="680" Width="680" HorizontalAlignment="Left" Margin="12,4,12,20"/></ScrollViewer>
+          <ScrollViewer x:Name="SetAccount" Grid.Row="1" Margin="-12,0,-12,0" VerticalScrollBarVisibility="Auto" Visibility="Collapsed"><StackPanel MaxWidth="680" Width="680" HorizontalAlignment="Left" Margin="12,4,12,20">
+            <StackPanel x:Name="AccBody"/>
+            <TextBlock Style="{StaticResource H2}" Text="التحديثات"/>
+            <TextBlock x:Name="LbUpdate" Style="{StaticResource Sub}" Text="يبحث JesseMode عن تحديث عند كل تشغيل، ويسألك قبل أن يثبّته." Margin="0,0,0,8"/>
+            <Button x:Name="BtnUpdate" HorizontalAlignment="Left" Padding="16,8" Content="ابحث عن تحديث الآن"/>
+            <TextBlock Style="{StaticResource H2}" Text="الموقع الرئيسي"/>
+            <TextBlock Style="{StaticResource Sub}" Text="حمّل آخر إصدار من البرنامج، أو أرسل الرابط لأصحابك ليحمّلوه." Margin="0,0,0,8"/>
+            <Button x:Name="BtnSite" Style="{StaticResource Primary}" HorizontalAlignment="Left" Padding="16,8" AutomationProperties.Name="افتح الموقع الرئيسي"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE774;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Margin="0,0,8,0"/><TextBlock Text="افتح الموقع الرئيسي"/></StackPanel></Button>
+            <TextBlock Style="{StaticResource H2}" Text="الدعم"/>
+            <TextBlock Style="{StaticResource Sub}" Text="عندك سؤال أو مشكلة، أو تحتاج مساعدة في اشتراك Pro؟ راسلنا وسنرد عليك." Margin="0,0,0,8"/>
+            <StackPanel Orientation="Horizontal">
+              <Button x:Name="BtnMail" Style="{StaticResource Primary}" Padding="16,8" AutomationProperties.Name="راسل الدعم"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE715;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Margin="0,0,8,0"/><TextBlock Text="jessestudioapp@gmail.com" FlowDirection="LeftToRight"/></StackPanel></Button>
+              <Button x:Name="BtnCopyMail" Style="{StaticResource Flat}" Content="نسخ البريد" Margin="8,0,0,0"/>
+            </StackPanel>
+            <Button x:Name="BtnReport" HorizontalAlignment="Left" Margin="0,12,0,0" MinWidth="160" Content="أبلغ عن مشكلة"/>
+          </StackPanel></ScrollViewer>
         </Grid>
       </Grid>
 

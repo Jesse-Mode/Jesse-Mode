@@ -404,10 +404,8 @@ namespace JesseMode
             }
             // problem reports and the start announcement: the parts that need no server
             {
-                var lp = Path.Combine(Path.GetTempPath(), "jesse-log-test.txt"); File.WriteAllText(lp, new string('a', 100) + "END");
-                Ok(Support.LogTail(lp, 10) == "aaaaaaaEND" && Support.LogTail(lp + "x", 10) == "" && Support.LogTail(lp, 1000).Length == 103, "report log tail");
-                var rb = Support.ReportBody("dev1", "قال \"مرحبا\"\nسطر", "", "4.3.5", "Windows 11", "");
-                Ok(rb.Contains("\"text\":\"قال \\\"مرحبا\\\"\\u000aسطر\"") && rb.Contains("\"device\":\"dev1\"") && rb.Contains("\"version\":\"4.3.5\""), "report body is JSON");
+                var rb = Support.ReportBody("dev1", "قال \"مرحبا\"\nسطر", "", "4.3.5", "Windows 11");
+                Ok(rb.Contains("\"text\":\"قال \\\"مرحبا\\\"\\u000aسطر\"") && rb.Contains("\"device\":\"dev1\"") && rb.Contains("\"version\":\"4.3.5\"") && !rb.Contains("\"log\""), "report body is JSON");
                 var px = new System.Windows.Media.Imaging.WriteableBitmap(1, 1, 96, 96, System.Windows.Media.PixelFormats.Bgr32, null);
                 var enc = new System.Windows.Media.Imaging.JpegBitmapEncoder(); enc.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(px)); var ms = new MemoryStream(); enc.Save(ms);
                 var good = Support.Image("data:image/jpeg;base64," + Convert.ToBase64String(ms.ToArray()));

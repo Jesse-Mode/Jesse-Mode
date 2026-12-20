@@ -24,21 +24,20 @@ namespace JesseMode
             p.Children.Add(text);
             p.Children.Add(new TextBlock { Style = S("Sub"), Text = L.T("إيميلك للرد (اختياري)"), Margin = new Thickness(0, 12, 0, 6) });
             var mail = new TextBox { MaxLength = 200, FlowDirection = FlowDirection.LeftToRight, Text = acc.Email ?? "" }; p.Children.Add(mail);
-            var log = new CheckBox { Content = L.T("أرفق سجل البرنامج ليساعدنا"), IsChecked = true, Margin = new Thickness(0, 12, 0, 0) }; p.Children.Add(log);
             var say = new TextBlock { Style = S("Sub"), TextWrapping = TextWrapping.Wrap, Foreground = B("RedHi"), Margin = new Thickness(0, 10, 0, 0), Visibility = Visibility.Collapsed }; p.Children.Add(say);
             p.Children.Add(new TextBlock { Text = "", Margin = new Thickness(0, 0, 0, 14) });
             Button send = null; bool busy = false;
             Buttons(p, L.T("إرسال"), delegate
             {
                 if (busy) return;
-                string t = text.Text.Trim(), m = mail.Text.Trim(); bool withLog = log.IsChecked == true;
+                string t = text.Text.Trim(), m = mail.Text.Trim();
                 if (t.Length == 0) { say.Text = L.T("اكتب المشكلة أولًا."); say.Visibility = Visibility.Visible; text.Focus(); return; }
                 busy = true; send.Content = L.T("جارٍ الإرسال…"); say.Visibility = Visibility.Collapsed;
                 string version = Updater.Text(Updater.Current);
                 Task.Run(delegate
                 {
                     string err = null;
-                    try { global::JesseMode.Support.Report(t, m, withLog, version); }
+                    try { global::JesseMode.Support.Report(t, m, version); }
                     catch (ProException e) { err = e.Code == "limit" ? L.T("وصلنا عدد كبير من بلاغاتك اليوم، حاول غدًا.") : L.T("تعذّر الإرسال، حاول مرة أخرى."); }
                     catch (Exception) { err = L.T("تعذّر الإرسال، حاول مرة أخرى."); }
                     Ui(delegate

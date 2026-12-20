@@ -1,6 +1,6 @@
 // Payment scenarios: signed Paddle events go into the real server
 'use strict';
-const { core, data, calls, mails, ok, post, webhook, run, session } = require('./fakes.js'), cfg = require('../config.js'), { isPro } = core._test;
+const { core, data, calls, mails, net, ok, post, webhook, run, session } = require('./fakes.js'), cfg = require('../config.js'), { isPro } = core._test;
 const send = async (type, d) => { const r = await webhook(type, d); if (r.status !== 200) throw new Error(type + ' answered ' + r.status); };
 const iso = (days) => new Date(Date.now() + days * 86400000).toISOString();
 const txn = (id, uid, plan, total) => ({ id, customer_id: 'ctm_x', currency_code: 'USD', billed_at: iso(0), custom_data: { uid }, items: [{ price: { id: cfg.prices[plan] } }], details: { totals: { grand_total: String(total) } } });
@@ -68,6 +68,8 @@ run(async () => {
   const device = 'a'.repeat(64), buy = (u, x) => post('/checkout', Object.assign({ session: session(u), plan: 'yearly', device }, x));
   const r = await buy('g_new'), made = calls.filter((x) => x.path === '/transactions' && x.body).pop().body;
   ok(r.status === 200 && r.body.url.startsWith('https://pay.example.com/checkout/?_ptxn=txn_') && made.items[0].price_id === 'pri_y' && made.custom_data.uid === 'g_new' && made.custom_data.app === 'jessemode', 'checkout: our page, our price, the signed-in account');
+  net.notApproved = true; const no = await buy('g_new'); net.notApproved = false;
+  ok(no.status === 503 && no.body.error === 'pay_soon', 'checkout: while Paddle has not approved the payment page, the app is told payment opens soon');
   // nobody pays before signing in with Google or Microsoft: a plan always has an account it can be got back with
   const sales = () => calls.filter((x) => x.path === '/transactions' && x.body).length, before = sales();
   const none = [await buy('', { session: undefined }), await buy('', { session: '' }), await buy('', { session: 'made.up' })];

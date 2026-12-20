@@ -222,7 +222,7 @@ Google يحفظ إعداداتك في حسابك. Microsoft وDiscord يُظهر
 جارٍ صنع المقطع…	A criar o clipe…
 هذا الملف قيد التسجيل الآن	Este ficheiro está a ser gravado
 اكتب ما حدث، وما كنت تفعله وقتها:	Conte o que aconteceu e o que você estava a fazer:
-أرفق سجل البرنامج ليساعدنا	Anexar o registo da aplicação para ajudar
+الدفع غير متاح الآن، وسيُفتح قريبًا. لم يُخصم منك شيء.	O pagamento ainda não está disponível. Abrirá em breve e nada lhe foi cobrado.
 جارٍ الإرسال…	A enviar…
 اضغط «اسمع نفسك» لتسمع صوتك الجديد (البس سماعة)	Clique em “Me ouvir” para ouvir a nova voz (coloque auscultadores)
 اضغط «إعداد» تحت المايك	Clique em “Definições” abaixo do microfone

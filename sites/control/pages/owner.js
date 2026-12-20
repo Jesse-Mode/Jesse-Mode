@@ -1,4 +1,4 @@
-// The tabs of the owner: money, subscribers, prices, codes, reports, the announcement and the log. All through the server.
+// The pages of the owner: money, subscribers, prices, codes, reports, the announcement and the log. All through the server.
 import { $, LOC, el, note, btn, table, toast, ask, why, money, toMinor, digits, day, when, endOf } from "./ui.js";
 
 const planName = { monthly: "شهري", yearly: "سنوي", lifetime: "مدى الحياة", gift: "هدية", free: "مجاني" };
@@ -161,12 +161,11 @@ export function owner(call) {
   function reports() {
     const box = $("reportsBody");
     return load(box, "/admin/reports", {}, (d) => {
-      const l = d.reports || []; if (!l.length) return box.replaceChildren(note("لا بلاغات بعد."));
+      $("noMail").hidden = d.mail !== false; const l = d.reports || []; if (!l.length) return box.replaceChildren(note("لا بلاغات بعد."));
       box.replaceChildren(...l.map((x) => {
         const c = el("div", "box" + (x.done ? " done" : ""));
         c.append(el("p", "sub", when(x.at) + " · " + (x.version || "—") + " · " + (x.os || "—") + (x.mailed ? "" : " · لم يُرسل بالإيميل")), el("p", "report", x.text));
         if (x.email) { const a = el("a", "ltr", x.email); a.href = "mailto:" + encodeURIComponent(x.email); c.append(a); }
-        if (x.log) { const det = el("details"); det.append(el("summary", "", "سجل البرنامج"), el("pre", "ltr", x.log)); c.append(det); }
         if (!x.done) { const r = el("div", "row"); r.append(btn("تم", "small", async () => { if (await change("تعليم هذا البلاغ «تم»؟", "/admin/report/done", { id: x.id }, "تم")) reports(); })); c.append(r); }
         return c;
       }));
@@ -210,5 +209,7 @@ export function owner(call) {
       box.replaceChildren(table(null, l.map((x) => { const tr = el("tr"); tr.append(el("td", "", when(x.at)), el("td", "", whatName[x.what] || x.what), el("td", "dim ltr", JSON.stringify(x.data)), el("td", "dim", x.by)); return tr; })));
     });
   }
-  return { over, users, prices, disc, gifts, reports, announce, log };
+  // prices, discount codes and gift codes share one page
+  const plans = () => { prices(); disc(); gifts(); };
+  return { over, users, plans, reports, announce, log };
 }

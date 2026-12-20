@@ -11,23 +11,15 @@ namespace JesseMode
         [DataContract] class OkR { [DataMember] public bool ok; }
         [DataContract] public class Ad { [DataMember] public bool on; [DataMember] public string img, text, id; [DataMember] public bool? offer; /* false: the Pro window does not open at start */ }
 
-        // The end of a text file (the newest lines of the log), or "" when there is none
-        public static string LogTail(string path, int max)
+        public static string ReportBody(string device, string text, string email, string version, string os)
         {
-            try { if (!File.Exists(path)) return ""; var s = File.ReadAllText(path); return s.Length <= max ? s : s.Substring(s.Length - max); }
-            catch (Exception) { return ""; }
-        }
-
-        public static string ReportBody(string device, string text, string email, string version, string os, string log)
-        {
-            return Pro.Body("device", device, "text", text, "email", email, "version", version, "os", os, "log", log);
+            return Pro.Body("device", device, "text", text, "email", email, "version", version, "os", os);
         }
 
         // Blocks: call from a worker thread. Throws ProException("limit") after 10 reports in a day, other exceptions when it could not send.
-        public static void Report(string text, string email, bool withLog, string version)
+        public static void Report(string text, string email, string version)
         {
-            string log = withLog ? LogTail(Path.Combine(Settings.Dir, "error.log"), 20000) : "";
-            Pro.Post<OkR>("/report", ReportBody(Pro.Device, text, email, version, Environment.OSVersion.VersionString, log));
+            Pro.Post<OkR>("/report", ReportBody(Pro.Device, text, email, version, Environment.OSVersion.VersionString));
         }
 
         // Blocks. What to show at start; null when the server can't be reached

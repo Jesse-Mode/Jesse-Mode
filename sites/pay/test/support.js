@@ -10,7 +10,7 @@ run(async () => {
   let r = await post('/report', { device: dev('a'), text: 'الصوت يتقطع', email: 'u@x.com', version: '1.0.0', os: 'Windows 11', log: 'boom' });
   const m = mails[0] || { body: {}, headers: {} };
   ok(r.status === 200 && r.body.ok && reports().length === 1 && reports()[0].mailed === true && reports()[0].done === false, 'report saved and mailed');
-  ok(JSON.stringify(m.body.to) === '["help@example.com"]' && m.body.text.includes('الصوت يتقطع') && m.body.text.includes('boom') && m.headers.Authorization === 'Bearer re_test' && m.body.reply_to === 'u@x.com', 'email goes to the developer with the report, and replies go to the user');
+  ok(JSON.stringify(m.body.to) === '["help@example.com"]' && m.body.text.includes('الصوت يتقطع') && !m.body.text.includes('boom') && !('log' in reports()[0]) && m.headers.Authorization === 'Bearer re_test' && m.body.reply_to === 'u@x.com', 'email goes to the developer with the report and without any log, and replies go to the user');
 
   net.mailFails = true;
   r = await post('/report', { device: dev('b'), text: 'x', version: '1.0.0', os: 'w' });
@@ -24,7 +24,7 @@ run(async () => {
 
   await post('/report', { device: dev('c'), text: 'y'.repeat(5000), email: 'e'.repeat(300), version: '1.0.0', os: 'w', log: 'l'.repeat(30000) });
   const big = reports().find((x) => x.text[0] === 'y');
-  ok(big && big.text.length === 2000 && big.log.length === 20000 && big.email.length === 200, 'report parts cut to size');
+  ok(big && big.text.length === 2000 && big.email.length === 200, 'report parts cut to size');
 
   const d = dev('d'); let last;
   for (let i = 0; i < 11; i++) last = await post('/report', { device: d, text: 'r' + i, version: '1.0.0', os: 'w' });
@@ -65,6 +65,8 @@ run(async () => {
 
   r = await post('/admin/reports', {}, true);
   const list = r.body.reports || [];
+  data['reports/old1'] = { at: 1, text: 'from 1.0.1', log: 'secret lines', done: false }; const old = (await post('/admin/reports', {}, true)).body;
+  ok(old.mail === true && old.reports.some((x) => x.text === 'from 1.0.1') && !JSON.stringify(old).includes('secret lines'), 'the dashboard knows that mail is on, and never gets the log of an old report');
   ok(r.status === 200 && list.length >= 5 && list.every((x, i) => !i || list[i - 1].at >= x.at) && list[0].id, 'admin reports list, newest first');
   const id = list[list.length - 1].id;
   r = await post('/admin/report/done', { id, pin: '7391' }, true);

@@ -2,13 +2,13 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>Jesse Mode - التحكم</title>
+<title>Jesse Mode Control</title>
 <link rel="icon" href="logo.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="control.css">
 <script src="theme.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="head"><img src="logo.png" alt=""><h1>التحكم في Jesse Mode</h1><span class="who" id="who"></span><button id="out" hidden>تسجيل الخروج</button></div>
+  <div class="head"><img src="logo.png" alt=""><h1>Jesse Mode Control</h1><span class="who" id="who"></span><button id="again" title="تحديث" aria-label="تحديث" hidden>↻</button><button id="out" hidden>تسجيل الخروج</button></div>
 
   <div class="box" id="gate">
     <p>هذه الصفحة لفريق Jesse Mode فقط: المشتركون والأسعار والأكواد لصاحب البرنامج، ومراجعة أصوات المكتبة للمراجعين.</p>
@@ -17,28 +17,28 @@
   </div>
 
   <div id="panel" hidden>
-    <div class="tabs" role="tablist" id="tabs">
-      <button role="tab" data-t="over">نظرة عامة</button>
-      <button role="tab" data-t="users">المشتركون</button>
-      <button role="tab" data-t="prices">الباقات والأسعار</button>
-      <button role="tab" data-t="disc">أكواد الخصم</button>
-      <button role="tab" data-t="gifts">أكواد الهدايا</button>
-      <button role="tab" data-t="lib">مكتبة الأصوات</button>
-      <button role="tab" data-t="reports">البلاغات</button>
-      <button role="tab" data-t="announce">الإعلان</button>
-      <button role="tab" data-t="log">السجل</button>
-      <span class="grow"></span>
-      <button id="pinBtn">تغيير PIN</button><button id="again" title="تحديث" aria-label="تحديث">↻</button>
+    <div class="side">
+      <div class="menu" role="tablist" aria-orientation="vertical" aria-label="أقسام اللوحة" id="tabs">
+        <button role="tab" id="t-over" aria-controls="p-over" data-t="over"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>الإحصائيات</button>
+        <button role="tab" id="t-users" aria-controls="p-users" data-t="users"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-4 3-6 6.5-6s5.9 2 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.6c1.7.9 2.7 2.7 3 5.4"/></svg>المشتركون</button>
+        <button role="tab" id="t-plans" aria-controls="p-plans" data-t="plans"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg>الباقات</button>
+        <button role="tab" id="t-lib" aria-controls="p-lib" data-t="lib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>المكتبة</button>
+        <button role="tab" id="t-announce" aria-controls="p-announce" data-t="announce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l9 5V5l-9 5zM20 9.5v5M8 14l1.5 6"/></svg>الإعلانات</button>
+        <button role="tab" id="t-log" aria-controls="p-log" data-t="log"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>السجل</button>
+        <button role="tab" id="t-reports" aria-controls="p-reports" data-t="reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20zM12 10v4M12 17v.1"/></svg>البلاغات</button>
+      </div>
+      <button id="pinBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="pinText">تغيير PIN</span></button>
     </div>
+    <div class="body">
 
     <!-- overview -->
-    <section data-p="over" hidden>
+    <section data-p="over" id="p-over" role="tabpanel" aria-labelledby="t-over" hidden>
       <div class="row gap"><label>المدة<select id="days"><option value="7">آخر 7 أيام</option><option value="30" selected>آخر 30 يومًا</option><option value="90">آخر 90 يومًا</option><option value="365">آخر سنة</option></select></label></div>
       <div id="overBody"></div>
     </section>
 
     <!-- subscribers -->
-    <section data-p="users" hidden>
+    <section data-p="users" id="p-users" role="tabpanel" aria-labelledby="t-users" hidden>
       <div class="row gap">
         <input id="find" class="grow" type="search" placeholder="ابحث بالـ User ID (JM-…) أو البريد أو رقم الحساب" aria-label="بحث">
         <button id="findBtn">بحث</button>
@@ -47,19 +47,17 @@
       <div class="box scroll" id="usersBody"></div>
     </section>
 
-    <!-- prices -->
-    <section data-p="prices" hidden>
+    <!-- the plans: prices, discount codes, gift codes -->
+    <section data-p="plans" id="p-plans" role="tabpanel" aria-labelledby="t-plans" hidden>
       <div class="box">
-        <h2>الباقات والأسعار</h2>
+        <h2>الأسعار</h2>
         <p class="sub">السعر الجديد يُطبَّق على المشتركين الجدد فقط. من اشترك قبل ذلك يبقى على سعره حتى يلغي. يظهر السعر الجديد في البرنامج والمواقع خلال ساعة.</p>
         <div id="pricesBody"></div>
       </div>
-    </section>
 
-    <!-- discount codes -->
-    <section data-p="disc" hidden>
+      <!-- discount codes -->
       <div class="box">
-        <h2>كود خصم جديد</h2>
+        <h2>أكواد الخصم</h2>
         <div class="row">
           <label>الكود<input id="dCode" class="ltr up" maxlength="32" placeholder="RAMADAN25"></label>
           <label>النوع<select id="dType"><option value="percentage">نسبة %</option><option value="flat">مبلغ ثابت</option></select></label>
@@ -79,12 +77,10 @@
         <p class="sub">يكتبه المستخدم في البرنامج قبل الدفع. بدون «يتكرر» يُخصم من أول دفعة فقط. الكود لـ Jesse Mode وحده، ولا يعمل مع منتجاتك الأخرى في Paddle.</p>
       </div>
       <div class="box scroll" id="discBody"></div>
-    </section>
 
-    <!-- gift codes -->
-    <section data-p="gifts" hidden>
+      <!-- gift codes -->
       <div class="box">
-        <h2>أكواد هدايا جديدة</h2>
+        <h2>أكواد الهدايا</h2>
         <div class="row">
           <label>المدة<select id="gDays"><option value="7">أسبوع</option><option value="30" selected>شهر</option><option value="90">3 أشهر</option><option value="365">سنة</option><option value="0">مدى الحياة</option></select></label>
           <label>كم كود<input id="gCount" class="w100" type="number" min="1" max="200" value="1"></label>
@@ -101,7 +97,7 @@
     </section>
 
     <!-- the community library -->
-    <section data-p="lib" hidden>
+    <section data-p="lib" id="p-lib" role="tabpanel" aria-labelledby="t-lib" hidden>
       <div class="tabs" role="group" aria-label="أي الأصوات">
         <button data-s="pending" class="on">بانتظار المراجعة<span class="count" id="nPending"></span></button>
         <button data-s="approved">في المكتبة<span class="count" id="nApproved"></span></button>
@@ -119,13 +115,13 @@
     </section>
 
     <!-- problem reports from the app -->
-    <section data-p="reports" hidden>
-      <div class="box"><h2>البلاغات</h2><p class="sub">ما يرسله المستخدمون من «أبلغ عن مشكلة» في البرنامج، الأحدث أولًا. يصلك كل بلاغ بالإيميل أيضًا.</p></div>
+    <section data-p="reports" id="p-reports" role="tabpanel" aria-labelledby="t-reports" hidden>
+      <div class="box"><h2>البلاغات</h2><p class="sub">ما يرسله المستخدمون من «أبلغ عن مشكلة» في البرنامج، الأحدث أولًا. يصلك كل بلاغ بالإيميل أيضًا.</p><p class="warn" id="noMail" hidden>البلاغات لا تصل إلى بريدك الآن: المفتاح RESEND_API_KEY غير موجود في Netlify ‹ موقع الدفع ‹ Project configuration ‹ Environment variables. بعد إضافته انشر موقع الدفع من جديد.</p></div>
       <div id="reportsBody"></div>
     </section>
 
     <!-- the announcement shown at every app start -->
-    <section data-p="announce" hidden>
+    <section data-p="announce" id="p-announce" role="tabpanel" aria-labelledby="t-announce" hidden>
       <div class="box">
         <h2>نافذة الاشتراك عند التشغيل</h2>
         <p class="sub">النافذة التي تعرض مزايا Pro لأصحاب الباقة المجانية أول ما يشتغل البرنامج. إطفاؤها لا يمنع الاشتراك من داخل البرنامج.</p>
@@ -146,7 +142,8 @@
     </section>
 
     <!-- log -->
-    <section data-p="log" hidden><div class="box scroll" id="logBody"></div></section>
+    <section data-p="log" id="p-log" role="tabpanel" aria-labelledby="t-log" hidden><div class="box scroll" id="logBody"></div></section>
+    </div>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>

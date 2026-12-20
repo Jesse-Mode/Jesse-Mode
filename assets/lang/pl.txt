@@ -822,10 +822,9 @@ Pro {0}. ينتهي في {1} ولن يتجدد.	Pro {0}. Kończy się {1} bez od
 هذا الملف قيد التسجيل الآن	Ten plik jest teraz nagrywany
 المقطع أقصر من 3 ثوانٍ	Film jest krótszy niż 3 sekundy
 أبلغ عن مشكلة	Zgłoś problem
-مشكلة؟	Problem?
 اكتب ما حدث، وما كنت تفعله وقتها:	Napisz, co się stało i co wtedy robiłeś:
 إيميلك للرد (اختياري)	Twój e-mail do odpowiedzi (opcjonalnie)
-أرفق سجل البرنامج ليساعدنا	Dołącz dziennik aplikacji, aby pomóc
+الدفع غير متاح الآن، وسيُفتح قريبًا. لم يُخصم منك شيء.	Płatność nie jest jeszcze dostępna. Uruchomimy ją wkrótce, a nic nie zostało pobrane.
 إرسال	Wyślij
 جارٍ الإرسال…	Wysyłanie…
 اكتب المشكلة أولًا.	Najpierw opisz problem.

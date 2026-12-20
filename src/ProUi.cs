@@ -63,6 +63,7 @@ namespace JesseMode
                 case "signin": return L.T("انتهت صلاحية الدخول. سجّل الخروج ثم ادخل مرة أخرى.");
                 case "already_pro": return L.T("أنت مشترك في Pro بالفعل.");
                 case "need_account": return L.T("الاشتراك يحتاج حساب Google أو Microsoft. سجّل الخروج ثم ادخل بأحدهما.");
+                case "pay_soon": return L.T("الدفع غير متاح الآن، وسيُفتح قريبًا. لم يُخصم منك شيء.");
                 case "busy": return L.T("محاولات كثيرة. انتظر دقيقة ثم حاول مرة أخرى.");
                 case "not_pro": return L.T("لا يوجد اشتراك لإلغائه.");
                 case "bad_code": return L.T("هذا الكود غير صحيح. تأكد منه وحاول مرة أخرى.");

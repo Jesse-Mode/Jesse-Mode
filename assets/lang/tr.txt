@@ -822,10 +822,9 @@ Pro {0}. ينتهي في {1} ولن يتجدد.	Pro {0}. {1} tarihinde biter, ye
 هذا الملف قيد التسجيل الآن	Bu dosya şu an kaydediliyor
 المقطع أقصر من 3 ثوانٍ	Video 3 saniyeden kısa
 أبلغ عن مشكلة	Sorun bildir
-مشكلة؟	Sorun mu var?
 اكتب ما حدث، وما كنت تفعله وقتها:	Ne olduğunu ve ne yaptığını yaz:
 إيميلك للرد (اختياري)	Yanıt için e-postan (isteğe bağlı)
-أرفق سجل البرنامج ليساعدنا	Yardım için uygulama günlüğünü ekle
+الدفع غير متاح الآن، وسيُفتح قريبًا. لم يُخصم منك شيء.	Ödeme henüz açık değil. Yakında açılacak ve sizden ücret alınmadı.
 إرسال	Gönder
 جارٍ الإرسال…	Gönderiliyor…
 اكتب المشكلة أولًا.	Önce sorunu yaz.
