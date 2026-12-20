@@ -54,7 +54,7 @@ process.env.LICENCE_KEY = JSON.stringify(crypto.generateKeyPairSync('rsa', { mod
 const price = (id, product, amount, interval) => ({ id, product_id: product, description: id, name: id, unit_price: { amount: String(amount), currency_code: 'USD' }, tax_mode: 'account_setting', status: 'active', billing_cycle: interval ? { interval, frequency: 1 } : null });
 const paddle = {
   prices: { pri_m: price('pri_m', 'pro_us', 499, 'month'), pri_y: price('pri_y', 'pro_us', 1499, 'year'), pri_l: price('pri_l', 'pro_us', 2499), pri_other: price('pri_other', 'pro_other', 900, 'month') },
-  discounts: [], transactions: [], adjustments: []
+  discounts: [], transactions: [], adjustments: [], subs: {}
 };
 function paddleAnswer(method, u, body) {
   const p = u.pathname, q = u.searchParams;
@@ -66,6 +66,7 @@ function paddleAnswer(method, u, body) {
   if (p.startsWith('/discounts/')) { const d = paddle.discounts.find((x) => x.id === p.slice(11)); Object.assign(d, body); return { data: d }; }
   if (p === '/transactions' && method === 'POST') return { data: { id: 'txn_' + ++auto, checkout: { url: ((body.checkout || {}).url || 'https://other-product.example.com/pay') + '?_ptxn=txn_' + auto } } };
   if (p === '/transactions') { const ids = q.get('id'), since = q.get('billed_at[GTE]'); return { data: paddle.transactions.filter((t) => (!ids || ids.split(',').includes(t.id)) && (!since || Date.parse(t.billed_at) >= Date.parse(since))) }; }
+  if (p.startsWith('/subscriptions/') && method === 'GET') return { data: paddle.subs[p.slice(15)] || {} };
   if (p === '/adjustments' && method === 'GET') return { data: paddle.adjustments };
   return { data: {} };
 }

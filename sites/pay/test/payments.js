@@ -1,6 +1,6 @@
 // Payment scenarios: signed Paddle events go into the real server
 'use strict';
-const { core, data, calls, mails, net, ok, post, webhook, run, session } = require('./fakes.js'), cfg = require('../config.js'), { isPro } = core._test;
+const { core, data, calls, mails, net, paddle, ok, post, webhook, run, session } = require('./fakes.js'), cfg = require('../config.js'), { isPro } = core._test;
 const send = async (type, d) => { const r = await webhook(type, d); if (r.status !== 200) throw new Error(type + ' answered ' + r.status); };
 const iso = (days) => new Date(Date.now() + days * 86400000).toISOString();
 const txn = (id, uid, plan, total) => ({ id, customer_id: 'ctm_x', currency_code: 'USD', billed_at: iso(0), custom_data: { uid }, items: [{ price: { id: cfg.prices[plan] } }], details: { totals: { grand_total: String(total) } } });
@@ -83,5 +83,28 @@ run(async () => {
   ok(pro(ms) && back.status === 200 && JSON.stringify(lic).includes('lifetime'), 'and Pro comes back on another PC with the same Microsoft account');
   ok((await buy('g_p')).body.error === 'already_pro', 'a lifetime customer cannot pay again');
   ok((await buy('g_new', { session: session('g_new') + 'x' })).status === 401 && (await buy('g_new', { plan: 'free' })).body.error === 'plan', 'a changed session or an unknown plan is refused');
+
+  // Paddle's news never comes (a wrong secret, or no destination): the server asks Paddle itself while the buyer waits
+  const state = async (u) => JSON.parse(Buffer.from((await post('/status', { session: session(u), device })).body.licence.split('.')[0], 'base64url'));
+  const ours = (t) => Object.assign(t, { status: 'completed', custom_data: Object.assign(t.custom_data, { app: 'jessemode' }) });
+  const open = async (u, x) => (await buy(u, x)).body.url.split('_ptxn=')[1];
+  const id1 = await open('g_wait'); await state('g_wait'); ok(!pro('g_wait'), 'no news yet and nothing paid: not Pro');
+  core._test.forget(); paddle.subs.sub_wait = Object.assign(sub('sub_wait', 'g_wait', 'yearly', 'active', 365)); paddle.transactions.push(Object.assign(ours(txn(id1, 'g_wait', 'yearly', 1499)), { subscription_id: 'sub_wait' }));
+  const now1 = await state('g_wait');
+  ok(pro('g_wait') && user('g_wait').subId === 'sub_wait' && JSON.stringify(now1).includes('yearly'), 'paid, and no news from Paddle: Pro all the same, at the next question of the app');
+  await send('transaction.completed', paddle.transactions[paddle.transactions.length - 1]);
+  ok(user('g_wait').paidTotal === 1499, 'the news that comes later does not count the money twice');
+  const id2 = await open('g_free', { plan: 'lifetime' }); core._test.forget(); paddle.transactions.push(ours(txn(id2, 'g_free', 'lifetime', 0))); await state('g_free');
+  ok(pro('g_free') && user('g_free').plan === 'lifetime', 'the same with a 100% code');
+  const id3 = await open('g_back', { plan: 'lifetime' }); core._test.forget(); paddle.transactions.push(Object.assign(ours(txn(id3, 'g_back', 'lifetime', 2499)), { adjustments: [{ action: 'refund', status: 'approved' }] })); await state('g_back');
+  ok(!pro('g_back'), 'a payment that was given back opens nothing');
+  const id4 = await open('g_thief', { plan: 'lifetime' }); core._test.forget(); paddle.transactions.push(ours(txn(id4, 'g_victim', 'lifetime', 2499))); await state('g_thief');
+  ok(!pro('g_thief'), 'a payment of another account opens nothing');
+  const id5 = await open('g_draft', { plan: 'lifetime' }); core._test.forget(); paddle.transactions.push(Object.assign(ours(txn(id5, 'g_draft', 'lifetime', 2499)), { status: 'ready' })); await state('g_draft');
+  ok(!pro('g_draft'), 'a checkout left unpaid opens nothing');
+  paddle.transactions.push(ours(txn('txn_lost', 'g_lost', 'lifetime', 2499))); const n0 = sales(), again = await buy('g_lost', { plan: 'lifetime' });
+  ok(again.body.error === 'already_pro' && pro('g_lost') && sales() === n0, 'paid before and the news was lost: buying again turns Pro on instead of charging twice');
+  await send('adjustment.updated', { action: 'refund', status: 'approved', transaction_id: 'txn_lost' }); await buy('g_lost', { plan: 'lifetime' });
+  ok(!pro('g_lost'), 'and after its refund the old payment is not used again');
   const p = await post('/prices'); ok(p.body.prices.yearly.amount === 1499 && !JSON.stringify(p.body).includes('pro_us'), 'the public prices are those in Paddle');
 });

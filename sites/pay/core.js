@@ -3,7 +3,7 @@
 //
 // What it guards, so nobody can change it from the program:
 //  - who signed in: only a sign-in made for Jesse Mode itself counts, not one made for another program
-//  - who is Pro: only Paddle's signed webhooks (and the Microsoft Store) change it, never the program
+//  - who is Pro: only Paddle (its signed webhooks, or its own answer when the server asks) and the Microsoft Store change it, never the program
 //  - the Paddle account is shared: what belongs to another product of the same seller never touches Jesse Mode
 //  - the licence the program gets is signed with a private key that only this server has, and names one device
 //  - cancelling with a refund: only within 7 days of paying (or of starting the trial)
@@ -377,6 +377,7 @@ const routes = {
     const s = readSession(b.session); brake(s.u, 30);
     if (!validDevice(b.device)) throw new Fail('device');
     let u = (await user(s.u)) || {}; u.proId = await ensureProId(s.u, u); u = await withStore(s.u, u);
+    if (await askPending(s.u, u)) { const pid = u.proId; u = (await user(s.u)) || {}; u.proId = pid; }
     const out = { licence: licence(s.u, u, b.device), trial: await trialFree(s.u, b.device) };
     if (Date.now() - s.iat > 30 * DAY) out.session = makeSession(s.u);
     return out;
@@ -439,6 +440,7 @@ const routes = {
   async '/checkout'(b) {
     const s = readSession(b.session); brake(s.u, 10); payingAccount(s.u);
     if (!['monthly', 'yearly', 'lifetime'].includes(b.plan) || !validDevice(b.device)) throw new Fail('plan');
+    if (await findPaid(s.u)) console.log('a payment was found before a new checkout'); // paid already, and the news never came: not twice
     const u = (await user(s.u)) || {};
     if (isPro(u, Date.now()) && (u.source !== 'gift' || u.plan === 'lifetime') && (u.plan === 'lifetime' || b.plan !== 'lifetime')) throw new Fail('already_pro', 409);
     const trial = b.plan !== 'lifetime' && await trialFree(s.u, b.device);
@@ -448,6 +450,7 @@ const routes = {
     const disc = await discountFor(b.code, price); if (disc) t.discount_id = disc.id;
     if (u.customerId) t.customer_id = u.customerId;
     const txn = await paddle('POST', '/transactions', t);
+    await db.collection('users').doc(s.u).set({ pending: { ids: ((u.pending && u.pending.ids) || []).concat(txn.id).slice(-5), at: Date.now() } }, { merge: true });
     let url = (txn.checkout && txn.checkout.url) || cfg.checkoutPage + '?_ptxn=' + txn.id;
     if (u.customerId && /^ctm_[a-z0-9]+$/.test(u.customerId)) url += (url.includes('?') ? '&' : '?') + 'ctm=' + u.customerId; // Paddle Retain knows who is paying
     return { url, trial };
@@ -564,18 +567,48 @@ async function onTransaction(d) {
   if (!(await ours(d))) { console.log('transaction of another product', d.id); return; }
   const total = Number((d.details && d.details.totals && d.details.totals.grand_total) || 0);
   const uid = await uidFor(d); if (!uid) { console.warn('transaction without user', d.id); return; }
+  const ref = db.collection('users').doc(uid), u = (await ref.get()).data() || {}, seen = db.collection('paidTxns').doc(d.id);
+  const first = !(await seen.get()).exists; // the same payment can come twice: as news from Paddle, and as its answer to our question
   const set = { customerId: d.customer_id || null };
-  if (total > 0) { set.lastPaidAt = ms(d.billed_at) || Date.now(); set.lastTxn = d.id; set.paidTotal = FieldValue.increment(total); set.currency = d.currency_code; }
+  if (total > 0) { set.lastPaidAt = ms(d.billed_at) || Date.now(); set.lastTxn = d.id; if (first) set.paidTotal = FieldValue.increment(total); set.currency = d.currency_code; }
   const price = d.items && d.items[0] && d.items[0].price && d.items[0].price.id;
   // A completed lifetime purchase turns Pro on, also when a 100% discount code made the total 0: no subscription event ever follows it.
   if (price && (await planOfPrice(price)) === 'lifetime') {
     Object.assign(set, { plan: 'lifetime', status: 'active', source: 'paddle', startedAt: Date.now(), periodEnd: 0, renews: false });
     if (!(total > 0)) { set.lastPaidAt = 0; set.lastTxn = d.id; } // nothing was paid: nothing to refund
   }
-  const ref = db.collection('users').doc(uid), u = (await ref.get()).data() || {};
-  await ref.set(set, { merge: true });
+  if (d.subscription_id && u.subId !== d.subscription_id) await onSubscription(await paddle('GET', '/subscriptions/' + d.subscription_id)); // its own news may be late, or lost
+  await ref.set(set, { merge: true }); await seen.set({ uid, at: Date.now() });
   // lifetime replaces a running subscription: that one stops charging
   if (set.plan === 'lifetime' && u.subId && ['active', 'trialing', 'past_due'].includes(u.status) && u.plan !== 'lifetime') await stopOld(uid, u.subId);
+}
+// ---------- asking Paddle ourselves ----------
+// The news can be late, or stopped (a wrong secret, a missing destination in Paddle). So while a buyer waits, the server asks Paddle
+// about the checkouts it made for that account. Only a completed payment that carries our mark and this account counts, once.
+const givenBack = (d) => (d.adjustments || []).some((a) => a && a.action !== 'credit' && !['rejected', 'reversed'].includes(a.status));
+async function settle(uid, list) {
+  let any = false;
+  for (const d of list) {
+    if (!d || d.status !== 'completed' || !marked(d) || d.custom_data.uid !== uid || givenBack(d)) continue;
+    if ((await db.collection('paidTxns').doc(d.id).get()).exists) continue;
+    await onTransaction(d); any = true;
+  }
+  return any;
+}
+const asked = new Map();
+async function askPending(uid, u) {
+  const p = u.pending || {}, ids = (p.ids || []).filter((x) => /^txn_[a-z0-9]+$/i.test(x)), now = Date.now(), age = now - (p.at || 0);
+  if (!ids.length || age > DAY) return false;
+  if (now - (asked.get(uid) || 0) < (age < 10 * 60000 ? 3000 : 60000)) return false; // Paddle limits how often it may be asked
+  if (asked.size > 5000) asked.clear(); asked.set(uid, now);
+  try {
+    if (!(await settle(uid, await paddle('GET', '/transactions?status=completed&include=adjustments&id=' + ids.join(','))))) return false;
+    await db.collection('users').doc(uid).set({ pending: { ids: [], at: 0 } }, { merge: true }); return true;
+  } catch (e) { console.error('ask paddle', e && (e.code || e.message)); return false; } // the status is answered all the same
+}
+async function findPaid(uid) {
+  try { return await settle(uid, await paddleList('/transactions?status=completed&include=adjustments&per_page=30&order_by=created_at[DESC]&created_at[GTE]=' + encodeURIComponent(new Date(Date.now() - 3 * DAY).toISOString()), 5)); }
+  catch (e) { console.error('find paid', e && (e.code || e.message)); return false; }
 }
 async function onAdjustment(d) {
   if (d.action !== 'refund' || d.status !== 'approved') return;
@@ -843,8 +876,8 @@ async function handle({ method, path, header, raw }) {
     if (!body || typeof body !== 'object') body = {};
     const req = { get: header, rawBody: Buffer.from(raw || '', 'utf8'), body };
     if (path === '/paddle') {
-      if (!(await fromPaddle(header))) throw new Fail('source', 403);
-      if (!paddleSigned(req)) throw new Fail('signature', 401);
+      if (!(await fromPaddle(header))) { console.warn('paddle news refused: not from an address of Paddle'); throw new Fail('source', 403); }
+      if (!paddleSigned(req)) { console.warn('paddle news refused: wrong signature. PADDLE_WEBHOOK_SECRET must be the secret key of this destination'); throw new Fail('signature', 401); }
       const e = body, ev = db.collection('events').doc(String(e.event_id));
       if ((await ev.get()).exists) return { status: 200, body: { ok: true, again: true } }; // Paddle sent it twice: done already
       const t = String(e.event_type || '');
@@ -868,4 +901,4 @@ async function handle({ method, path, header, raw }) {
 
 exports.handle = handle;
 // for tests
-exports._test = { makeSession, proIdOf, isPro, refundUntil, planOfPrice, inCidr, verifyIdentity };
+exports._test = { forget: () => asked.clear(), makeSession, proIdOf, isPro, refundUntil, planOfPrice, inCidr, verifyIdentity };
