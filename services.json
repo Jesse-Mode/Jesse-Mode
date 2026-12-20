@@ -1,7 +1,7 @@
 {
   "about": "كل الروابط والأرقام العامة لـ Jesse Mode في مكان واحد. لا يوجد هنا أي سر: الأسرار في مجلد keys وفي Netlify فقط. بعد أي تعديل شغّل: node tools/links.js",
   "maker": "Amaljefri",
-  "support": "jessestudioapp@gmail.com",
+  "support": "jessemodeapp@gmail.com",
   "github": "Jesse-Mode/Jesse-Mode",
   "sites": {
     "home": "https://jesse-mode.netlify.app",

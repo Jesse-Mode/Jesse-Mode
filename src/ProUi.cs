@@ -27,7 +27,7 @@ namespace JesseMode
             proT.Tick += delegate { ProRefresh(null); }; proT.Start();
             // back from the browser after paying: look at once
             w.Activated += delegate { if (!Pro.On && DateTime.Now - proCheckoutAt < TimeSpan.FromHours(2)) ProRefresh(null); };
-            F<Button>("BtnMail").Visibility = Links.Mail == "" ? Visibility.Collapsed : Visibility.Visible; F<Button>("BtnMail").Click += delegate { Open("mailto:" + Links.Mail + "?subject=" + Uri.EscapeDataString(L.Name + " " + Updater.Text(Updater.Current) + (Pro.ProId != "" ? " — " + Pro.ProId : ""))); };
+            F<TextBlock>("MailText").Text = Links.Mail; F<Button>("BtnMail").Visibility = Links.Mail == "" ? Visibility.Collapsed : Visibility.Visible; F<Button>("BtnMail").Click += delegate { Open("mailto:" + Links.Mail + "?subject=" + Uri.EscapeDataString(L.Name + " " + Updater.Text(Updater.Current) + (Pro.ProId != "" ? " — " + Pro.ProId : ""))); };
             F<Button>("BtnCopyMail").Click += delegate { try { Clipboard.SetText(Links.Mail); ShowToast(L.T("نُسخ البريد")); } catch (Exception) { } };
             proWas = Pro.On; ProRefresh(null);
             ProChanged();

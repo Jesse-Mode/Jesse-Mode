@@ -155,7 +155,7 @@
             <TextBlock Style="{StaticResource H2}" Text="الدعم"/>
             <TextBlock Style="{StaticResource Sub}" Text="عندك سؤال أو مشكلة، أو تحتاج مساعدة في اشتراك Pro؟ راسلنا وسنرد عليك." Margin="0,0,0,8"/>
             <StackPanel Orientation="Horizontal">
-              <Button x:Name="BtnMail" Style="{StaticResource Primary}" Padding="16,8" AutomationProperties.Name="راسل الدعم"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE715;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Margin="0,0,8,0"/><TextBlock Text="jessestudioapp@gmail.com" FlowDirection="LeftToRight"/></StackPanel></Button>
+              <Button x:Name="BtnMail" Style="{StaticResource Primary}" Padding="16,8" AutomationProperties.Name="راسل الدعم"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE715;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Margin="0,0,8,0"/><TextBlock x:Name="MailText" FlowDirection="LeftToRight"/></StackPanel></Button>
               <Button x:Name="BtnCopyMail" Style="{StaticResource Flat}" Content="نسخ البريد" Margin="8,0,0,0"/>
             </StackPanel>
             <Button x:Name="BtnReport" HorizontalAlignment="Left" Margin="0,12,0,0" MinWidth="160" Content="أبلغ عن مشكلة"/>
