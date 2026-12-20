@@ -22,8 +22,8 @@ using WF = System.Windows.Forms;
 [assembly: AssemblyCompany("Jesse Mode")]
 [assembly: AssemblyCopyright("© 2026 Jesse Mode")]
 [assembly: AssemblyDescription("Jesse Mode — voice changer, soundboard and mixer")]
-[assembly: AssemblyVersion("1.0.4.0")]
-[assembly: AssemblyFileVersion("1.0.4.0")]
+[assembly: AssemblyVersion("1.0.5.0")]
+[assembly: AssemblyFileVersion("1.0.5.0")]
 
 namespace JesseMode
 {
@@ -61,9 +61,10 @@ namespace JesseMode
                 splash = args.Contains("--tray") || args.Contains("--restart") ? null : Splash.Start();
                 app.Resources = Pal.Theme(Pal.IsDark(set.Theme));
                 bool tray = args.Contains("--tray");
-                if (fresh)
+                bool ask = !Policy.Agreed(set); // nothing of the program starts before the policies are agreed to: not even the microphone
+                if (fresh || ask)
                 {
-                    login = new Login(set, delegate(Settings n)
+                    login = new Login(set, fresh, delegate(Settings n)
                     {
                         try { L.Lang = n.Lang; ui = new MainUi(n); ui.ShowWindow(); }
                         catch (Exception e) { Log(e); MessageBox.Show(L.T("تعذّر تشغيل JesseMode:\n") + e.Message, L.Name); app.Shutdown(); }
@@ -71,6 +72,7 @@ namespace JesseMode
                 }
                 else ui = new MainUi(set);
                 if (splash != null) splash.Finish(app.Dispatcher, delegate { if (login != null) login.Show(); else ui.ShowWindow(); Perf.Mark("window shown"); });
+                else if (login != null) login.Show();
                 else if (!tray) { ui.ShowWindow(); Perf.Mark("window shown"); }
             }
             catch (Exception e) { Log(e); if (splash != null) splash.Close(0); MessageBox.Show(L.T("تعذّر تشغيل JesseMode:\n") + e.Message, L.Name); return; }

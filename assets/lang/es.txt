@@ -1063,7 +1063,6 @@ Pro ينتهي في {0}.	Pro termina el {0}.
 لنقلها إلى جهاز آخر، سجّل الدخول بحساب Google.	Para llevarlos a otro PC, inicia sesión con Google.
 بطاقة أو PayPal أو Apple Pay أو Google Pay. الدفع آمن عبر Paddle، واسترداد كامل خلال {0} أيام.	Tarjeta, PayPal, Apple Pay o Google Pay. Pago seguro con Paddle, con reembolso total dentro de {0} días.
 راسل الدعم	Soporte por correo
-رجعت إلى الباقة المجانية. إن كان قد خُصم مبلغ فسيعود إليك كاملًا خلال أيام.	Has vuelto al plan gratuito. Si se te cobró, recibirás el importe completo en unos días.
 رجوع	Atrás
 رقم المستخدم:	ID de usuario:
 سنوي	anual
@@ -1097,7 +1096,6 @@ Pro ينتهي في {0}.	Pro termina el {0}.
 يمكنك إيقاف التجديد التلقائي: يبقى Pro يعمل حتى {0} ثم ترجع إلى الباقة المجانية، دون خصم جديد.	Puedes desactivar la renovación: Pro sigue hasta el {0} y luego vuelves al plan gratuito sin más cargos.
 يمكنك الإلغاء واسترداد المبلغ حتى {0}.	Puedes cancelar con reembolso hasta el {0}.
 يمكنك الإلغاء واسترداد المبلغ كاملًا خلال {0} أيام من الدفع أو التجديد.	Puedes cancelar con reembolso total dentro de {0} días desde el pago o la renovación.
-ينتهي Pro الآن وترجع إلى الباقة المجانية، ويُعاد إليك المبلغ كاملًا إلى طريقة الدفع نفسها خلال أيام.	Pro termina ahora y vuelves al plan gratuito. El importe completo vuelve al mismo método de pago en unos días.
 استخدم الكود	Usar código
 استخدمت هذا الكود من قبل.	Ya has usado este código.
 اكتب الكود الذي وصلك من JesseMode لتحصل على Pro بدون دفع.	Escribe el código que te dio JesseMode para tener Pro sin pagar.
@@ -1175,3 +1173,19 @@ Pro ينتهي في {0}.	Pro termina el {0}.
 تنزيل الصوت	Descargar el sonido
 مشروعك محفوظ في «المشاريع»، ويمكنك تنزيله متى اشتركت.	Tu proyecto está guardado en «Proyectos». Podrás descargarlo cuando te suscribas.
 حُفظ المشروع: 	Proyecto guardado: 
+ينتهي Pro الآن وترجع إلى الباقة المجانية، ويُرد إليك المبلغ كاملًا إلى طريقة الدفع نفسها خلال أسبوعين.	Pro termina ahora y vuelves al plan gratuito. Se te devolverá el importe completo al mismo método de pago en un plazo de dos semanas.
+رجعت إلى الباقة المجانية. سيُرد إليك المبلغ كاملًا إلى طريقة الدفع نفسها خلال أسبوعين.	Has vuelto al plan gratuito. Se te devolverá el importe completo al mismo método de pago en un plazo de dos semanas.
+رجعت إلى الباقة المجانية. لم يُخصم منك أي مبلغ، فلا يوجد مبلغ يُرد.	Has vuelto al plan gratuito. No se te cobró nada, así que no hay nada que devolver.
+ينتهي Pro الآن وترجع إلى الباقة المجانية. لم يُخصم منك أي مبلغ.	Pro termina ahora y vuelves al plan gratuito. No se te cobró nada.
+انتهت مدة الاسترداد ({0} أيام من الدفع)، لذلك لا يُرد المبلغ. يبقى Pro يعمل حتى {1} ثم يتوقف، ولن يُخصم منك شيء بعدها.	El plazo de reembolso ({0} días desde el pago) ha terminado, por lo que no se devuelve el importe. Pro sigue funcionando hasta el {1}, después se detiene y no se te cobrará más.
+اكتب سبب الإلغاء	Escribe tu motivo
+قبل أن تبدأ	Antes de empezar
+اقرأ السياسات ووافق عليها لاستخدام البرنامج.	Lee las políticas y acéptalas para usar la aplicación.
+قرأت شروط الاستخدام وسياسة الخصوصية وسياسة الاسترداد، وأوافق عليها.	He leído los Términos de uso, la Política de privacidad y la Política de reembolso, y los acepto.
+أوافق وأتابع	Aceptar y continuar
+وافق أولًا لتتابع.	Acepta primero para continuar.
+قرأت شروط الاستخدام وسياسة الاسترداد، وأوافق عليهما قبل الدفع.	He leído los Términos de uso y la Política de reembolso, y los acepto antes de pagar.
+قرأت سياسة الاسترداد، وأوافق عليها قبل إلغاء الاشتراك.	He leído la Política de reembolso y la acepto antes de cancelar.
+شروط الاستخدام	Términos de uso
+سياسة الخصوصية	Política de privacidad
+سياسة الاسترداد	Política de reembolso

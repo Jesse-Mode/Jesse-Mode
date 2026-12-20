@@ -1063,7 +1063,6 @@ Pro ينتهي في {0}.	Pro {0} tarihinde biter.
 لنقلها إلى جهاز آخر، سجّل الدخول بحساب Google.	Başka bilgisayara taşımak için Google ile giriş yap.
 بطاقة أو PayPal أو Apple Pay أو Google Pay. الدفع آمن عبر Paddle، واسترداد كامل خلال {0} أيام.	Kart, PayPal, Apple Pay veya Google Pay. Paddle ile güvenli ödeme, {0} gün içinde tam iade.
 راسل الدعم	E-posta desteği
-رجعت إلى الباقة المجانية. إن كان قد خُصم مبلغ فسيعود إليك كاملًا خلال أيام.	Ücretsiz plana döndün. Ücret alındıysa tamamı birkaç günde iade edilir.
 رجوع	Geri
 رقم المستخدم:	Kullanıcı kimliği:
 سنوي	yıllık
@@ -1097,7 +1096,6 @@ Pro ينتهي في {0}.	Pro {0} tarihinde biter.
 يمكنك إيقاف التجديد التلقائي: يبقى Pro يعمل حتى {0} ثم ترجع إلى الباقة المجانية، دون خصم جديد.	Yenilemeyi kapatabilirsin: Pro {0} tarihine kadar sürer, sonra yeni ücret olmadan ücretsiz plana dönersin.
 يمكنك الإلغاء واسترداد المبلغ حتى {0}.	{0} tarihine kadar iadeli iptal edebilirsin.
 يمكنك الإلغاء واسترداد المبلغ كاملًا خلال {0} أيام من الدفع أو التجديد.	Ödeme veya yenilemeden sonraki {0} gün içinde tam iadeyle iptal edebilirsin.
-ينتهي Pro الآن وترجع إلى الباقة المجانية، ويُعاد إليك المبلغ كاملًا إلى طريقة الدفع نفسها خلال أيام.	Pro şimdi biter ve ücretsiz plana dönersin. Tutarın tamamı birkaç günde aynı ödeme yöntemine döner.
 استخدم الكود	Kodu kullan
 استخدمت هذا الكود من قبل.	Bu kodu zaten kullandın.
 اكتب الكود الذي وصلك من JesseMode لتحصل على Pro بدون دفع.	Ödemeden Pro almak için JesseMode'nun verdiği kodu yaz.
@@ -1175,3 +1173,19 @@ Pro ينتهي في {0}.	Pro {0} tarihinde biter.
 تنزيل الصوت	Sesi indirme
 مشروعك محفوظ في «المشاريع»، ويمكنك تنزيله متى اشتركت.	Projen “Projeler” bölümünde kayıtlı. Abone olduğunda indirebilirsin.
 حُفظ المشروع: 	Proje kaydedildi: 
+ينتهي Pro الآن وترجع إلى الباقة المجانية، ويُرد إليك المبلغ كاملًا إلى طريقة الدفع نفسها خلال أسبوعين.	Pro şimdi sona erer ve ücretsiz plana dönersin. Tutarın tamamı iki hafta içinde aynı ödeme yöntemine iade edilir.
+رجعت إلى الباقة المجانية. سيُرد إليك المبلغ كاملًا إلى طريقة الدفع نفسها خلال أسبوعين.	Ücretsiz plana döndün. Tutarın tamamı iki hafta içinde aynı ödeme yöntemine iade edilecek.
+رجعت إلى الباقة المجانية. لم يُخصم منك أي مبلغ، فلا يوجد مبلغ يُرد.	Ücretsiz plana döndün. Senden ücret alınmadı, bu yüzden iade edilecek bir tutar yok.
+ينتهي Pro الآن وترجع إلى الباقة المجانية. لم يُخصم منك أي مبلغ.	Pro şimdi sona erer ve ücretsiz plana dönersin. Senden ücret alınmadı.
+انتهت مدة الاسترداد ({0} أيام من الدفع)، لذلك لا يُرد المبلغ. يبقى Pro يعمل حتى {1} ثم يتوقف، ولن يُخصم منك شيء بعدها.	İade süresi (ödemeden sonra {0} gün) doldu, bu yüzden tutar iade edilmez. Pro {1} tarihine kadar çalışır, sonra durur ve senden bir daha ücret alınmaz.
+اكتب سبب الإلغاء	Nedenini yaz
+قبل أن تبدأ	Başlamadan önce
+اقرأ السياسات ووافق عليها لاستخدام البرنامج.	Uygulamayı kullanmak için politikaları oku ve kabul et.
+قرأت شروط الاستخدام وسياسة الخصوصية وسياسة الاسترداد، وأوافق عليها.	Kullanım Koşullarını, Gizlilik Politikasını ve İade Politikasını okudum, kabul ediyorum.
+أوافق وأتابع	Kabul et ve devam et
+وافق أولًا لتتابع.	Devam etmek için önce kabul et.
+قرأت شروط الاستخدام وسياسة الاسترداد، وأوافق عليهما قبل الدفع.	Kullanım Koşullarını ve İade Politikasını okudum, ödemeden önce kabul ediyorum.
+قرأت سياسة الاسترداد، وأوافق عليها قبل إلغاء الاشتراك.	İade Politikasını okudum, iptalden önce kabul ediyorum.
+شروط الاستخدام	Kullanım Koşulları
+سياسة الخصوصية	Gizlilik Politikası
+سياسة الاسترداد	İade Politikası

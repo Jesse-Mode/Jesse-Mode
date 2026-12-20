@@ -96,9 +96,13 @@ function isPro(u, now) {
   return (u.status === 'active' || u.status === 'trialing') && (u.periodEnd || 0) + wait > now;
 }
 function refundUntil(u) {
-  const from = Math.max(u.lastPaidAt || 0, u.status === 'trialing' ? (u.startedAt || 0) : 0);
+  // nothing was charged (a trial, or a 100% code): the same days, counted from the start, to cancel at once
+  const free = u.status === 'trialing' || (u.source === 'paddle' && !(u.lastPaidAt > 0));
+  const from = Math.max(u.lastPaidAt || 0, free ? (u.startedAt || 0) : 0);
   return from ? from + cfg.refundDays * DAY : 0;
 }
+// Known to have cost nothing (a 100% code): the app then promises no money back
+const nothingPaid = (u) => u.source === 'paddle' && !(u.lastPaidAt > 0) && (u.plan === 'lifetime' || u.nothingPaid === true);
 // The licence: what the program may do, signed, for one device, valid a few days without the internet
 function licence(uid, u, device) {
   const now = Date.now(), pro = isPro(u, now);
@@ -107,7 +111,7 @@ function licence(uid, u, device) {
   const body = {
     v: 1, u: uid, id: u.proId || '', pro, p: pro ? u.plan : 'free', s: u.status || 'free', src: u.source || '',
     end: u.periodEnd || 0, rn: u.renews !== false, ref: pro ? refundUntil(u) : 0, tr: u.status === 'trialing' ? (u.periodEnd || 0) : 0,
-    d: device, iat: now, exp
+    np: pro && nothingPaid(u), d: device, iat: now, exp
   };
   const data = Buffer.from(JSON.stringify(body));
   const key = crypto.createPrivateKey({ key: JSON.parse(LICENCE_KEY.value()), format: 'jwk' });
@@ -165,6 +169,7 @@ async function paddleRaw(method, url, body) {
   const r = await fetch(url, { method, headers: paddleHeaders(), body: body ? JSON.stringify(body) : undefined });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) { console.error('paddle', method, url, r.status, JSON.stringify(j.error || j)); if (j.error && j.error.code === 'discount_code_conflict') throw new Fail('code_taken', 409);
+    if (j.error && j.error.code === 'adjustment_pending_refund_request') throw new Fail('refund_pending', 409);
     if (j.error && j.error.code === 'transaction_checkout_url_domain_is_not_approved') throw new Fail('pay_soon', 503); // Paddle has not approved the payment page yet (Paddle > Checkout > Website approval)
     throw new Fail('payment', 502); }
   return j;
@@ -235,9 +240,13 @@ async function trialFree(uid, device) {
 }
 
 // Stops a Paddle subscription now and, if asked, gives back the last payment in full
-async function endPaddle(u, refund, why) {
-  if (refund && u.lastTxn) await paddle('POST', '/adjustments', { action: 'refund', type: 'full', transaction_id: u.lastTxn, reason: why });
-  if (u.subId && u.plan !== 'lifetime') { try { await paddle('POST', '/subscriptions/' + u.subId + '/cancel', { effective_from: 'immediately' }); } catch (e) { if (!(e instanceof Fail)) throw e; } }
+// Paddle approves most refunds at once and looks at the others itself; its answer comes as adjustment news (onAdjustment)
+async function endPaddle(uid, u, refund, why) {
+  if (refund && u.lastTxn) {
+    try { await paddle('POST', '/adjustments', { action: 'refund', type: 'full', transaction_id: u.lastTxn, reason: why }); }
+    catch (e) { if (!(e instanceof Fail) || e.code !== 'refund_pending') throw e; } // asked for already: pressed twice, or the first answer was lost
+  }
+  if (u.subId && u.plan !== 'lifetime') await stopOld(uid, u.subId);
 }
 
 // ---------- Microsoft Store (optional) ----------
@@ -311,11 +320,13 @@ function brake(uid, n) { const k = uid + ':' + Math.floor(Date.now() / 60000), c
 function payingAccount(uid) { if (!/^[gm]_./.test(String(uid || ''))) throw new Fail('need_account', 403); }
 async function user(uid) { const d = await db.collection('users').doc(uid).get(); return d.exists ? d.data() : null; }
 
+// The version of the policies the customer ticked in the app (its date); '' from an older version of the app, which did not ask
+const agreedTo = (b) => (/^\d{4}-\d{2}-\d{2}$/.test(String(b.agreed || '')) ? b.agreed : '');
 // A customer cancelled and said why: kept, and emailed to the developer. Never gets in the way of the cancellation itself.
-async function tellCancel(uid, u, reason, paid) {
-  const r = { at: Date.now(), uid, proId: u.proId || '', plan: u.plan || '', source: u.source || '', refunded: !!paid, reason };
+async function tellCancel(uid, u, reason, refunded, agreed) {
+  const r = { at: Date.now(), uid, proId: u.proId || '', plan: u.plan || '', source: u.source || '', refunded: refunded === 'yes', agreed: agreed || '', reason };
   try { await db.collection('cancels').add(r); } catch (e) { console.error('cancel note', e && e.message); }
-  await mail({ subject: 'طلب إلغاء اشتراك', text: 'السبب: ' + reason + '\n\nUser ID: ' + (r.proId || '-') + '\nPlan: ' + r.plan + ' (' + r.source + ')\nRefunded: ' + (paid ? 'yes' : 'no, nothing was charged') + '\nAccount: ' + uid + '\nTime: ' + new Date(r.at).toISOString() });
+  await mail({ subject: 'طلب إلغاء اشتراك', text: 'السبب: ' + reason + '\n\nUser ID: ' + (r.proId || '-') + '\nPlan: ' + r.plan + ' (' + r.source + ')\nRefunded: ' + refunded + '\nAgreed to the refund policy: ' + (r.agreed || '-') + '\nAccount: ' + uid + '\nTime: ' + new Date(r.at).toISOString() });
 }
 
 // Emails the developer through Resend. false when it could not (no key, Resend down)
@@ -450,7 +461,7 @@ const routes = {
     const disc = await discountFor(b.code, price); if (disc) t.discount_id = disc.id;
     if (u.customerId) t.customer_id = u.customerId;
     const txn = await paddle('POST', '/transactions', t);
-    await db.collection('users').doc(s.u).set({ pending: { ids: ((u.pending && u.pending.ids) || []).concat(txn.id).slice(-5), at: Date.now() } }, { merge: true });
+    await db.collection('users').doc(s.u).set({ agreedPay: { v: agreedTo(b), at: Date.now(), plan: b.plan, txn: txn.id }, pending: { ids: ((u.pending && u.pending.ids) || []).concat(txn.id).slice(-5), at: Date.now() } }, { merge: true });
     let url = (txn.checkout && txn.checkout.url) || cfg.checkoutPage + '?_ptxn=' + txn.id;
     if (u.customerId && /^ctm_[a-z0-9]+$/.test(u.customerId)) url += (url.includes('?') ? '&' : '?') + 'ctm=' + u.customerId; // Paddle Retain knows who is paying
     return { url, trial };
@@ -460,6 +471,7 @@ const routes = {
   async '/cancel'(b) {
     const s = readSession(b.session); brake(s.u, 10);
     let u = await user(s.u); if (!u || !isPro(u, Date.now())) throw new Fail('not_pro', 409);
+    const reason = String(b.reason || '').replace(/\s+/g, ' ').trim().slice(0, 500); let refunded = false;
     if (b.mode === 'resume') {
       if (u.source !== 'paddle' || u.plan === 'lifetime' || !u.subId) throw new Fail('not_renewing', 409);
       await paddle('PATCH', '/subscriptions/' + u.subId, { scheduled_change: null }); // removes the planned cancel: Paddle charges again at the next date
@@ -468,16 +480,19 @@ const routes = {
       if (u.source !== 'paddle' || u.plan === 'lifetime') throw new Fail('not_renewing', 409);
       await paddle('POST', '/subscriptions/' + u.subId + '/cancel', { effective_from: 'next_billing_period' });
       await db.collection('users').doc(s.u).set({ renews: false }, { merge: true });
+      if (reason) await tellCancel(s.u, u, reason, 'no, Pro stays until ' + new Date(u.periodEnd || 0).toISOString().slice(0, 10), agreedTo(b));
     } else {
       if (Date.now() > refundUntil(u)) throw new Fail('window_passed', 403);
-      const paid = (u.lastPaidAt || 0) > 0 && u.status !== 'trialing';
-      if (u.source === 'store') await endStore(u); else await endPaddle(u, paid, 'Cancelled by the customer within ' + cfg.refundDays + ' days');
-      await db.collection('users').doc(s.u).set({ status: paid ? 'refunded' : 'canceled', canceledAt: Date.now(), renews: false }, { merge: true });
-      const reason = String(b.reason || '').replace(/\s+/g, ' ').trim().slice(0, 500);
-      if (reason) await tellCancel(s.u, u, reason, paid);
+      if (u.source === 'paddle' && u.subId && !(u.lastPaidAt > 0) && u.status !== 'trialing') { // the news of the payment may be late: never end a paid plan without its refund
+        if (await settle(s.u, await paddle('GET', '/transactions?status=completed&include=adjustments&subscription_id=' + u.subId))) u = await user(s.u);
+      }
+      const paid = refunded = (u.lastPaidAt || 0) > 0 && u.status !== 'trialing';
+      if (u.source === 'store') await endStore(u); else if (u.source === 'paddle') await endPaddle(s.u, u, paid, 'Cancelled by the customer within ' + cfg.refundDays + ' days');
+      await db.collection('users').doc(s.u).set({ status: paid ? 'refunded' : 'canceled', canceledAt: Date.now(), renews: false, lastPaidAt: 0 }, { merge: true }); // given back: never refunded twice
+      if (reason) await tellCancel(s.u, u, reason, paid ? 'yes' : 'no, nothing was charged', agreedTo(b));
     }
     u = await user(s.u);
-    return { licence: licence(s.u, u, validDevice(b.device) ? b.device : '') };
+    return { licence: licence(s.u, u, validDevice(b.device) ? b.device : ''), refunded };
   },
 
   // Microsoft Store: a ticket for the program to make the user's Store purchase key, then the key itself
@@ -568,9 +583,9 @@ async function onTransaction(d) {
   const total = Number((d.details && d.details.totals && d.details.totals.grand_total) || 0);
   const uid = await uidFor(d); if (!uid) { console.warn('transaction without user', d.id); return; }
   const ref = db.collection('users').doc(uid), u = (await ref.get()).data() || {}, seen = db.collection('paidTxns').doc(d.id);
-  const first = !(await seen.get()).exists; // the same payment can come twice: as news from Paddle, and as its answer to our question
-  const set = { customerId: d.customer_id || null };
-  if (total > 0) { set.lastPaidAt = ms(d.billed_at) || Date.now(); set.lastTxn = d.id; if (first) set.paidTotal = FieldValue.increment(total); set.currency = d.currency_code; }
+  if ((await seen.get()).exists) return; // the same payment can come twice: as news from Paddle, and as its answer to our question. Cancelled since: it stays cancelled
+  const set = { customerId: d.customer_id || null, nothingPaid: !(total > 0) };
+  if (total > 0) { set.lastPaidAt = ms(d.billed_at) || Date.now(); set.lastTxn = d.id; set.paidTotal = FieldValue.increment(total); set.currency = d.currency_code; }
   const price = d.items && d.items[0] && d.items[0].price && d.items[0].price.id;
   // A completed lifetime purchase turns Pro on, also when a 100% discount code made the total 0: no subscription event ever follows it.
   if (price && (await planOfPrice(price)) === 'lifetime') {
@@ -611,8 +626,14 @@ async function findPaid(uid) {
   catch (e) { console.error('find paid', e && (e.code || e.message)); return false; }
 }
 async function onAdjustment(d) {
-  if (d.action !== 'refund' || d.status !== 'approved') return;
+  if (d.action !== 'refund' || !['approved', 'rejected'].includes(d.status)) return;
   const q = await db.collection('users').where('lastTxn', '==', d.transaction_id).limit(1).get(); if (q.empty) return;
+  if (d.status === 'rejected') { // the customer was told the money comes back: the developer has to look at it
+    const u = q.docs[0].data();
+    await audit({ email: 'Paddle' }, 'refund_rejected', { uid: q.docs[0].id, txn: d.transaction_id });
+    await mail({ subject: 'Paddle رفض رد مبلغ', text: 'User ID: ' + (u.proId || '-') + '\nPlan: ' + (u.plan || '-') + '\nTransaction: ' + d.transaction_id + '\nAccount: ' + q.docs[0].id + '\n\nPaddle > Transactions' });
+    return;
+  }
   await q.docs[0].ref.set({ status: 'refunded', renews: false }, { merge: true });
 }
 
@@ -708,7 +729,7 @@ const adminRoutes = {
   async '/admin/cancel'(b, who) {
     const uid = String(b.uid || ''), u = await user(uid); if (!u) throw new Fail('no_user', 404);
     const refund = !!b.refund && u.source !== 'gift' && (u.lastPaidAt || 0) > 0 && u.status !== 'refunded';
-    if (u.source === 'store') { if (refund) await endStore(u); } else if (u.source === 'paddle') await endPaddle(u, refund, 'Cancelled by Jesse Mode');
+    if (u.source === 'store') { if (refund) await endStore(u); } else if (u.source === 'paddle') await endPaddle(uid, u, refund, 'Cancelled by Jesse Mode');
     await db.collection('users').doc(uid).set({ status: refund ? 'refunded' : 'canceled', renews: false, canceledAt: Date.now(), canceledBy: 'admin' }, { merge: true });
     await audit(who, 'cancel', { uid, refund }); overCache = {};
     return { ok: true, refunded: refund };

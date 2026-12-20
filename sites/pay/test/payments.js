@@ -48,6 +48,31 @@ run(async () => {
   const m = mails.find((x) => x.body.subject === 'طلب إلغاء اشتراك');
   ok(c.status === 200 && !pro('g_r') && m && m.body.text.includes('السعر مرتفع'), 'cancel with a reason: cancelled, and the reason is emailed');
 
+  // nothing was paid (a 100% code): it can be cancelled in the same days, and no money is promised
+  const refunds = (id) => calls.filter((x) => x.path === '/adjustments' && x.body && x.body.transaction_id === id).length;
+  const stop = (u, x) => post('/cancel', Object.assign({ session: session(u), mode: 'refund', reason: 'سبب آخر — تجربة' }, x));
+  ok(c.body.refunded === true && refunds('tr') === 1, 'a paid plan: the app is told the money comes back, and Paddle is asked once');
+  await send('transaction.completed', txn('tz', 'g_z', 'lifetime', 0));
+  ok(core._test.refundUntil(user('g_z')) > Date.now(), 'lifetime with a 100% code: the cancel button works');
+  const z = await stop('g_z');
+  ok(z.status === 200 && z.body.refunded === false && !pro('g_z') && refunds('tz') === 0, 'and cancelling it ends Pro without asking Paddle for a refund');
+  await send('transaction.completed', txn('tz', 'g_z', 'lifetime', 0)); ok(!pro('g_z'), 'the same payment told again does not bring it back');
+  await send('subscription.created', sub('sub_l', 'g_l', 'monthly', 'active', 30)); paddle.transactions.push(Object.assign(txn('tl', 'g_l', 'monthly', 325), { status: 'completed', subscription_id: 'sub_l', custom_data: { uid: 'g_l', app: 'jessemode' } }));
+  const l = await stop('g_l'); ok(l.body.refunded === true && refunds('tl') === 1 && cancelled('sub_l') && !pro('g_l'), 'cancelled before the news of the payment came: the money still goes back'); paddle.transactions.pop();
+  await send('transaction.completed', txn('tq', 'g_tq', 'lifetime', 1925)); net.refundPending = true; const q2 = await stop('g_tq'); net.refundPending = false;
+  ok(q2.status === 200 && q2.body.refunded && !pro('g_tq'), 'a refund already asked for does not block the cancellation');
+  await send('adjustment.updated', { action: 'refund', status: 'rejected', transaction_id: 'tq' });
+  ok(mails.some((x) => x.body.text.includes('Transaction: tq')), 'a refund Paddle rejected is emailed to the developer');
+  await send('subscription.created', sub('sub_k', 'g_k', 'yearly', 'active', 300)); await send('transaction.completed', txn('tk', 'g_k', 'yearly', 925)); user('g_k').lastPaidAt -= 8 * 86400000;
+  ok((await stop('g_k')).body.error === 'window_passed' && pro('g_k'), 'past the 7 days: no refund');
+  const k = await stop('g_k', { mode: 'end', reason: 'السعر مرتفع' });
+  ok(k.status === 200 && pro('g_k') && user('g_k').renews === false && k.body.refunded === false && mails[mails.length - 1].body.text.includes('السعر مرتفع'), 'but the renewal stops, Pro stays until the end, and the reason is emailed');
+
+  await post('/checkout', { session: session('g_ag'), plan: 'monthly', device: 'c'.repeat(64), agreed: '2026-12-20' });
+  ok(user('g_ag').agreedPay.v === '2026-12-20' && user('g_ag').agreedPay.plan === 'monthly' && user('g_ag').agreedPay.txn, 'the policies agreed to before paying are kept, with the date and the payment');
+  await send('transaction.completed', txn('tag', 'g_ag', 'lifetime', 0)); await stop('g_ag', { agreed: '2026-12-20' });
+  ok(Object.keys(data).some((x) => x.startsWith('cancels/') && data[x].uid === 'g_ag' && data[x].agreed === '2026-12-20'), 'and those agreed to before cancelling');
+
   // the webhook door
   ok((await webhook('transaction.completed', txn('tw', 'w', 'lifetime', 2499), { secret: 'wrong' })).status === 401 && !pro('w'), 'a webhook with a wrong signature is refused');
   ok((await webhook('transaction.completed', txn('tw', 'w', 'lifetime', 2499), { ip: '8.8.8.8' })).status === 403 && !pro('w'), 'a webhook from another address is refused');

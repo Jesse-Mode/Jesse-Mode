@@ -34,7 +34,7 @@
 ## Age rating questionnaire (IARC)
 - Category: **All other app types**
 - Violence, fear, sexuality, gambling, drugs, language: **No** to all
-- Users can interact or share content with other users: **No**. The app does not host chat. It only feeds your voice into apps such as Discord.
+- Users can interact or share content with other users: **Yes (the sound library)**. The app does not host chat. It only feeds your voice into apps such as Discord.
 - Shares user location: **No**
 - Allows purchases of digital goods: **Yes** (the optional Pro plan)
 - Collects personal info: **No** to sharing with third parties. Optional Google sign-in stores settings in the user's own Drive app folder.

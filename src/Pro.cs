@@ -23,6 +23,7 @@ namespace JesseMode
         [DataMember(Name = "src")] public string Src;      // paddle (the website) or store
         [DataMember(Name = "end")] public long End;        // the end of the paid (or trial) period, ms since 1970
         [DataMember(Name = "rn")] public bool Renews;
+        [DataMember(Name = "np")] public bool NothingPaid;// a 100% code: cancelling gives no money back, there was none
         [DataMember(Name = "ref")] public long RefundUntil;// cancel with a refund until then; 0 = not any more
         [DataMember(Name = "tr")] public long TrialEnd;
         [DataMember(Name = "d")] public string Device;     // the one computer this licence is for
@@ -127,6 +128,8 @@ namespace JesseMode
         public static string ProId { get { var l = Now; return l != null && !string.IsNullOrEmpty(l.Id) ? l.Id : s.ProId ?? ""; } }
         public static bool HasSession { get { return !string.IsNullOrEmpty(s.Session); } }
         public static bool TrialFree { get { return s.Trial; } }
+        // Cancelling: at once with the money back within the 7 days; after that only a plan that renews has something to stop
+        public static bool CanCancel { get { var l = Now; return CanRefund || (l != null && l.Pro && l.Src == "paddle" && l.Plan != "lifetime" && l.Renews); } }
         public static bool CanRefund { get { var l = Now; return l != null && l.Pro && ServerNow() < l.RefundUntil; } }
         public static void Forget() { lock (lk) { s = new Saved { Seen = s.Seen }; now = null; try { File.Delete(FilePath); } catch (IOException) { } } Raise(); }
         static void Raise() { var c = Changed; if (c != null) try { c(); } catch (Exception e) { Log(e); } }
@@ -148,7 +151,7 @@ namespace JesseMode
 
         [DataContract] class Err { [DataMember] public string error; }
         [DataContract] class AuthR { [DataMember] public string session, proId; }
-        [DataContract] class StatusR { [DataMember] public string licence, session; [DataMember] public bool trial; }
+        [DataContract] class StatusR { [DataMember] public string licence, session; [DataMember] public bool trial, refunded; }
         [DataContract] public class Price { [DataMember] public long amount; [DataMember] public string currency; }
         [DataContract] public class Prices { [DataMember] public Price monthly, yearly, lifetime; }
         [DataContract] public class PlansR { [DataMember] public Prices prices; [DataMember] public bool trial; [DataMember] public int trialDays, refundDays; }
@@ -213,11 +216,14 @@ namespace JesseMode
         public static SplitR SplitStatus(string job) { return Post<SplitR>("/split/status", Body("session", s.Session, "device", Device, "job", job)); }
         public static byte[] SplitFile(string job, string part) { return Convert.FromBase64String(Post<DataR>("/split/file", Body("session", s.Session, "device", Device, "job", job, "part", part)).data ?? ""); }
         public static PlansR Plans() { var r = Post<PlansR>("/plans", Body("session", s.Session, "device", Device)); lock (lk) s.Trial = r.trial; return r; }
-        public static string Checkout(string plan, string code) { return Post<UrlR>("/checkout", Body("session", s.Session, "device", Device, "plan", plan, "code", code ?? "")).url; }
+        // The date on the terms, privacy and refund pages of the website: sent with a payment or a cancellation, as what was agreed to
+        public const string PolicyVersion = "2026-12-20";
+        public static string Checkout(string plan, string code) { return Post<UrlR>("/checkout", Body("session", s.Session, "device", Device, "plan", plan, "code", code ?? "", "agreed", PolicyVersion)).url; }
         // A gift code from JesseMode: Pro for some days (or for life) without paying
         public static void Redeem(string code) { var r = Post<StatusR>("/redeem", Body("session", s.Session, "device", Device, "code", code)); Take(r.licence, null); }
         // mode "refund" (within 7 days) or "end" (stop renewing)
-        public static void Cancel(string mode, string reason = null) { var r = Post<StatusR>("/cancel", Body("session", s.Session, "device", Device, "mode", mode, "reason", reason ?? "")); Take(r.licence, null); }
+        // True when the money of the last payment is on its way back
+        public static bool Cancel(string mode, string reason = null) { var r = Post<StatusR>("/cancel", Body("session", s.Session, "device", Device, "mode", mode, "reason", reason ?? "", "agreed", reason == null ? "" : PolicyVersion)); Take(r.licence, null); return r.refunded; }
 
         // ---------- what the free plan allows ----------
         // The recording settings as they may be used: at most 720p and 60 FPS without Pro

@@ -9,11 +9,12 @@ using System.Windows.Threading;
 
 namespace JesseMode
 {
-    // What a new user sees first: sign in, or go on without an account
+    // What a new user sees first: the policies to agree to, then sign in, or go on without an account. After an update that changed
+    // the policies only the first step shows, then the program opens.
     class Login
     {
-        readonly Account acc = new Account(); readonly Action<Settings> go; Settings st; Stage s; bool leaving, changing; int turn;
-        public Login(Settings set, Action<Settings> then) { st = set; go = then; }
+        readonly Account acc = new Account(); readonly Action<Settings> go; Settings st; Stage s; bool leaving, changing; readonly bool fresh; int turn;
+        public Login(Settings set, bool isNew, Action<Settings> then) { st = set; fresh = isNew; go = then; }
 
         public static UIElement GoogleMark()
         {
@@ -47,7 +48,7 @@ namespace JesseMode
             var min = Stage.Plain("M0,5 L11,5", "Minimize"); min.Click += delegate { mine.WindowState = WindowState.Minimized; }; var x = Stage.Plain("M0,0 L11,11 M11,0 L0,11", "Close"); x.Click += delegate { mine.Close(); }; ctl.Children.Add(min); ctl.Children.Add(x);
             body = new StackPanel { Margin = new Thickness(38, 46, 38, 24), VerticalAlignment = VerticalAlignment.Center }; g.Children.Add(body); g.Children.Add(ctl);
             w.Content = new Border { CornerRadius = new CornerRadius(22), Background = B("Bg"), BorderBrush = B("RedEdge"), BorderThickness = new Thickness(1.5), Child = g };
-            Choose(""); w.Show(); w.Activate();
+            if (Policy.Agreed(st)) Choose(""); else Agree(); w.Show(); w.Activate();
         }
         Window Now { get { return s != null ? s.W : w; } }
         public void Front() { var x = Now; if (x == null) return; if (x.WindowState == WindowState.Minimized) x.WindowState = WindowState.Normal; x.Activate(); Foreground.Bring(new System.Windows.Interop.WindowInteropHelper(x).Handle); }
@@ -59,6 +60,19 @@ namespace JesseMode
         }
         StackPanel Row(double top) { var r = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, top, 0, 0) }; body.Children.Add(r); return r; }
 
+        void Agree()
+        {
+            Head(L.T("قبل أن تبدأ"), L.T("اقرأ السياسات ووافق عليها لاستخدام البرنامج."));
+            var pages = Policy.Pages(Policy.Terms, Policy.Privacy, Policy.Refund); pages.FlowDirection = Dir; pages.HorizontalAlignment = HorizontalAlignment.Center; pages.TextAlignment = TextAlignment.Center; pages.Margin = new Thickness(0, 20, 0, 20); body.Children.Add(pages);
+            var box = Policy.Box(L.T("قرأت شروط الاستخدام وسياسة الخصوصية وسياسة الاسترداد، وأوافق عليها.")); box.FlowDirection = Dir; box.HorizontalAlignment = HorizontalAlignment.Center; body.Children.Add(box);
+            var say = Text(L.T("وافق أولًا لتتابع."), 13, "RedHi", 10); say.Visibility = Visibility.Hidden; box.Checked += delegate { say.Visibility = Visibility.Hidden; };
+            Stage.Make(Dir, Row(10), L.T("أوافق وأتابع"), "#E0122F", null, delegate
+            {
+                if (box.IsChecked != true) { say.Visibility = Visibility.Visible; box.Focus(); return; }
+                st.Agreed = Policy.Version; st.Save(); if (fresh) Choose(""); else Enter();
+            });
+            LangRow(Agree);
+        }
         void Choose(string say)
         {
             Head(L.T("أهلًا بك في JesseMode"), L.T("سجّل الدخول للبدء")); var row = Row(26);
@@ -67,6 +81,10 @@ namespace JesseMode
             Stage.Make(Dir, row, L.T("المتابعة عبر Discord"), "#5865F2", DiscordMark(), delegate { Start("discord"); });
             Text(say != "" ? say : L.T(Account.MicrosoftReady ? "Google يحفظ إعداداتك في حسابك. Microsoft وDiscord يُظهران اسمك وصورتك فقط." : "Google يحفظ إعداداتك في حسابك. Discord يُظهر اسمك وصورتك فقط."), 13, say != "" ? "RedHi" : "Dim", 16);
             var low = Row(14); Stage.Link(Dir, low, L.T("المتابعة بدون حساب"), delegate { Enter(); });
+            LangRow(delegate { Choose(""); });
+        }
+        void LangRow(Action again)
+        {
             var lang = Row(16); Button langBtn = null; langBtn = Stage.Make(Dir, lang, L.NameOf(L.Lang), "#2A2A2C", new TextBlock { Text = "\uE774", FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 16, Foreground = Brushes.White }, delegate { MainUi.LangMenu(langBtn, delegate(string code) { if (code == L.Lang) return; L.Lang = code; st.Lang = code; var old = w; changing = true; Show(); old.Close(); changing = false; }); });
         }
         void Start(string kind)

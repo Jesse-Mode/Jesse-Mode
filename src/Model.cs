@@ -72,6 +72,7 @@ namespace JesseMode
     public class Settings
     {
         public bool WantVirtualMic, FirstRunDone, MicOffered, HearMyself, HearSounds = true, SendSounds = true, StartWithWindows, CloseToTray = true, VoiceOn = true, SoftDraw; public int DelaySec = 3; // a right click on a reaction plays it after this many seconds
+        public string Agreed = ""; // the version of the policies agreed to on this computer (Policy.Version)
         public string MicId = "", OutId = "", MonId = "", CurrentVoice = "deep";
         public bool AutoGain = true, WinMicFx, Eco = true; /* Eco: spend nothing on a voice nobody hears */ public string HeadphoneId = ""; // HeadphoneId: device the user said is a headset. WinMicFx: let Windows process the mic (off = raw sound, also for older settings)
         public double Strength = 100, MicGain = 100, MonVol = 100, SoundVol = 80, Gate = 15;
@@ -168,7 +169,7 @@ namespace JesseMode
         public byte[] Portable() { var s = Parse(Bytes()); s.TakeLocal(new Settings()); return s.Bytes(); }
         public void TakeLocal(Settings o)
         {
-            Games = o.Games; NotGames = o.NotGames; WantVirtualMic = o.WantVirtualMic; SoftDraw = o.SoftDraw; FirstRunDone = o.FirstRunDone; MicOffered = o.MicOffered; StartWithWindows = o.StartWithWindows; StartVer = o.StartVer; MicId = o.MicId; OutId = o.OutId; MonId = o.MonId; HeadphoneId = o.HeadphoneId; OutPrio = o.OutPrio; MicPrio = o.MicPrio;
+            Games = o.Games; NotGames = o.NotGames; WantVirtualMic = o.WantVirtualMic; SoftDraw = o.SoftDraw; FirstRunDone = o.FirstRunDone; Agreed = o.Agreed; MicOffered = o.MicOffered; StartWithWindows = o.StartWithWindows; StartVer = o.StartVer; MicId = o.MicId; OutId = o.OutId; MonId = o.MonId; HeadphoneId = o.HeadphoneId; OutPrio = o.OutPrio; MicPrio = o.MicPrio;
             HearMyself = o.HearMyself; Muted = o.Muted; WinW = o.WinW; WinH = o.WinH; WinX = o.WinX; WinY = o.WinY; Maximized = o.Maximized; Rec.Dir = o.Rec.Dir; Mom.Dir = o.Mom.Dir; ShotDir = o.ShotDir; MomOn = o.MomOn; Cross.On = o.Cross.On; BubbleY = o.BubbleY; HearOn = o.HearOn; NotifyApp = o.NotifyApp; NotifyWinOld = o.NotifyWinOld; NotifyWinOlds = o.NotifyWinOlds; NotifyWinSet = o.NotifyWinSet; HeardClips = o.HeardClips; // the saved voices are files on this computer
             foreach (var c in Channels) { var q = o.Channels.FirstOrDefault(x => x.Id == c.Id); c.Dev = q == null ? "" : q.Dev; c.Prio = q == null ? null : q.Prio; }
         }

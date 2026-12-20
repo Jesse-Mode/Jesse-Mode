@@ -310,3 +310,19 @@ Google يحفظ إعداداتك في حسابك. Discord يُظهر اسمك و
 تنزيل الصوت	Transferir o som
 مشروعك محفوظ في «المشاريع»، ويمكنك تنزيله متى اشتركت.	O seu projeto está guardado em “Projetos”. Pode transferi-lo quando subscrever.
 حُفظ المشروع: 	Projeto guardado: 
+ينتهي Pro الآن وترجع إلى الباقة المجانية، ويُرد إليك المبلغ كاملًا إلى طريقة الدفع نفسها خلال أسبوعين.	O Pro termina agora e voltas ao plano gratuito. O valor total será reembolsado no mesmo método de pagamento no prazo de duas semanas.
+رجعت إلى الباقة المجانية. سيُرد إليك المبلغ كاملًا إلى طريقة الدفع نفسها خلال أسبوعين.	Voltaste ao plano gratuito. O valor total será reembolsado no mesmo método de pagamento no prazo de duas semanas.
+رجعت إلى الباقة المجانية. لم يُخصم منك أي مبلغ، فلا يوجد مبلغ يُرد.	Voltaste ao plano gratuito. Nada foi cobrado, por isso não há nada a reembolsar.
+ينتهي Pro الآن وترجع إلى الباقة المجانية. لم يُخصم منك أي مبلغ.	O Pro termina agora e voltas ao plano gratuito. Nada foi cobrado.
+انتهت مدة الاسترداد ({0} أيام من الدفع)، لذلك لا يُرد المبلغ. يبقى Pro يعمل حتى {1} ثم يتوقف، ولن يُخصم منك شيء بعدها.	O prazo de reembolso ({0} dias após o pagamento) terminou, por isso o valor não é reembolsado. O Pro funciona até {1}, depois para, e nada mais será cobrado.
+اكتب سبب الإلغاء	Escreve o motivo
+قبل أن تبدأ	Antes de começar
+اقرأ السياسات ووافق عليها لاستخدام البرنامج.	Lê as políticas e aceita-as para usar a aplicação.
+قرأت شروط الاستخدام وسياسة الخصوصية وسياسة الاسترداد، وأوافق عليها.	Li os Termos de utilização, a Política de privacidade e a Política de reembolso, e concordo com eles.
+أوافق وأتابع	Concordar e continuar
+وافق أولًا لتتابع.	Concorda primeiro para continuar.
+قرأت شروط الاستخدام وسياسة الاسترداد، وأوافق عليهما قبل الدفع.	Li os Termos de utilização e a Política de reembolso, e concordo com eles antes de pagar.
+قرأت سياسة الاسترداد، وأوافق عليها قبل إلغاء الاشتراك.	Li a Política de reembolso e concordo com ela antes de cancelar.
+شروط الاستخدام	Termos de utilização
+سياسة الخصوصية	Política de privacidade
+سياسة الاسترداد	Política de reembolso

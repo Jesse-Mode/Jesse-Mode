@@ -1063,7 +1063,6 @@ Pro ينتهي في {0}.	Pro endet am {0}.
 لنقلها إلى جهاز آخر، سجّل الدخول بحساب Google.	Für einen anderen PC melde dich mit Google an.
 بطاقة أو PayPal أو Apple Pay أو Google Pay. الدفع آمن عبر Paddle، واسترداد كامل خلال {0} أيام.	Karte, PayPal, Apple Pay oder Google Pay. Sichere Zahlung über Paddle, volle Erstattung innerhalb von {0} Tagen.
 راسل الدعم	Hilfe per E-Mail
-رجعت إلى الباقة المجانية. إن كان قد خُصم مبلغ فسيعود إليك كاملًا خلال أيام.	Du bist wieder in der Gratisversion. Falls abgebucht wurde, erhältst du den ganzen Betrag in wenigen Tagen zurück.
 رجوع	Zurück
 رقم المستخدم:	Benutzer-ID:
 سنوي	jährlich
@@ -1097,7 +1096,6 @@ Pro ينتهي في {0}.	Pro endet am {0}.
 يمكنك إيقاف التجديد التلقائي: يبقى Pro يعمل حتى {0} ثم ترجع إلى الباقة المجانية، دون خصم جديد.	Du kannst die Verlängerung ausschalten: Pro bleibt bis {0}, dann Gratisversion ohne neue Abbuchung.
 يمكنك الإلغاء واسترداد المبلغ حتى {0}.	Kündigung mit Erstattung bis {0} möglich.
 يمكنك الإلغاء واسترداد المبلغ كاملًا خلال {0} أيام من الدفع أو التجديد.	Volle Erstattung bei Kündigung innerhalb von {0} Tagen nach Zahlung oder Verlängerung.
-ينتهي Pro الآن وترجع إلى الباقة المجانية، ويُعاد إليك المبلغ كاملًا إلى طريقة الدفع نفسها خلال أيام.	Pro endet jetzt und du kehrst zur Gratisversion zurück. Der ganze Betrag geht in wenigen Tagen auf dieselbe Zahlart zurück.
 استخدم الكود	Code einlösen
 استخدمت هذا الكود من قبل.	Diesen Code hast du schon benutzt.
 اكتب الكود الذي وصلك من JesseMode لتحصل على Pro بدون دفع.	Gib den Code von JesseMode ein, um Pro ohne Zahlung zu erhalten.
@@ -1175,3 +1173,19 @@ Pro ينتهي في {0}.	Pro endet am {0}.
 تنزيل الصوت	Ton herunterladen
 مشروعك محفوظ في «المشاريع»، ويمكنك تنزيله متى اشتركت.	Dein Projekt ist unter „Projekte“ gespeichert. Du kannst es herunterladen, sobald du ein Abo hast.
 حُفظ المشروع: 	Projekt gespeichert: 
+ينتهي Pro الآن وترجع إلى الباقة المجانية، ويُرد إليك المبلغ كاملًا إلى طريقة الدفع نفسها خلال أسبوعين.	Pro endet jetzt und du kehrst zur Gratisversion zurück. Der ganze Betrag wird innerhalb von zwei Wochen auf dieselbe Zahlart erstattet.
+رجعت إلى الباقة المجانية. سيُرد إليك المبلغ كاملًا إلى طريقة الدفع نفسها خلال أسبوعين.	Du bist wieder in der Gratisversion. Der ganze Betrag wird innerhalb von zwei Wochen auf dieselbe Zahlart erstattet.
+رجعت إلى الباقة المجانية. لم يُخصم منك أي مبلغ، فلا يوجد مبلغ يُرد.	Du bist wieder in der Gratisversion. Es wurde nichts abgebucht, also gibt es nichts zu erstatten.
+ينتهي Pro الآن وترجع إلى الباقة المجانية. لم يُخصم منك أي مبلغ.	Pro endet jetzt und du kehrst zur Gratisversion zurück. Es wurde nichts abgebucht.
+انتهت مدة الاسترداد ({0} أيام من الدفع)، لذلك لا يُرد المبلغ. يبقى Pro يعمل حتى {1} ثم يتوقف، ولن يُخصم منك شيء بعدها.	Die Erstattungsfrist ({0} Tage ab Zahlung) ist vorbei, daher wird der Betrag nicht erstattet. Pro läuft bis {1} weiter und endet dann. Danach wird nichts mehr abgebucht.
+اكتب سبب الإلغاء	Schreib deinen Grund
+قبل أن تبدأ	Bevor du startest
+اقرأ السياسات ووافق عليها لاستخدام البرنامج.	Lies die Richtlinien und stimme ihnen zu, um die App zu nutzen.
+قرأت شروط الاستخدام وسياسة الخصوصية وسياسة الاسترداد، وأوافق عليها.	Ich habe die Nutzungsbedingungen, die Datenschutzerklärung und die Erstattungsrichtlinie gelesen und stimme ihnen zu.
+أوافق وأتابع	Zustimmen und weiter
+وافق أولًا لتتابع.	Stimme zuerst zu, um fortzufahren.
+قرأت شروط الاستخدام وسياسة الاسترداد، وأوافق عليهما قبل الدفع.	Ich habe die Nutzungsbedingungen und die Erstattungsrichtlinie gelesen und stimme ihnen vor dem Bezahlen zu.
+قرأت سياسة الاسترداد، وأوافق عليها قبل إلغاء الاشتراك.	Ich habe die Erstattungsrichtlinie gelesen und stimme ihr vor der Kündigung zu.
+شروط الاستخدام	Nutzungsbedingungen
+سياسة الخصوصية	Datenschutzerklärung
+سياسة الاسترداد	Erstattungsrichtlinie

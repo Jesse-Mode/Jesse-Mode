@@ -80,6 +80,7 @@ global.fetch = async (url, o) => {
   if (u.host === 'sandbox-api.paddle.com') {
     const body = o && o.body ? JSON.parse(o.body) : null;
     if (u.pathname !== '/ips') calls.push({ method, path: u.pathname, body });
+    if (net.refundPending && u.pathname === '/adjustments' && method === 'POST') return answer(409, { error: { code: 'adjustment_pending_refund_request' } });
     if (net.notApproved && method === 'POST' && u.pathname === '/transactions') return answer(400, { error: { type: 'request_error', code: 'transaction_checkout_url_domain_is_not_approved' } });
     return answer(200, paddleAnswer(method, u, body));
   }

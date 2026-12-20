@@ -267,7 +267,16 @@ namespace JesseMode
             codes.Children.Add(ask); codes.Children.Add(code); codes.Children.Add(gift); p.Children.Add(codes);
             p.Children.Add(Line2(string.Format(L.T("سيُربط Pro بحسابك في {0}: {1}. ادخل بالحساب نفسه لتسترجعه على أي جهاز."), acc.Via, acc.Email), 13, "Dim", 10));
             p.Children.Add(new Border { Height = 12 });
-            Buttons(p, L.T("متابعة إلى الدفع"), delegate { ProCheckout(pick, code.Text.Trim()); }, L.T("رجوع"), delegate { ProOffer(null); });
+            var say = AgreeLine(p, L.T("قرأت شروط الاستخدام وسياسة الاسترداد، وأوافق عليهما قبل الدفع."), Policy.Terms, Policy.Refund);
+            Buttons(p, L.T("متابعة إلى الدفع"), delegate { if (say()) ProCheckout(pick, code.Text.Trim()); }, L.T("رجوع"), delegate { ProOffer(null); });
+        }
+        // The switch to turn on before paying or cancelling, and the pages it names. False, with a red line, while it is off.
+        Func<bool> AgreeLine(Panel p, string text, params string[] pages)
+        {
+            var box = Policy.Box(text); p.Children.Add(box); var links = Policy.Pages(pages); links.Margin = new Thickness(0, 8, 0, 14); p.Children.Add(links);
+            var say = new TextBlock { Style = S("Sub"), Foreground = B("RedHi"), Margin = new Thickness(0, -4, 0, 12), Text = L.T("وافق أولًا لتتابع."), Visibility = Visibility.Collapsed }; p.Children.Add(say);
+            box.Checked += delegate { say.Visibility = Visibility.Collapsed; };
+            return delegate { if (box.IsChecked == true) return true; say.Visibility = Visibility.Visible; box.Focus(); return false; };
         }
         TextBox CodeBox() { var t = new TextBox { Width = 200, MaxLength = 40, FlowDirection = FlowDirection.LeftToRight, CharacterCasing = CharacterCasing.Upper, Margin = new Thickness(8, 0, 8, 0), VerticalContentAlignment = VerticalAlignment.Center }; System.Windows.Automation.AutomationProperties.SetName(t, L.T("الكود")); return t; }
         // The server makes the checkout; the browser shows it; this window waits for the licence
@@ -382,11 +391,12 @@ namespace JesseMode
             }
             else if (l != null && l.Pro)
             {
-                // where «اشترك» was: «إلغاء الاشتراك». It works only within 7 days of paying; after that it is greyed and says why.
-                bool can = Pro.CanRefund;
+                // where «اشترك» was: «إلغاء الاشتراك». Within 7 days of paying: at once, with the money back. Later: the renewal stops.
+                // Nothing left to cancel (for life, or the renewal is off already): greyed, and it says why.
+                bool can = Pro.CanCancel;
                 var cancel = new Button { Content = L.T("إلغاء الاشتراك"), Padding = new Thickness(18, 9, 18, 9), Margin = new Thickness(0, 0, 10, 0), Opacity = can ? 1 : 0.45 };
-                if (can) cancel.Foreground = B("RedHi"); cancel.ToolTip = can ? string.Format(L.T("يمكنك الإلغاء واسترداد المبلغ حتى {0}."), Day(l.RefundUntil)) : L.T("انتهت مدة الإلغاء مع الاسترداد.");
-                cancel.Click += delegate { if (Pro.CanRefund) ProAskCancel(); else ProPassed(); }; b.Children.Add(cancel);
+                if (can) cancel.Foreground = B("RedHi"); cancel.ToolTip = Pro.CanRefund && !l.NothingPaid ? string.Format(L.T("يمكنك الإلغاء واسترداد المبلغ حتى {0}."), Day(l.RefundUntil)) : Pro.CanRefund ? null : L.T("انتهت مدة الإلغاء مع الاسترداد.");
+                cancel.Click += delegate { if (Pro.CanCancel) ProAskCancel(); else ProPassed(); }; b.Children.Add(cancel);
                 // auto-renew is its own switch, apart from cancelling: off = Pro stays until the end and nothing more is charged; on = Paddle charges at the next date
                 if (l.Src == "paddle" && l.Plan != "lifetime")
                 {
@@ -401,29 +411,34 @@ namespace JesseMode
 
         void ProAskCancel()
         {
-            var l = Pro.Now; bool trial = l != null && l.Status == "trialing";
+            var l = Pro.Now; bool trial = l != null && l.Status == "trialing", now = Pro.CanRefund; // not now: past the 7 days, only the renewal stops
             var p = OpenOverlay(L.T("إلغاء الاشتراك؟"));
-            p.Children.Add(Note(trial ? L.T("تنتهي التجربة المجانية الآن وترجع إلى الباقة المجانية. لم يُخصم منك أي مبلغ.") : L.T("ينتهي Pro الآن وترجع إلى الباقة المجانية، ويُعاد إليك المبلغ كاملًا إلى طريقة الدفع نفسها خلال أيام."), S("Sub")));
-            // the reason can only be emailed by the new server; until then a plain confirmation
+            p.Children.Add(Note(trial ? L.T("تنتهي التجربة المجانية الآن وترجع إلى الباقة المجانية. لم يُخصم منك أي مبلغ.") : !now ? string.Format(L.T("انتهت مدة الاسترداد ({0} أيام من الدفع)، لذلك لا يُرد المبلغ. يبقى Pro يعمل حتى {1} ثم يتوقف، ولن يُخصم منك شيء بعدها."), 7, l == null ? "" : Day(l.End)) : l != null && l.NothingPaid ? L.T("ينتهي Pro الآن وترجع إلى الباقة المجانية. لم يُخصم منك أي مبلغ.") : L.T("ينتهي Pro الآن وترجع إلى الباقة المجانية، ويُرد إليك المبلغ كاملًا إلى طريقة الدفع نفسها خلال أسبوعين."), S("Sub")));
             p.Children.Add(new TextBlock { Text = L.T("ما سبب الإلغاء؟"), FontSize = 14.5, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 4, 0, 8) });
-            string why = null; var picks = new StackPanel();
+            string why = null; var picks = new WrapPanel();
+            var head = new TextBlock { Style = S("Sub"), Text = L.T("تفاصيل (اختياري)"), Margin = new Thickness(0, 6, 0, 6) }; var more = new TextBox { MaxLength = 300 };
+            var say = new TextBlock { Style = S("Sub"), Foreground = B("RedHi"), Margin = new Thickness(0, 8, 0, 0), Visibility = Visibility.Collapsed };
             foreach (var k in CancelReasons)
             {
-                string reason = k; var r = new RadioButton { Style = S("Chip"), GroupName = "cancelwhy", Content = L.T(k), HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 6) };
-                r.Checked += delegate { why = reason; }; picks.Children.Add(r);
+                string reason = k; var r = new RadioButton { Style = S("Chip"), GroupName = "cancelwhy", Content = L.T(k), Margin = new Thickness(0, 0, 6, 6) };
+                r.Checked += delegate { why = reason; bool own = reason == CancelOther; head.Text = own ? L.T("اكتب سبب الإلغاء") : L.T("تفاصيل (اختياري)"); say.Visibility = Visibility.Collapsed; if (own) more.Focus(); }; picks.Children.Add(r);
             }
             p.Children.Add(picks);
-            p.Children.Add(new TextBlock { Style = S("Sub"), Text = L.T("تفاصيل (اختياري)"), Margin = new Thickness(0, 6, 0, 6) });
-            var more = new TextBox { MaxLength = 300 }; System.Windows.Automation.AutomationProperties.SetName(more, L.T("تفاصيل (اختياري)")); p.Children.Add(more);
-            var say = new TextBlock { Style = S("Sub"), Foreground = B("RedHi"), Margin = new Thickness(0, 8, 0, 0), Text = L.T("اختر سبب الإلغاء أولًا."), Visibility = Visibility.Collapsed }; p.Children.Add(say);
+            p.Children.Add(head); System.Windows.Automation.AutomationProperties.SetName(more, L.T("تفاصيل (اختياري)")); p.Children.Add(more);
+            p.Children.Add(say);
             p.Children.Add(new Border { Height = 14 });
+            var agreed = AgreeLine(p, L.T("قرأت سياسة الاسترداد، وأوافق عليها قبل إلغاء الاشتراك."), Policy.Refund);
             Buttons(p, L.T("إرسال وإلغاء الاشتراك"), delegate
             {
-                if (why == null) { say.Visibility = Visibility.Visible; return; }
-                string d = more.Text.Trim(); ProDoCancel("refund", d == "" ? why : why + " — " + d); // sent in Arabic: it is for the developer
+                string d = more.Text.Trim();
+                if (why == null) { say.Text = L.T("اختر سبب الإلغاء أولًا."); say.Visibility = Visibility.Visible; return; }
+                if (why == CancelOther && d == "") { say.Text = L.T("اكتب سبب الإلغاء"); say.Visibility = Visibility.Visible; more.Focus(); return; } // their own reason has to say something
+                if (!agreed()) return;
+                ProDoCancel(now ? "refund" : "end", d == "" ? why : why + " — " + d); // sent in Arabic: it is for the developer
             }, L.T("تراجع"), CloseOverlay);
         }
-        static readonly string[] CancelReasons = { "السعر مرتفع", "لا أستخدم البرنامج كثيرًا", "تنقصني ميزة أحتاجها", "واجهت أعطالًا أو مشاكل", "وجدت برنامجًا آخر", "سبب آخر" };
+        const string CancelOther = "سبب آخر";
+        static readonly string[] CancelReasons = { "السعر مرتفع", "لا أستخدم البرنامج كثيرًا", "تنقصني ميزة أحتاجها", "واجهت أعطالًا أو مشاكل", "وجدت برنامجًا آخر", CancelOther };
         // Past the 7 days: no refund. Stopping the renewal is always possible (the law asks for it), Pro stays until the end.
         void ProPassed()
         {
@@ -448,8 +463,8 @@ namespace JesseMode
             int my = ++proTurn; var p = OpenOverlay(mode == "refund" ? L.T("إلغاء الاشتراك") : L.T("التجديد التلقائي")); Busy(p, L.T("لحظة…"));
             Task.Factory.StartNew(delegate
             {
-                string err = null; bool passed = false;
-                try { Pro.Cancel(mode, reason); }
+                string err = null; bool passed = false, money = false;
+                try { money = Pro.Cancel(mode, reason); }
                 catch (ProException e) { passed = e.Code == "window_passed"; if (!passed) err = ProError(e); }
                 catch (Exception e) { Program.Log(e); err = ProError(e); }
                 w.Dispatcher.BeginInvoke(new Action(delegate
@@ -459,7 +474,7 @@ namespace JesseMode
                     if (err != null) { ProFail(err, delegate { ProDoCancel(mode, reason); }); return; }
                     var d = OpenOverlay(mode == "resume" ? L.T("عاد التجديد التلقائي") : mode == "end" ? L.T("أُوقف التجديد التلقائي") : L.T("أُلغي الاشتراك"));
                     if (mode == "resume") { var nl = Pro.Now; d.Children.Add(Note(string.Format(L.T("سيتجدد Pro ويُخصم تلقائيًا في {0}."), nl == null ? "" : Day(nl.End)), S("Sub"))); Buttons(d, L.T("حسنًا"), CloseOverlay, null, null); ProChanged(); return; }
-                    d.Children.Add(Note(mode == "end" ? L.T("يبقى Pro يعمل حتى نهاية المدة المدفوعة، ولن يُخصم منك شيء بعدها.") : L.T("رجعت إلى الباقة المجانية. إن كان قد خُصم مبلغ فسيعود إليك كاملًا خلال أيام."), S("Sub")));
+                    d.Children.Add(Note(mode == "end" ? L.T("يبقى Pro يعمل حتى نهاية المدة المدفوعة، ولن يُخصم منك شيء بعدها.") : money ? L.T("رجعت إلى الباقة المجانية. سيُرد إليك المبلغ كاملًا إلى طريقة الدفع نفسها خلال أسبوعين.") : L.T("رجعت إلى الباقة المجانية. لم يُخصم منك أي مبلغ، فلا يوجد مبلغ يُرد."), S("Sub")));
                     Buttons(d, L.T("حسنًا"), CloseOverlay, null, null); ProChanged();
                 }));
             });
