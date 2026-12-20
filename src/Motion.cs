@@ -9,16 +9,22 @@ using System.Windows.Threading;
 
 namespace JesseMode
 {
-    // How pages change: the old page leaves one way while the parts of the new one arrive from the other
+    // How pages change: the old page leaves one way and the new one arrives from the other, the way the side bar was travelled
     partial class MainUi
     {
-        static readonly string[] Pages = { "Mixer", "Voices", "Players", "Sounds", "Mix", "Cross", "Moments", "Record", "Library", "Settings" };
-        string page = "Mixer";
+        static readonly string[] Pages = { "Mixer", "Voices", "Sounds", "Players", "Cross", "Moments", "Record", "Mix", "Library", "Settings" };
+        string page = "Mixer"; DateTime pageAt;
+        bool PageSettled { get { return (DateTime.UtcNow - pageAt).TotalMilliseconds > 450; } } // a tab opened together with its page does not move on its own
 
         void ShowPage(string name)
         {
             if (name == page) return;
-            int to = Array.IndexOf(Pages, name); foreach (var q in Pages) F<FrameworkElement>("Pg" + q).Visibility = q == name ? Visibility.Visible : Visibility.Collapsed;
+            int to = Array.IndexOf(Pages, name); double way = to > Array.IndexOf(Pages, page) ? 1 : -1; pageAt = DateTime.UtcNow;
+            foreach (var q in Pages)
+            {
+                var e = F<FrameworkElement>("Pg" + q);
+                if (q == name) Fx.Come(e, 0, 48 * way, 70); else if (q == page) Fx.Go(e, 0, -24 * way); else Fx.Gone(e);
+            }
             page = name; PageHelpFace(); Fx.Slide(F<TranslateTransform>("NavMark"), Pages.Take(to).Count(q => F<FrameworkElement>("Nav" + q).Visibility == Visibility.Visible) * navStep); // a hidden button takes no place
             // a page always opens at its start: Settings on General, the mixer on its levels, every list scrolled to the top
             if (name == "Mixer" && mixTab != "mixer") ShowMixTab("mixer");

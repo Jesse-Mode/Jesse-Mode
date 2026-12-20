@@ -15,12 +15,12 @@
         <Image x:Name="Logo" DockPanel.Dock="Top" Width="44" Height="44" FlowDirection="LeftToRight" RenderOptions.BitmapScalingMode="Fant" ToolTip="Jesse Mode" Margin="0,0,0,18" WindowChrome.IsHitTestVisibleInChrome="True"/>
         <RadioButton x:Name="NavMixer" DockPanel.Dock="Top" Style="{StaticResource Nav}" Tag="&#xE9E9;" ToolTip="لوحة التحكم" AutomationProperties.Name="لوحة التحكم" IsChecked="True"/>
         <RadioButton x:Name="NavVoices" DockPanel.Dock="Top" Style="{StaticResource Nav}" Tag="&#xE720;" ToolTip="تعديل الأصوات" AutomationProperties.Name="تعديل الأصوات"/>
-        <RadioButton x:Name="NavPlayers" DockPanel.Dock="Top" Style="{StaticResource Nav}" Tag="" ToolTip="آخر كلمة" AutomationProperties.Name="آخر كلمة"/>
         <RadioButton x:Name="NavSounds" DockPanel.Dock="Top" Style="{StaticResource Nav}" Tag="" ToolTip="الرياكشنات" AutomationProperties.Name="الرياكشنات"/>
-        <RadioButton x:Name="NavMix" DockPanel.Dock="Top" Style="{StaticResource Nav}" Tag="" ToolTip="صوت واحد" AutomationProperties.Name="صوت واحد"/>
+        <RadioButton x:Name="NavPlayers" DockPanel.Dock="Top" Style="{StaticResource Nav}" Tag="" ToolTip="آخر كلمة" AutomationProperties.Name="آخر كلمة"/>
         <RadioButton x:Name="NavCross" DockPanel.Dock="Top" Style="{StaticResource Nav}" Tag="" ToolTip="Crosshair" AutomationProperties.Name="Crosshair"/>
         <RadioButton x:Name="NavMoments" DockPanel.Dock="Top" Style="{StaticResource Nav}" Tag="&#xE945;" ToolTip="المقتطفات" AutomationProperties.Name="المقتطفات"/>
         <RadioButton x:Name="NavRecord" DockPanel.Dock="Top" Style="{StaticResource Nav}" Tag="" ToolTip="تسجيل الشاشة" AutomationProperties.Name="تسجيل الشاشة"/>
+        <RadioButton x:Name="NavMix" DockPanel.Dock="Top" Style="{StaticResource Nav}" Tag="" ToolTip="صوت واحد" AutomationProperties.Name="صوت واحد"/>
         <RadioButton x:Name="NavLibrary" DockPanel.Dock="Top" Style="{StaticResource Nav}" Tag="&#xE8F1;" ToolTip="مكتبة المجتمع" AutomationProperties.Name="مكتبة المجتمع"/>
         <RadioButton x:Name="NavSettings" DockPanel.Dock="Top" Style="{StaticResource Nav}" Tag="&#xE713;" ToolTip="الإعدادات" AutomationProperties.Name="الإعدادات"/>
         <Button x:Name="BtnAccount" DockPanel.Dock="Bottom" Style="{StaticResource Round}" Width="44" Height="44" ToolTip="الحساب" AutomationProperties.Name="الحساب"><Grid Width="40" Height="40"><Ellipse x:Name="AccGlow" Fill="{StaticResource Red}" Margin="-3" Visibility="Collapsed" IsHitTestVisible="False"><Ellipse.Effect><BlurEffect Radius="10"/></Ellipse.Effect></Ellipse><Ellipse Fill="{StaticResource CardHi}"/><TextBlock x:Name="AccGlyph" Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" FontSize="17" HorizontalAlignment="Center" VerticalAlignment="Center"/><jv:Disc x:Name="AccDisc" Visibility="Collapsed"/></Grid></Button>
@@ -174,17 +174,6 @@
             <Button x:Name="BarHear" Width="46" Height="46" Padding="0" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="17" ToolTipService.InitialShowDelay="200" Content="&#xE7F6;" ToolTip="اسمع نفسي" Margin="0,0,8,0"/><Button x:Name="BarMute" Width="46" Height="46" Padding="0" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="17" ToolTipService.InitialShowDelay="200" Content="&#xE720;" ToolTip="كتم المايك" Margin="0,0,8,0"/><Button x:Name="BarStop" Width="46" Height="46" Padding="0" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="17" ToolTipService.InitialShowDelay="200" ToolTip="أوقف الرياكشنات"><Grid Width="22" Height="22"><Path FlowDirection="LeftToRight" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"><Path.Data><PathGeometry Figures="M4,8.2 L7,8.2 L14,4.6 L14,15.4 L7,11.8 L4,11.8 Z M6.6,11.8 L7.6,15.6 L9.4,15.6 L8.9,12.8 M16.4,6.9 L18.1,5.7 M16.7,10 L18.8,10 M16.4,13.1 L18.1,14.3"><PathGeometry.Transform><TransformGroup><ScaleTransform ScaleX="1.1" ScaleY="1.1" CenterX="10" CenterY="10"/><RotateTransform Angle="-28" CenterX="10" CenterY="10"/></TransformGroup></PathGeometry.Transform></PathGeometry></Path.Data></Path><Path x:Name="BarStopSlash" FlowDirection="LeftToRight" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Data="M2.5,2.5 L19.5,19.5"/></Grid></Button></StackPanel>
         </Grid></jv:Cut>
     </Grid>
-
-    <!-- "Quit completely": slides out beside the logo while the mouse is on it (App.cs, WireQuit). Width is animated, so the button is revealed from the logo side -->
-    <Border x:Name="QuitClip" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="62,19,0,0" Height="38" Width="0" Opacity="0" ClipToBounds="True" Visibility="Collapsed" WindowChrome.IsHitTestVisibleInChrome="True">
-      <Button x:Name="BtnQuit" HorizontalAlignment="Left" Width="38" Height="38" Cursor="Hand" Focusable="False" Foreground="{StaticResource RedHi}" ToolTip="إغلاق البرنامج نهائيًا، حتى من الخلفية" AutomationProperties.Name="إغلاق نهائي" WindowChrome.IsHitTestVisibleInChrome="True">
-        <Button.Template><ControlTemplate TargetType="Button">
-          <Border x:Name="b" CornerRadius="19" Background="{StaticResource CardHi}" BorderBrush="{StaticResource RedEdge}" BorderThickness="1">
-            <TextBlock x:Name="g" Text="&#xE7E8;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-          <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource Red}"/><Setter Property="Foreground" Value="White"/></Trigger></ControlTemplate.Triggers>
-        </ControlTemplate></Button.Template>
-      </Button>
-    </Border>
 
     <jv:Cut x:Name="Toast" Background="{StaticResource CardHi}" BorderBrush="{StaticResource RedHi}" BorderThickness="1" CornerRadius="10" Padding="18,11" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="72,0,0,104" Visibility="Collapsed" IsHitTestVisible="False" MaxWidth="620"><TextBlock x:Name="ToastText" FontSize="13.5" TextWrapping="Wrap"/></jv:Cut>
     <Canvas x:Name="TourLayer" Visibility="Collapsed" ClipToBounds="True"/>

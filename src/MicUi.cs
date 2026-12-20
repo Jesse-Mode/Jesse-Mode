@@ -153,13 +153,14 @@ namespace JesseMode
         }
         void ShowMixTab(string id)
         {
-            mixTab = id; if (st.MixTab != id) { st.MixTab = id; Dirty(); }
+            bool moves = mixTab != id && page == "Mixer" && PageSettled; mixTab = id; if (st.MixTab != id) { st.MixTab = id; Dirty(); }
             mixTools.Visibility = id == "mixer" ? Visibility.Visible : Visibility.Collapsed; mixBack.Visibility = id == "mixer" ? Visibility.Collapsed : Visibility.Visible;
             mixTitle.Text = id == "mic" ? L.T("إعداد المايك") : L.T("إعداد") + " " + ChanName(id);
             F<FrameworkElement>("MixBoard").Visibility = id == "mixer" ? Visibility.Visible : Visibility.Collapsed; F<FrameworkElement>("MicScroll").Visibility = id == "mic" ? Visibility.Visible : Visibility.Collapsed; F<FrameworkElement>("ChanScroll").Visibility = id == "mixer" || id == "mic" ? Visibility.Collapsed : Visibility.Visible;
             if (id == "mixer") foreach (var f in devFills) f();
             else if (id == "mic") { loading = true; FillOne(micCombo2, 0); loading = false; FillOne(micCombo2, 0); micLoading = true; micVolS.Value = st.MicVol; micLoading = false; }
             else BuildChannel(id);
+            if (moves) Fx.Come(F<FrameworkElement>(id == "mixer" ? "MixBoard" : id == "mic" ? "MicScroll" : "ChanScroll"), id == "mixer" ? -36 : 36, 0, 0);
         }
 
         // ---------- one app channel ----------

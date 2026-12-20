@@ -44,7 +44,7 @@ namespace JesseMode
             F<Image>("Logo").Source = Vinyl.Logo = NoTile((BitmapSource)Splash.Img("logo.png")); // only the J: the tile would be a white box in the dark look
             AutoStart(); BuildLists();
             Pro.Log = Program.Log; Pro.Load(); // before the voices: an agent voice stays on only with Pro
-            WireWindow(); WireQuit(); BuildJumpList(); NavArt(); WireBar(); WireVoices(); WireSounds(); WireSettings(); WireSupport(); BuildMixer(); WireAccount(); BuildTray(); BuildCapture(); BuildMix(); BuildPageHelp();
+            WireWindow(); BuildJumpList(); NavArt(); WireBar(); WireVoices(); WireSounds(); WireSettings(); WireSupport(); BuildMixer(); WireAccount(); BuildTray(); BuildCapture(); BuildMix(); BuildPageHelp();
             RefreshVoices(); RefreshSounds();
 
             eng.MicId = st.MicId; eng.OutId = st.OutId; eng.MonId = st.MonId;
@@ -223,38 +223,12 @@ namespace JesseMode
             new Thread(delegate() { Thread.Sleep(3000); Environment.Exit(0); }) { IsBackground = true }.Start();
         }
 
-        // "Quit completely" (the button by the logo, the taskbar menu, a second copy started with --quit): never to the tray.
+        // "Quit completely" (the menu of the tray icon, the taskbar menu, a second copy started with --quit): never to the tray.
         // If a One Sound mix is unsaved the question is on screen, so the window must be visible to be answered.
         public void QuitNow()
         {
             Shutdown();
             if (!exiting) ShowWindow();
-        }
-
-        // The button beside the logo: shown while the mouse is on the logo or on the button, and it slides out and back
-        readonly DispatcherTimer quitHide = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(380) };
-        bool quitOut; double quitW;
-        void WireQuit()
-        {
-            var logo = F<Image>("Logo"); var clip = F<Border>("QuitClip"); var btn = F<Button>("BtnQuit");
-            MouseEventHandler on = delegate { quitHide.Stop(); QuitSlide(true); };
-            MouseEventHandler off = delegate { quitHide.Stop(); quitHide.Start(); }; // a short wait, so the mouse can travel from the logo to the button
-            logo.MouseEnter += on; logo.MouseLeave += off; clip.MouseEnter += on; clip.MouseLeave += off;
-            quitHide.Tick += delegate { quitHide.Stop(); QuitSlide(false); };
-            w.Deactivated += delegate { quitHide.Stop(); QuitSlide(false); };
-            btn.Click += delegate { QuitNow(); };
-        }
-        void QuitSlide(bool open)
-        {
-            if (open == quitOut) return; quitOut = open;
-            var clip = F<Border>("QuitClip"); var btn = F<Button>("BtnQuit");
-            if (open) { btn.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity)); quitW = Math.Ceiling(btn.DesiredSize.Width); btn.Width = quitW; clip.Visibility = Visibility.Visible; }
-            double to = open ? quitW : 0;
-            if (!SystemParameters.ClientAreaAnimation) { clip.BeginAnimation(FrameworkElement.WidthProperty, null); clip.BeginAnimation(UIElement.OpacityProperty, null); clip.Width = to; clip.Opacity = open ? 1 : 0; if (!open) clip.Visibility = Visibility.Collapsed; return; }
-            var wa = new DoubleAnimation(to, TimeSpan.FromMilliseconds(open ? 280 : 180)) { EasingFunction = open ? (IEasingFunction)new BackEase { Amplitude = 0.3, EasingMode = EasingMode.EaseOut } : new CubicEase { EasingMode = EasingMode.EaseIn } };
-            var oa = new DoubleAnimation(open ? 1 : 0, TimeSpan.FromMilliseconds(open ? 200 : 140));
-            if (!open) wa.Completed += delegate { if (!quitOut) clip.Visibility = Visibility.Collapsed; };
-            clip.BeginAnimation(FrameworkElement.WidthProperty, wa); clip.BeginAnimation(UIElement.OpacityProperty, oa);
         }
 
         // Right-click on the taskbar icon: a "Quit completely" entry. It starts the program with --quit, which tells the running copy to close (Program.cs)

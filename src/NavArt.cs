@@ -9,12 +9,37 @@ using System.Windows.Shapes;
 namespace JesseMode
 {
     // Side-bar icons drawn in parts, so each can do its own small thing when the mouse arrives:
-    // the mixer's two knobs slide apart, the horn sends out sound, lightning strikes, the arrow rises in the screen.
+    // the mixer's two knobs slide apart, the mic fills up like a wave, the horn sends out sound, lightning strikes, the arrow rises in the screen.
     partial class MainUi
     {
         void NavArt()
         {
-            ArtMixer(F<RadioButton>("NavMixer")); ArtHorn(F<RadioButton>("NavSounds")); ArtReplay(F<RadioButton>("NavPlayers")); ArtBolt(F<RadioButton>("NavMoments")); ArtScreen(F<RadioButton>("NavRecord")); ArtCross(F<RadioButton>("NavCross")); ArtShuffle(F<RadioButton>("NavMix")); ArtBooks(F<RadioButton>("NavLibrary")); StopArt();
+            ArtMixer(F<RadioButton>("NavMixer")); ArtMic(F<RadioButton>("NavVoices")); ArtHorn(F<RadioButton>("NavSounds")); ArtReplay(F<RadioButton>("NavPlayers")); ArtBolt(F<RadioButton>("NavMoments")); ArtScreen(F<RadioButton>("NavRecord")); ArtCross(F<RadioButton>("NavCross")); ArtShuffle(F<RadioButton>("NavMix")); ArtBooks(F<RadioButton>("NavLibrary")); StopArt();
+        }
+        // Voices: a mic on its stand. The stand stays still; the mic itself appears from the bottom up behind the edge of a running wave,
+        // full of sound at first, and only its outline is left when the wave has passed.
+        void ArtMic(RadioButton rb)
+        {
+            const string head = "M7.6,5.4 A3.4,3.4 0 0 1 14.4,5.4 L14.4,9.6 A3.4,3.4 0 0 1 7.6,9.6 Z";
+            var c = ArtBox(); c.Children.Add(ArtLine(rb, "M4.4,9.6 A6.6,6.6 0 0 0 17.6,9.6 M11,16.2 L11,19.6 M7.6,19.6 L14.4,19.6"));
+            var wave = new StreamGeometry(); // everything under a wavy edge; it repeats every 7, so it can run sideways without a seam
+            using (var g = wave.Open())
+            {
+                g.BeginFigure(new Point(-21, 30), true, true);
+                for (double x = -21; x <= 43; x += 0.5) g.LineTo(new Point(x, -1.5 * Math.Sin(x * 2 * Math.PI / 7)), false, false);
+                g.LineTo(new Point(43, 30), false, false);
+            }
+            var run = new TranslateTransform(0, -3); wave.Transform = run; // at rest the edge is above the mic: all of it shows
+            var mic = new Canvas { Width = 22, Height = 22, Clip = wave }; c.Children.Add(mic);
+            var full = new Path { Data = Geometry.Parse(head), Opacity = 0 }; full.SetBinding(Shape.FillProperty, new Binding("Foreground") { Source = rb }); mic.Children.Add(full);
+            mic.Children.Add(ArtLine(rb, head));
+            rb.Tag = ""; rb.Content = c;
+            Hover.Set(rb, delegate
+            {
+                run.BeginAnimation(TranslateTransform.YProperty, ArtKeys(0, 15, 180, 10.5, 330, 11.5, 560, 5, 690, 6, 900, -3));
+                run.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(0, 21, TimeSpan.FromMilliseconds(900)) { FillBehavior = FillBehavior.Stop });
+                full.BeginAnimation(UIElement.OpacityProperty, ArtKeys(0, 0.75, 850, 0.75, 1150, 0));
+            });
         }
         // Last word: a mic inside a round replay arrow. The arrow turns once around it and the mic bobs.
         void ArtReplay(RadioButton rb)

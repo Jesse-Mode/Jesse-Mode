@@ -53,9 +53,10 @@ namespace JesseMode
         void ShowTab(string name)
         {
             if (tabbing) return; if (!Tabs.Contains(name)) name = "General"; tabbing = true;
-            if (st.SettingsTab != name) { st.SettingsTab = name; Dirty(); }
+            int was = Array.IndexOf(Tabs, st.SettingsTab); if (st.SettingsTab != name) { st.SettingsTab = name; Dirty(); }
             foreach (var t in Tabs) F<FrameworkElement>("Set" + t).Visibility = t == name ? Visibility.Visible : Visibility.Collapsed;
             F<RadioButton>("Tab" + name).IsChecked = true; tabbing = false;
+            int at = Array.IndexOf(Tabs, name); if (at != was && PageSettled) Fx.Come(F<FrameworkElement>("Set" + name), at > was ? 36 : -36, 0, 0);
             if (name == "Keys") RefreshKeys(); if (name == "Account") RefreshAccount();
         }
         // every language, each in its own name

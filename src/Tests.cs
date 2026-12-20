@@ -353,7 +353,7 @@ namespace JesseMode
             // the first-run tour: its steps, and where the bubble goes next to what it points at
             {
                 var ts = Tour.Steps;
-                Ok(ts.Length == 17 && ts[9].Target == "NavSounds" && ts[10].Target == "tip:wheel" && ts[10].Text.Contains("{0}") && ts[0].Target == "NavVoices" && ts[1].Target == "voice:giant" && ts[3].Target == "BarPower" && ts[5].Target == "mic:set" && ts[6].Target == "mic:test" && ts[8].Target == "mic:after" && ts[16].Target == "NavSettings" && ts.All(x => x.Text.Length > 0), "tour has the 17 steps in order, the wheel tip after Reactions");
+                Ok(ts.Length == 17 && ts[9].Target == "NavSounds" && ts[10].Target == "tip:wheel" && ts[10].Text.Contains("{0}") && ts[0].Target == "NavVoices" && ts[1].Target == "voice:giant" && ts[3].Target == "BarPower" && ts[5].Target == "mic:set" && ts[6].Target == "mic:test" && ts[8].Target == "mic:after" && ts[11].Target == "NavPlayers" && ts[14].Target == "NavMix" && ts[16].Target == "NavSettings" && ts.All(x => x.Text.Length > 0), "tour has the 17 steps in order, the wheel tip after Reactions");
                 Tour.Side sd;
                 var b1 = Tour.Place(new Tour.Box { X = 1100, Y = 100, W = 44, H = 44 }, 300, 120, 1200, 800, out sd); // a side-bar icon at the right edge
                 Ok(sd == Tour.Side.Left && b1.X + b1.W <= 1100 - 14 + 0.01 && b1.Y >= 8, "tour bubble goes left of a right-edge icon");

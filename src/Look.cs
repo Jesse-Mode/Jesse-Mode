@@ -19,6 +19,44 @@ namespace JesseMode
             if (!SystemParameters.ClientAreaAnimation) { t.Y = y; return; }
             t.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(y, TimeSpan.FromMilliseconds(320)) { EasingFunction = new BackEase { Amplitude = 0.35, EasingMode = EasingMode.EaseOut } });
         }
+        // ---- pages and tabs ----
+        // Arrives: fades in while it slides from (x, y) to its place. The page is drawn once as a picture and the picture moves, so a full page stays smooth.
+        public static void Come(FrameworkElement e, double x, double y, int delay)
+        {
+            Rest(e); e.Visibility = Visibility.Visible; if (Still(e)) return;
+            var t = new TranslateTransform(); e.RenderTransform = t; Picture(e);
+            e.BeginAnimation(UIElement.OpacityProperty, Wait(0, 1, 220, delay));
+            var ax = Wait(x, 0, 420, delay); ax.Completed += delegate { if (e.RenderTransform == t) Rest(e); };
+            t.BeginAnimation(TranslateTransform.XProperty, ax); t.BeginAnimation(TranslateTransform.YProperty, Wait(y, 0, 420, delay));
+        }
+        // Leaves: fades out toward (x, y), then takes no place. Coming back before the end cancels it.
+        public static void Go(FrameworkElement e, double x, double y)
+        {
+            if (Still(e)) { Gone(e); return; }
+            Rest(e); e.IsHitTestVisible = false; var t = new TranslateTransform(); e.RenderTransform = t; Picture(e);
+            var a = new DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(110)) { EasingFunction = Out };
+            a.Completed += delegate { if (e.RenderTransform == t) Gone(e); };
+            e.BeginAnimation(UIElement.OpacityProperty, a);
+            t.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(0, x, a.Duration) { EasingFunction = Out }); t.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(0, y, a.Duration) { EasingFunction = Out });
+        }
+        public static void Gone(FrameworkElement e) { e.Visibility = Visibility.Collapsed; Rest(e); }
+        // No movement: turned off in Windows, or nobody is looking
+        static bool Still(FrameworkElement e) { var h = Window.GetWindow(e); return !SystemParameters.ClientAreaAnimation || h == null || !h.IsVisible || h.WindowState == WindowState.Minimized; }
+        static void Rest(FrameworkElement e)
+        {
+            e.BeginAnimation(UIElement.OpacityProperty, null); e.ClearValue(UIElement.RenderTransformProperty); e.ClearValue(UIElement.CacheModeProperty); e.ClearValue(UIElement.IsHitTestVisibleProperty);
+        }
+        static void Picture(FrameworkElement e)
+        {
+            var s = PresentationSource.FromVisual(e); e.CacheMode = new BitmapCache(s == null || s.CompositionTarget == null ? 1 : s.CompositionTarget.TransformToDevice.M11) { SnapsToDevicePixels = true };
+        }
+        // Holds the first value during the delay, so nothing flashes before it arrives
+        static DoubleAnimationUsingKeyFrames Wait(double from, double to, int ms, int delay)
+        {
+            var k = new DoubleAnimationUsingKeyFrames { FillBehavior = FillBehavior.Stop };
+            k.KeyFrames.Add(new DiscreteDoubleKeyFrame(from, KeyTime.FromTimeSpan(TimeSpan.Zero))); if (delay > 0) k.KeyFrames.Add(new DiscreteDoubleKeyFrame(from, KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(delay))));
+            k.KeyFrames.Add(new EasingDoubleKeyFrame(to, KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(delay + ms)), Out)); return k;
+        }
         public static void Pop(FrameworkElement e, double from)
         {
             if (!SystemParameters.ClientAreaAnimation || e is TextBlock) return; // words never pop
