@@ -979,9 +979,7 @@ Pro {0}. ينتهي في {1} ولن يتجدد.	Pro {0}. {1} tarihinde biter, ye
 تعذّر الاتصال بالخادم. تأكد من الإنترنت ثم حاول.	Sunucuya ulaşılamadı. İnternetini kontrol et.
 تم فصل الكلام عن الموسيقى.	Ses ve müzik ayrıldı.
 الفصل متاح لمشتركي Pro فقط.	Ayırma yalnız Pro aboneleri içindir.
-وصلت للحد اليومي لفصل الأصوات. جرّب غدًا.	Bugünkü ayırma sınırına ulaştın. Yarın gel.
 انتهت جلستك. سجّل الدخول من جديد ثم حاول.	Oturumun sona erdi. Yeniden giriş yap.
-الصوت كبير جدًا للفصل. قصّه أولًا.	Ses ayırmak için çok büyük. Önce kırp.
 تعذّر تجهيز الصوت للفصل.	Ses ayırmaya hazırlanamadı.
 طلبات كثيرة في وقت قصير. انتظر دقيقة ثم حاول.	Çok fazla istek. Bir dakika bekle.
 خدمة الفصل غير متاحة الآن. حاول لاحقًا.	Ayırma şu an kullanılamıyor. Sonra dene.
@@ -1189,3 +1187,7 @@ Pro ينتهي في {0}.	Pro {0} tarihinde biter.
 شروط الاستخدام	Kullanım Koşulları
 سياسة الخصوصية	Gizlilik Politikası
 سياسة الاسترداد	İade Politikası
+استخدمت كل مرات الفصل ({0} كل {1} يومًا). يمكنك الفصل من جديد في {2}.	Tüm ayırma haklarını kullandın ({1} günde {0}). {2} tarihinde yeniden ayırabilirsin.
+الفصل متاح لصوت مدته {0} دقائق أو أقل. قصّه أولًا.	Yalnızca {0} dakika veya daha kısa sesler ayrılabilir. Önce kırp.
+تم فصل الكلام عن الموسيقى. بقي لك {0} من {1}.	Konuşma ve müzik ayrıldı. Kalan: {0}/{1}.
+فصل الكلام عن الموسيقى: 10 مرات كل 30 يومًا	Konuşmayı müzikten ayırma: 30 günde 10 kez

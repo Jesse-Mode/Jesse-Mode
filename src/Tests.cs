@@ -274,10 +274,11 @@ namespace JesseMode
                 double lv = Rms(x, 20000) / r0; Ok(lv > 0.45 && lv < 2, "level " + lv.ToString("0.00"));
             }
             // splitting a long sound: pieces small enough to send, covering all of it, and joined without a seam
-            foreach (int sec in new[] { 1, 122, 123, 240, 271, 600, SplitPieces.Longest })
+            foreach (int sec in new[] { 1, 122, 123, 240, 271, SplitPieces.Longest, 600 })
             {
                 int frames = sec * 48000 + 7; var plan = SplitPieces.Plan(frames); bool ok = plan[0][0] == 0 && plan[plan.Length - 1][0] + plan[plan.Length - 1][1] == frames;
                 for (int i = 0; i < plan.Length; i++) { if (plan[i][1] > 123 * 48000) ok = false; if (i > 0 && plan[i][0] + 2 * 48000 != plan[i - 1][0] + plan[i - 1][1]) ok = false; }
+                if (sec <= SplitPieces.Longest && plan.Length > 4) ok = false; // the server takes at most 4 pieces of one sound
                 Ok(ok, "split " + sec + " s in " + plan.Length + " pieces");
             }
             { var src = VoiceLike(160, 48000 * 250); var whole = new float[src.Length]; foreach (var pc in SplitPieces.Plan(src.Length / 2)) SplitPieces.Put(whole, SplitPieces.Cut(src, pc), pc); double far = 0; for (int i = 0; i < src.Length; i++) far = Math.Max(far, Math.Abs(src[i] - whole[i])); Ok(far < 1e-5, "the pieces join into the same sound"); }

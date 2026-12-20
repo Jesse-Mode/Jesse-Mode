@@ -326,3 +326,7 @@ Google يحفظ إعداداتك في حسابك. Discord يُظهر اسمك و
 شروط الاستخدام	Termos de utilização
 سياسة الخصوصية	Política de privacidade
 سياسة الاسترداد	Política de reembolso
+استخدمت كل مرات الفصل ({0} كل {1} يومًا). يمكنك الفصل من جديد في {2}.	Usaste todas as separações ({0} a cada {1} dias). Podes voltar a separar em {2}.
+الفصل متاح لصوت مدته {0} دقائق أو أقل. قصّه أولًا.	Só é possível separar sons até {0} minutos. Corta-o primeiro.
+تم فصل الكلام عن الموسيقى. بقي لك {0} من {1}.	Voz e música separadas. Restam {0} de {1}.
+فصل الكلام عن الموسيقى: 10 مرات كل 30 يومًا	Separar a voz da música: 10 vezes a cada 30 dias

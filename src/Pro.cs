@@ -31,7 +31,7 @@ namespace JesseMode
         [DataMember(Name = "exp")] public long Expires;    // works without the internet until then
     }
 
-    class ProException : Exception { public readonly string Code; public ProException(string code) : base(code) { Code = code; } }
+    class ProException : Exception { public readonly string Code; public int Of, Days; public long Until; public ProException(string code) : base(code) { Code = code; } }
 
     // JesseMode Pro on this computer: the licence, kept encrypted for this Windows user, checked against the server's public key,
     // bound to this computer, and safe against turning the clock back.
@@ -149,7 +149,7 @@ namespace JesseMode
         // Set up in this build: a server, and the key to check its licences
         public static bool Ready { get { return Config != null && !string.IsNullOrEmpty(Config.api) && Config.api.StartsWith("https://") && PublicKey() != null; } }
 
-        [DataContract] class Err { [DataMember] public string error; }
+        [DataContract] class Err { [DataMember] public string error; [DataMember] public int of, days; [DataMember] public long until; }
         [DataContract] class AuthR { [DataMember] public string session, proId; }
         [DataContract] class StatusR { [DataMember] public string licence, session; [DataMember] public bool trial, refunded; }
         [DataContract] public class Price { [DataMember] public long amount; [DataMember] public string currency; }
@@ -157,7 +157,7 @@ namespace JesseMode
         [DataContract] public class PlansR { [DataMember] public Prices prices; [DataMember] public bool trial; [DataMember] public int trialDays, refundDays; }
         [DataContract] class UrlR { [DataMember] public string url; [DataMember] public bool trial; }
         [DataContract] class TicketR { [DataMember] public string ticket; }
-        [DataContract] class JobR { [DataMember] public string job; }
+        [DataContract] public class JobR { [DataMember] public string job; [DataMember] public int left, of, days; } // how many sounds are left to split, of how many, in how many days
         [DataContract] public class SplitR { [DataMember] public string state, voice, music; }
         [DataContract] class DataR { [DataMember] public string data; }
 
@@ -178,9 +178,9 @@ namespace JesseMode
             catch (WebException e)
             {
                 var hr = e.Response as HttpWebResponse; if (hr == null) throw;
-                string code = "server"; try { using (var st = hr.GetResponseStream()) { var x = (Err)new DataContractJsonSerializer(typeof(Err)).ReadObject(st); if (x != null && !string.IsNullOrEmpty(x.error)) code = x.error; } } catch (Exception) { }
+                string code = "server"; Err x = null; try { using (var st = hr.GetResponseStream()) { x = (Err)new DataContractJsonSerializer(typeof(Err)).ReadObject(st); if (x != null && !string.IsNullOrEmpty(x.error)) code = x.error; } } catch (Exception) { }
                 if (code == "signin") lock (lk) { s.Session = null; Save(); }
-                throw new ProException(code);
+                throw new ProException(code) { Of = x == null ? 0 : x.of, Days = x == null ? 0 : x.days, Until = x == null ? 0 : x.until };
             }
         }
         static void Take(string licence, string session)
@@ -214,7 +214,8 @@ namespace JesseMode
             lock (lk) s.Trial = r.trial; Take(r.licence, r.session);
         }
         // One Sound: the server splits a sound (MP3) into its voice and its music. Blocks: call from a worker thread.
-        public static string SplitStart(byte[] mp3) { return Post<JobR>("/split/start", Body("session", s.Session, "device", Device, "audio", Convert.ToBase64String(mp3)), 120000).job; }
+        // next: the job of the first piece, when this is a further piece of the same sound
+        public static JobR SplitStart(byte[] mp3, string next) { return Post<JobR>("/split/start", Body("session", s.Session, "device", Device, "next", next ?? "", "audio", Convert.ToBase64String(mp3)), 120000); }
         public static SplitR SplitStatus(string job) { return Post<SplitR>("/split/status", Body("session", s.Session, "device", Device, "job", job)); }
         public static byte[] SplitFile(string job, string part) { return Convert.FromBase64String(Post<DataR>("/split/file", Body("session", s.Session, "device", Device, "job", job, "part", part)).data ?? ""); }
         public static PlansR Plans() { var r = Post<PlansR>("/plans", Body("session", s.Session, "device", Device)); lock (lk) s.Trial = r.trial; return r; }

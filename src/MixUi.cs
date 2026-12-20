@@ -265,29 +265,29 @@ namespace JesseMode
         {
             if (!Pro.On) { ProOffer(L.T("فصل الكلام")); return; }
             if (!Pro.HasSession) { ShowToast(L.T("سجّل الدخول بحسابك أولًا، ثم حاول.")); return; }
-            if (t.Src.Length / 2 > SplitPieces.Longest * SplitPieces.Rate) { ShowToast(MixSplitError("split_size")); return; }
+            if (t.Src.Length / 2 > SplitPieces.Longest * SplitPieces.Rate + SplitPieces.Rate / 2) { ShowToast(MixSplitError(new ProException("split_size"))); return; }
             t.Splitting = true; MixDraw();
             var data = t.Src;
             Task.Factory.StartNew(delegate
             {
-                float[] voice = null, music = null; byte[] vraw = null, mraw = null; string bad = null;
+                float[] voice = null, music = null; byte[] vraw = null, mraw = null; string bad = null; Pro.JobR first = null;
                 try
                 {
                     var plan = SplitPieces.Plan(data.Length / 2);
-                    if (plan.Length == 1) { if (!MixSplitOne(data, out voice, out music, out vraw, out mraw)) bad = L.T("تعذّر فصل هذا الصوت. جرّب صوتًا آخر."); }
+                    if (plan.Length == 1) { if (!MixSplitOne(data, ref first, out voice, out music, out vraw, out mraw)) bad = L.T("تعذّر فصل هذا الصوت. جرّب صوتًا آخر."); }
                     else
                     {
                         voice = new float[data.Length]; music = new float[data.Length];
                         foreach (var piece in plan)
                         {
                             float[] v, m; byte[] x, y;
-                            if (!MixSplitOne(SplitPieces.Cut(data, piece), out v, out m, out x, out y)) { bad = L.T("تعذّر فصل هذا الصوت. جرّب صوتًا آخر."); break; }
+                            if (!MixSplitOne(SplitPieces.Cut(data, piece), ref first, out v, out m, out x, out y)) { bad = L.T("تعذّر فصل هذا الصوت. جرّب صوتًا آخر."); break; }
                             SplitPieces.Put(voice, v, piece); SplitPieces.Put(music, m, piece);
                         }
                         if (bad == null) { vraw = MixMp3(voice, 1); mraw = MixMp3(music, 1); } // what the project keeps
                     }
                 }
-                catch (ProException e) { bad = MixSplitError(e.Code); }
+                catch (ProException e) { bad = MixSplitError(e); }
                 catch (TimeoutException) { bad = L.T("استغرق الفصل وقتًا طويلًا. حاول مرة أخرى."); }
                 catch (System.Net.WebException) { bad = L.T("تعذّر الاتصال بالخادم. تأكد من الإنترنت ثم حاول."); }
                 catch (OutOfMemoryException) { bad = L.T("الملف كبير جدًا."); }
@@ -298,15 +298,15 @@ namespace JesseMode
                     if (!mixTracks.Contains(t)) return; // deleted while it was being split
                     if (bad != null) { MixDraw(); ShowToast(bad); return; }
                     t.SrcVoice = voice; t.SrcMusic = music; t.VoiceRaw = vraw; t.MusicRaw = mraw; t.VoiceFile = t.MusicFile = null; t.Separated = true;
-                    MixApply(t, t.Edit, t.Name + ": " + L.T("تم فصل الكلام عن الموسيقى.")); // the editing tools go on the two parts too
+                    MixApply(t, t.Edit, t.Name + ": " + (first != null && first.of > 0 ? string.Format(L.T("تم فصل الكلام عن الموسيقى. بقي لك {0} من {1}."), first.left, first.of) : L.T("تم فصل الكلام عن الموسيقى."))); // the editing tools go on the two parts too
                 }));
             });
         }
         // One request: the sound goes as an MP3 (192 kbps), then we ask until its two parts are ready. False: the service could not split it.
-        static bool MixSplitOne(float[] data, out float[] voice, out float[] music, out byte[] vraw, out byte[] mraw)
+        static bool MixSplitOne(float[] data, ref Pro.JobR first, out float[] voice, out float[] music, out byte[] vraw, out byte[] mraw)
         {
             voice = music = null; vraw = mraw = null;
-            string job = Pro.SplitStart(MixMp3(data, 1)); Pro.SplitR r; var clock = System.Diagnostics.Stopwatch.StartNew(); int lost = 0;
+            var started = Pro.SplitStart(MixMp3(data, 1), first == null ? null : first.job); if (first == null) first = started; string job = started.job; Pro.SplitR r; var clock = System.Diagnostics.Stopwatch.StartNew(); int lost = 0;
             while (true)
             {
                 System.Threading.Thread.Sleep(2000); if (clock.Elapsed.TotalSeconds > 240) throw new TimeoutException();
@@ -316,14 +316,14 @@ namespace JesseMode
             }
             voice = MixFetch(job, "voice", r.voice, data.Length, out vraw); music = MixFetch(job, "music", r.music, data.Length, out mraw); return true;
         }
-        static string MixSplitError(string code)
+        static string MixSplitError(ProException e)
         {
-            switch (code)
+            switch (e.Code)
             {
                 case "pro": return L.T("الفصل متاح لمشتركي Pro فقط.");
-                case "split_limit": return L.T("وصلت للحد اليومي لفصل الأصوات. جرّب غدًا.");
+                case "split_limit": return string.Format(L.T("استخدمت كل مرات الفصل ({0} كل {1} يومًا). يمكنك الفصل من جديد في {2}."), e.Of, e.Days, new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddMilliseconds(e.Until).ToLocalTime().ToString("yyyy/MM/dd HH:mm", System.Globalization.CultureInfo.InvariantCulture));
                 case "signin": return L.T("انتهت جلستك. سجّل الدخول من جديد ثم حاول.");
-                case "split_size": return L.T("الصوت كبير جدًا للفصل. قصّه أولًا.");
+                case "split_size": return string.Format(L.T("الفصل متاح لصوت مدته {0} دقائق أو أقل. قصّه أولًا."), SplitPieces.Longest / 60);
                 case "split_format": return L.T("تعذّر تجهيز الصوت للفصل.");
                 case "busy": return L.T("طلبات كثيرة في وقت قصير. انتظر دقيقة ثم حاول.");
                 default: return L.T("خدمة الفصل غير متاحة الآن. حاول لاحقًا.");

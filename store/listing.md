@@ -65,7 +65,7 @@ Jesse Mode برنامج يجمع ما يحتاجه اللاعب وصانع ال�
 • تسجيل الشاشة والمقتطفات حتى 720p و60 إطارًا في الثانية.
 • 4 رياكشنات في العجلة.
 • 5 رياكشنات من المكتبة (ملفاتك الخاصة بلا حد).
-• «صوت واحد» (تحرير الأصوات ودمجها) مجاني مع حفظ المشروع. تنزيل الصوت وتحويل الفيديو إلى صوت وفصل الكلام عن الموسيقى تحتاج Pro.
+• «صوت واحد» (تحرير الأصوات ودمجها) مجاني مع حفظ المشروع. تنزيل الصوت وتحويل الفيديو إلى صوت وفصل الكلام عن الموسيقى (10 مرات كل 30 يومًا، حتى 5 دقائق لكل صوت) تحتاج Pro.
 • «آخر كلمة»، و«مقطع للنشر»، وتعديل الفيديو: غير متاحة إلا مع Pro.
 
 باقة Pro (شراء اختياري)
@@ -108,7 +108,7 @@ Jesse Mode is free to use with no time limit. The free version is limited to:
 • Screen recording and Moments up to 720p and 60 FPS.
 • 4 reactions on the wheel.
 • 5 reactions from the library (your own files are unlimited).
-• One Sound (edit and merge sounds) is free, and projects are saved. Downloading the sound, turning video into audio, and splitting voice from music need Pro.
+• One Sound (edit and merge sounds) is free, and projects are saved. Downloading the sound, turning video into audio, and splitting voice from music (10 times every 30 days, up to 5 minutes each) need Pro.
 • Last word, publishing clips and video editing are not available without Pro.
 
 JESSE MODE PRO (OPTIONAL PURCHASE)

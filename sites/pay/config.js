@@ -24,7 +24,9 @@ const config = {
   // The Firestore database of the project (the community library uses the same one)
   database: links.firebase.database,
 
-  splitsPerDay: 30,    // One Sound: how many times one Pro account can split a sound into voice and music in a day (each run costs about $0.01 on Replicate)
+  splits: 10,          // One Sound: how many sounds one Pro account can split into voice and music (each run costs about $0.01 on Replicate, a long sound takes up to 3) ...
+  splitDays: 30,       // ... in this many days, counted from the first one. Then it starts again.
+  splitSeconds: 300,   // the longest sound that can be split. The program says so too: SplitPieces.Longest in src/Split.cs
   refundDays: 7,       // cancel with a full refund only this many days after paying
   trialDays: 0,        // no Paddle trial (0): the program is free to use. With a trial, add monthlyTrial and yearlyTrial to the prices
   reportTo: links.support, // problem reports from the app are emailed here (Resend, RESEND_API_KEY)

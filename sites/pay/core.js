@@ -44,7 +44,7 @@ const db = new Proxy({}, { get(_, k) { const f = firebase(), v = f[k]; return ty
 const DAY = 86400000;
 const PADDLE = cfg.paddleEnv === 'production' ? 'https://api.paddle.com' : 'https://sandbox-api.paddle.com';
 
-class Fail extends Error { constructor(code, status) { super(code); this.code = code; this.status = status || 400; } }
+class Fail extends Error { constructor(code, status, more) { super(code); this.code = code; this.status = status || 400; this.more = more; } } // more: what the program shows with it
 
 // ---------- small helpers ----------
 const b64u = (b) => Buffer.from(b).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
@@ -300,6 +300,53 @@ async function splitJob(b, uid) {
   if (!d.exists || d.data().uid !== uid) throw new Fail('split_job', 404);
   return job;
 }
+// How long an MP3 plays, counted from its frames (what its header says of itself is not trusted). 0: not an MP3.
+const MP3_RATE = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320], MP3_RATE2 = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160];
+function mp3Seconds(b) {
+  let i = 0, t = 0;
+  if (b.length > 10 && b.toString('latin1', 0, 3) === 'ID3') i = 10 + ((b[6] & 127) << 21 | (b[7] & 127) << 14 | (b[8] & 127) << 7 | (b[9] & 127));
+  while (i + 4 <= b.length) {
+    const v = (b[i + 1] >> 3) & 3, r = b[i + 2] >> 4, s = (b[i + 2] >> 2) & 3;
+    if (b[i] !== 0xff || (b[i + 1] & 0xe0) !== 0xe0 || v === 1 || ((b[i + 1] >> 1) & 3) !== 1 || !r || r === 15 || s === 3) { i++; continue; }
+    const hz = [44100, 48000, 32000][s] >> (v === 3 ? 0 : v === 2 ? 1 : 2), one = v === 3;
+    t += (one ? 1152 : 576) / hz; i += Math.floor((one ? 144 : 72) * (one ? MP3_RATE : MP3_RATE2)[r] * 1000 / hz) + ((b[i + 2] >> 1) & 1);
+  }
+  return t;
+}
+// Counts one sound before it is split, so two at once can't both slip under the limit; a further piece of the same sound is free.
+// Gives how many are left.
+async function splitCount(uid, next, sec) {
+  const ref = db.collection('splitUse').doc(uid), now = Date.now(), days = cfg.splitDays * DAY;
+  if (next && !/^[a-z0-9]{8,64}$/.test(next)) throw new Fail('split_job');
+  return db.runTransaction(async (tx) => {
+    const d = (await tx.get(ref)).data() || {}, on = d.from && now - d.from < days, n = on ? d.n || 0 : 0;
+    if (next) {
+      const first = db.collection('splitJobs').doc(next), x = (await tx.get(first)).data();
+      if (!x || x.uid !== uid || x.root || x.back || !x.sec || now - x.at > 36e5) throw new Fail('split_job', 404);
+      if (x.sec + sec > cfg.splitSeconds + 10 || x.pieces >= 4) throw new Fail('split_size', 413); // 10: the pieces overlap a little
+      tx.set(first, { sec: x.sec + sec, pieces: x.pieces + 1 }, { merge: true }); return Math.max(0, cfg.splits - n);
+    }
+    if (sec > cfg.splitSeconds + 5) throw new Fail('split_size', 413);
+    if (n >= cfg.splits) throw new Fail('split_limit', 429, { of: cfg.splits, days: cfg.splitDays, until: d.from + days });
+    tx.set(ref, { from: on ? d.from : now, n: n + 1, last: now }); return cfg.splits - n - 1;
+  });
+}
+// A sound that could not be split does not count. job: its first piece, if that one was taken. failed: the service took it and then gave
+// up; then only the first piece gives the use back, so a later broken piece can't turn the earlier ones into free ones.
+async function splitBack(uid, job, failed) {
+  const ref = db.collection('splitUse').doc(uid);
+  try {
+    await db.runTransaction(async (tx) => {
+      const d = (await tx.get(ref)).data() || {};
+      if (job) {
+        const first = db.collection('splitJobs').doc(job), x = (await tx.get(first)).data();
+        if (!x || x.uid !== uid || x.back || (failed && (x.root || x.pieces > 1)) || x.at < (d.from || 0)) return;
+        tx.set(first, { back: true }, { merge: true });
+      }
+      if (d.n > 0) tx.set(ref, { n: d.n - 1, from: d.n > 1 ? d.from : 0 }, { merge: true });
+    });
+  } catch (e) { console.error('split back', e && e.message); }
+}
 async function replicate(method, path, body) {
   const r = await fetch('https://api.replicate.com' + path, { method, headers: { Authorization: 'Bearer ' + REPLICATE_API_TOKEN.value(), 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
   const j = await r.json().catch(() => ({}));
@@ -395,28 +442,23 @@ const routes = {
   },
 
   // ---- One Sound: splitting one sound into its voice and its music (Demucs on Replicate) ----
-  // The program sends the sound (MP3, at most about 2 minutes), gets a job, asks about it every few seconds,
-  // then downloads the two parts. Only for Pro, and at most cfg.splitsPerDay a day per account (each run costs money).
+  // The program sends the sound (MP3, at most about 2 minutes), gets a job, asks about it every few seconds, then downloads the two
+  // parts. A longer sound comes in pieces: each one after the first names the first one's job (next), and all of them count as one sound.
+  // Only for Pro, cfg.splits sounds of at most cfg.splitSeconds in cfg.splitDays days per account (each run costs money).
   async '/split/start'(b) {
     const uid = await splitPro(b); brake('split:' + uid, 6);
     const audio = String(b.audio || '');
     if (!audio || audio.length > 4600000 || !/^[A-Za-z0-9+/=]+$/.test(audio)) throw new Fail('split_size', 413);
-    const mp3 = Buffer.from(audio, 'base64');
-    const isMp3 = mp3.length > 1000 && ((mp3[0] === 0x49 && mp3[1] === 0x44 && mp3[2] === 0x33) || (mp3[0] === 0xff && (mp3[1] & 0xe0) === 0xe0));
-    if (!isMp3) throw new Fail('split_format');
-    // the day's count goes up first, so two at once can't both slip under the limit
-    const day = new Date().toISOString().slice(0, 10), ref = db.collection('splitUse').doc(uid), max = cfg.splitsPerDay || 30;
-    await db.runTransaction(async (tx) => {
-      const d = (await tx.get(ref)).data() || {}; const n = d.day === day ? d.n || 0 : 0;
-      if (n >= max) throw new Fail('split_limit', 429);
-      tx.set(ref, { day, n: n + 1, last: Date.now() });
-    });
-    let url;
-    try { url = await replicateUpload(mp3); } catch (e) { console.error('replicate upload', e.message); url = 'data:audio/mpeg;base64,' + audio; }
-    const p = await replicate('POST', '/v1/predictions', { version: cfg.splitVersion || DEMUCS, input: { audio: url, isolate_stem: 'vocals', format: 'mp3' } });
-    if (!p || !/^[a-z0-9]+$/.test(String(p.id || ''))) throw new Fail('split_failed', 502);
-    await db.collection('splitJobs').doc(p.id).set({ uid, at: Date.now() });
-    return { job: p.id };
+    const mp3 = Buffer.from(audio, 'base64'), sec = mp3Seconds(mp3); if (!sec) throw new Fail('split_format');
+    const next = String(b.next || ''), left = await splitCount(uid, next, sec);
+    try {
+      let url;
+      try { url = await replicateUpload(mp3); } catch (e) { console.error('replicate upload', e.message); url = 'data:audio/mpeg;base64,' + audio; }
+      const p = await replicate('POST', '/v1/predictions', { version: cfg.splitVersion || DEMUCS, input: { audio: url, isolate_stem: 'vocals', format: 'mp3' } });
+      if (!p || !/^[a-z0-9]+$/.test(String(p.id || ''))) throw new Fail('split_failed', 502);
+      await db.collection('splitJobs').doc(p.id).set(next ? { uid, at: Date.now(), root: next } : { uid, at: Date.now(), sec, pieces: 1 });
+      return { job: p.id, left, of: cfg.splits, days: cfg.splitDays };
+    } catch (e) { await splitBack(uid, next); throw e; } // the service did not take it: it does not count
   },
   async '/split/status'(b) {
     const uid = await splitPro(b), job = await splitJob(b, uid);
@@ -427,7 +469,7 @@ const routes = {
       if (!o.vocals || !o.no_vocals) throw new Fail('split_failed', 502);
       return { state: 'done', voice: String(o.vocals), music: String(o.no_vocals) };
     }
-    if (st === 'failed' || st === 'canceled') { console.error('split failed', job, p.error); return { state: 'failed' }; }
+    if (st === 'failed' || st === 'canceled') { console.error('split failed', job, p.error); await splitBack(uid, job, true); return { state: 'failed' }; }
     return { state: 'working' };
   },
   // If the program can't download a part by itself, it comes through here (only the owner's job, only Replicate's files)
@@ -915,7 +957,7 @@ async function handle({ method, path, header, raw }) {
     if (!routes[path]) throw new Fail('route', 404);
     return { status: 200, body: await routes[path](body) };
   } catch (e) {
-    if (e instanceof Fail) return { status: e.status, body: { error: e.code } };
+    if (e instanceof Fail) return { status: e.status, body: { error: e.code, ...e.more } };
     console.error(e); return { status: 500, body: { error: 'server' } };
   }
 }

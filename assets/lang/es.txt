@@ -979,9 +979,7 @@ Pro {0}. ينتهي في {1} ولن يتجدد.	Pro {0}. Termina el {1} y no se 
 تعذّر الاتصال بالخادم. تأكد من الإنترنت ثم حاول.	No se pudo conectar con el servidor. Comprueba tu internet.
 تم فصل الكلام عن الموسيقى.	Voz y música separadas.
 الفصل متاح لمشتركي Pro فقط.	La separación es solo para suscriptores Pro.
-وصلت للحد اليومي لفصل الأصوات. جرّب غدًا.	Has llegado al límite de separaciones de hoy. Vuelve mañana.
 انتهت جلستك. سجّل الدخول من جديد ثم حاول.	Tu sesión terminó. Inicia sesión de nuevo.
-الصوت كبير جدًا للفصل. قصّه أولًا.	El sonido es demasiado grande para separarlo. Recórtalo antes.
 تعذّر تجهيز الصوت للفصل.	No se pudo preparar el sonido para separarlo.
 طلبات كثيرة في وقت قصير. انتظر دقيقة ثم حاول.	Demasiadas solicitudes. Espera un minuto.
 خدمة الفصل غير متاحة الآن. حاول لاحقًا.	La separación no está disponible ahora. Prueba más tarde.
@@ -1189,3 +1187,7 @@ Pro ينتهي في {0}.	Pro termina el {0}.
 شروط الاستخدام	Términos de uso
 سياسة الخصوصية	Política de privacidad
 سياسة الاسترداد	Política de reembolso
+استخدمت كل مرات الفصل ({0} كل {1} يومًا). يمكنك الفصل من جديد في {2}.	Has usado todas tus separaciones ({0} cada {1} días). Podrás volver a separar el {2}.
+الفصل متاح لصوت مدته {0} دقائق أو أقل. قصّه أولًا.	Solo se pueden separar sonidos de {0} minutos o menos. Recórtalo primero.
+تم فصل الكلام عن الموسيقى. بقي لك {0} من {1}.	Voz y música separadas. Te quedan {0} de {1}.
+فصل الكلام عن الموسيقى: 10 مرات كل 30 يومًا	Separar la voz de la música: 10 veces cada 30 días

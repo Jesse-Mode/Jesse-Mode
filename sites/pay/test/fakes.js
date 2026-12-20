@@ -26,10 +26,11 @@ function query(c, f) {
 function col(c) { return Object.assign(query(c, (d) => d), { doc: (id) => doc(c + '/' + id), add: async (v) => { const r = doc(c + '/r' + String(++auto).padStart(4, '0')); await r.set(v); return r; } }); }
 const store = {
   collection: col,
-  runTransaction: async (f) => {
+  // one after another, as Firestore makes them behave
+  runTransaction: (f) => (store.turn = (store.turn || Promise.resolve()).catch(() => {}).then(async () => {
     const todo = [], tx = { get: (r) => r.get(), set: (r, v, o) => { todo.push(() => r.set(v, o)); }, update: (r, v) => { todo.push(() => r.update(v)); }, create: (r, v) => { todo.push(() => r.create(v)); } };
     const out = await f(tx); for (const t of todo) await t(); return out;
-  }
+  }))
 };
 
 const MS = '11111111-2222-3333-4444-555555555555';
@@ -83,6 +84,11 @@ global.fetch = async (url, o) => {
     if (net.refundPending && u.pathname === '/adjustments' && method === 'POST') return answer(409, { error: { code: 'adjustment_pending_refund_request' } });
     if (net.notApproved && method === 'POST' && u.pathname === '/transactions') return answer(400, { error: { type: 'request_error', code: 'transaction_checkout_url_domain_is_not_approved' } });
     return answer(200, paddleAnswer(method, u, body));
+  }
+  if (u.host === 'api.replicate.com') { // net.split: what the splitting service does now
+    const say = net.split || {}; if (u.pathname === '/v1/files') return answer(200, { urls: { get: 'https://api.replicate.com/v1/files/f' } });
+    if (method === 'POST') return say.refuse ? answer(402, { title: 'Insufficient credit' }) : answer(201, { id: 'jobjobjob' + ++auto });
+    return answer(200, say.fail ? { status: 'failed' } : { status: 'succeeded', output: { vocals: 'https://replicate.delivery/v', no_vocals: 'https://replicate.delivery/m' } });
   }
   throw new Error('a request to ' + u.host + ' that no test expects');
 };

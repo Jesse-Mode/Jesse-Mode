@@ -6,7 +6,7 @@ namespace JesseMode
     // 5 MB. The pieces overlap a little and are joined with a soft change from one to the next, so no seam is heard.
     static class SplitPieces
     {
-        public const int Rate = 48000, Most = 120, Overlap = 2, Longest = 20 * 60; // seconds
+        public const int Rate = 48000, Most = 120, Overlap = 2, Longest = 5 * 60; // seconds. Longest: the server refuses more too (splitSeconds in sites/pay/config.js)
         // Where every piece starts and how long it is, in frames. A sound that fits in one request stays whole.
         public static int[][] Plan(int frames)
         {

@@ -256,7 +256,7 @@ namespace JesseMode
             tray.ContextMenuStrip = m;
         }
 
-        void ShowToast(string s) { F<TextBlock>("ToastText").Text = s; F<Border>("Toast").Visibility = Visibility.Visible; toastT.Stop(); toastT.Start(); }
+        void ShowToast(string s) { F<TextBlock>("ToastText").Text = s; F<Border>("Toast").Visibility = Visibility.Visible; toastT.Stop(); toastT.Interval = TimeSpan.FromSeconds(Math.Max(3.5, Math.Min(8, (s ?? "").Length * 0.08))); toastT.Start(); } // a long message stays long enough to be read
 
         // ---------- actions ----------
         void Act(string a)
