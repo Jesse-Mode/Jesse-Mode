@@ -99,7 +99,7 @@ namespace JesseMode
         Button DelBadge(string name, Action del)
         {
             var b = new Button { Tag = "del", Width = 30, Height = 30, Padding = new Thickness(0), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(-5, -7, 0, 0), ToolTip = L.T("حذف") + " " + name, Cursor = Cursors.Hand };
-            b.Template = new ControlTemplate(typeof(Button)) { VisualTree = new FrameworkElementFactory(typeof(ContentPresenter)) }; // only the circle, no button frame
+            b.Style = S("Bare"); // only the circle, no button frame
             var face = new Grid { Width = 26, Height = 26, Background = Brushes.Transparent };
             var ring = new System.Windows.Shapes.Ellipse { Fill = B("Red"), Stroke = B("Panel"), StrokeThickness = 2 }; face.Children.Add(ring);
             var x = new System.Windows.Shapes.Path { Data = Geometry.Parse("M 8.5,8.5 L 17.5,17.5 M 17.5,8.5 L 8.5,17.5"), Stroke = Brushes.White, StrokeThickness = 2.6, StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round };

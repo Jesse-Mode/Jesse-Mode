@@ -98,7 +98,7 @@ namespace JesseMode
         // Last word: listen to what the user hears (HearApp: one program's exe, "" = everything except Jesse Mode) and the pieces saved from it
         public bool HearOn = true, HeardNoMic; public string HearApp = ""; public double HearSec = 10; public List<Heard> HeardClips = new List<Heard>();
         // The reactions wheel (Alt+J). NoWheel: false = on. WheelDelay: seconds before the chosen reaction plays (WheelNoWait = at once)
-        public bool NoWheel, WheelNoWait; public int WheelCount = 8, WheelDelay = 3; public double WheelSens = 50, WheelSize = 100;
+        public bool NoOffer; /* turned off from the dashboard: the Pro window at start */ public bool NoWheel, WheelNoWait; public int WheelCount = 8, WheelDelay = 3; public double WheelSens = 50, WheelSize = 100;
         public MicSet Mic; public string MicPre = "m_natural", MixTab = "mixer"; public List<MicPreset> MicPresets = new List<MicPreset>(); public List<string> MicFavs = new List<string>();
 
         // Moments, recording, crosshair and the floating logo. Moments starts off, because it records the screen.

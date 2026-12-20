@@ -8,6 +8,38 @@ using System.Windows.Media.Animation;
 
 namespace JesseMode
 {
+    // A button goes in while it is held down, and comes back when it is let go (the mouse or the space key).
+    // The styles in Theme.xaml say when: <Setter Property="jv:Press.State" Value="1"/> in their IsPressed trigger.
+    public static class Press
+    {
+        public static readonly DependencyProperty StateProperty = DependencyProperty.RegisterAttached("State", typeof(int), typeof(Press), new PropertyMetadata(0, Changed));
+        public static int GetState(DependencyObject d) { return (int)d.GetValue(StateProperty); }
+        public static void SetState(DependencyObject d, int v) { d.SetValue(StateProperty, v); }
+
+        class Dip { public ScaleTransform Scale = new ScaleTransform(); public DateTime At; public double To = 1; }
+        static readonly ConditionalWeakTable<UIElement, Dip> dips = new ConditionalWeakTable<UIElement, Dip>();
+        const int In = 70, Back = 150; // ms. Even the quickest click is seen: the way back starts only after the way in has ended
+
+        // about 3 pixels on every side, whatever the size
+        public static double Depth(double width) { return Math.Max(0.9, Math.Min(0.975, 1 - 6 / Math.Max(1, width))); }
+        static void Changed(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            if (VisualTreeHelper.GetChildrenCount(d) == 0) return; var face = VisualTreeHelper.GetChild(d, 0) as FrameworkElement; if (face == null) return;
+            Dip p; if (!dips.TryGetValue(face, out p)) { p = new Dip(); Over(face, p.Scale); dips.Add(face, p); }
+            bool down = (int)e.NewValue == 1, still = !SystemParameters.ClientAreaAnimation; if (down) { p.At = DateTime.UtcNow; p.To = Depth(face.ActualWidth); }
+            var a = new DoubleAnimationUsingKeyFrames(); double left = down ? In : Math.Max(0, In - (DateTime.UtcNow - p.At).TotalMilliseconds);
+            if (down || left > 0) a.KeyFrames.Add(new LinearDoubleKeyFrame(p.To, KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(still ? 0 : left))));
+            if (!down) a.KeyFrames.Add(new EasingDoubleKeyFrame(1, KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(still ? 0 : left + Back)), new CubicEase { EasingMode = EasingMode.EaseOut }));
+            p.Scale.BeginAnimation(ScaleTransform.ScaleXProperty, a); p.Scale.BeginAnimation(ScaleTransform.ScaleYProperty, a);
+        }
+        // Ours goes next to a transform the template already moves
+        public static void Over(UIElement e, params Transform[] mine)
+        {
+            var g = new TransformGroup(); var old = e.RenderTransform; if (old != null && !old.IsFrozen && old != Transform.Identity) g.Children.Add(old);
+            foreach (var t in mine) g.Children.Add(t); e.RenderTransform = g; if (e.RenderTransformOrigin == new Point()) e.RenderTransformOrigin = new Point(0.5, 0.5);
+        }
+    }
+
     // When the mouse reaches any button, its icon makes one short move: the gear turns once, other icons wiggle,
     // and words lift a little. It plays once per visit, never in a loop.
     static class Hover
@@ -67,13 +99,12 @@ namespace JesseMode
         static Parts PartsOf(UIElement e)
         {
             Parts p; if (made.TryGetValue(e, out p)) return p; p = new Parts();
-            var g = new TransformGroup(); var old = e.RenderTransform; if (old != null && !old.IsFrozen && old != Transform.Identity) g.Children.Add(old);
-            g.Children.Add(p.Turn); g.Children.Add(p.Lift); e.RenderTransform = g; e.RenderTransformOrigin = new Point(0.5, 0.5); made.Add(e, p); return p;
+            Press.Over(e, p.Turn, p.Lift); e.RenderTransformOrigin = new Point(0.5, 0.5); made.Add(e, p); return p;
         }
         // The icon inside the button: a glyph, or a drawn shape. Without one, the words.
         static UIElement Icon(ButtonBase b, out string glyph)
         {
-            glyph = null; var t = Find<TextBlock>(b, x => !string.IsNullOrEmpty(x.Text) && x.FontFamily.Source.Contains("Assets") || !string.IsNullOrEmpty(x.Text) && x.FontFamily.Source.Contains("Fluent"));
+            glyph = null; var t = Find<TextBlock>(b, x => !string.IsNullOrEmpty(x.Text) && (x.FontFamily.Source.StartsWith("Segoe MDL2") || x.FontFamily.Source.StartsWith("Segoe Fluent")));
             if (t != null) { glyph = t.Text; return t; }
             var s = Find<System.Windows.Shapes.Path>(b, x => true); if (s != null) { var host = VisualTreeHelper.GetParent(s) as UIElement; return host is Grid && VisualTreeHelper.GetChildrenCount(host) > 1 ? host : s; }
             if (b.Content is string || b.Content is TextBlock) return Find<ContentPresenter>(b, x => true);

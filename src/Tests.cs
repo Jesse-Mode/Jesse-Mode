@@ -17,7 +17,7 @@ namespace JesseMode
             Ok(L.Name == "Jesse Mode" && L.Show("JesseMode Pro") == "Jesse Mode Pro", "name: the name people see");
             var me = System.Reflection.Assembly.GetExecutingAssembly();
             foreach (var f in me.GetManifestResourceNames().Where(x => x.StartsWith("lang/")))
-                using (var r = new StreamReader(me.GetManifestResourceStream(f))) { string s = r.ReadToEnd(); Ok(s.IndexOf("jeff", StringComparison.OrdinalIgnoreCase) < 0 && s.IndexOf("studio pro", StringComparison.OrdinalIgnoreCase) < 0 && s.IndexOf("jessestudio", StringComparison.OrdinalIgnoreCase) < 0 && s.IndexOf("jesse studio", StringComparison.OrdinalIgnoreCase) < 0, "name: no older name in " + f); }
+                using (var r = new StreamReader(me.GetManifestResourceStream(f))) { string s = r.ReadToEnd(); Ok(s.IndexOf("رقم Pro") < 0 && s.IndexOf("Pro ID") < 0 && (f.Contains("pt-PT") || f.Contains("zh-HK") || s.Contains("رقم المستخدم:\t")), "name: the id is the user's, not Pro's: " + f); Ok(s.IndexOf("jeff", StringComparison.OrdinalIgnoreCase) < 0 && s.IndexOf("studio pro", StringComparison.OrdinalIgnoreCase) < 0 && s.IndexOf("jessestudio", StringComparison.OrdinalIgnoreCase) < 0 && s.IndexOf("jesse studio", StringComparison.OrdinalIgnoreCase) < 0, "name: no older name in " + f); }
         }
         static void BackupTest()
         {
@@ -218,6 +218,8 @@ namespace JesseMode
             }
             var big = new VideoSet { Size = "2160", Fps = VideoSet.FpsList.Max() };
             var cap = Pro.Cap(big, false); Ok(cap.Size == "720" && cap.Fps <= 60 && big.Size == "2160", "free plan records at most 720p 60 FPS");
+            var asScreen = new VideoSet { Size = "0" }; asScreen.Fix(); Ok(!VideoSet.Sizes.Contains("0") && VideoSet.Sizes.Contains(asScreen.Size) && VideoSet.Sizes.Contains(new VideoSet().Size) && asScreen.Size == new VideoSet().Size, "no same-as-screen: an old choice becomes a real size, " + asScreen.Size);
+            Ok(VideoSet.Best(1600) == "1440" && VideoSet.Best(1080) == "1080" && VideoSet.Best(768) == "720" && VideoSet.Best(300) == "480" && VideoSet.Best(4320) == "2160", "the size a screen can fill");
             Ok(Pro.Cap(big, true).Size == "2160" && Pro.Cap(big, true).Fps == big.Fps, "pro records as set");
             Ok(Pro.LockedSize("2160") && Pro.LockedSize("1440") && Pro.LockedSize("1080") && !Pro.LockedSize("720") && !Pro.LockedSize("480") && !Pro.LockedSize("0"), "sizes above 720p are Pro");
             Ok(Pro.FreeFpsAt() >= 0 && VideoSet.FpsList[Pro.FreeFpsAt()] <= Pro.FreeFps && Array.IndexOf(VideoSet.Sizes, Pro.FreeHeight.ToString()) >= 0, "free fallbacks exist (720p and at most 60 FPS)");
@@ -439,6 +441,7 @@ namespace JesseMode
             BackupTest(); NameTest();
             var chimes = new[] { "mic-on", "mic-off", "rec", "stop", "pause", "play", "clip", "saved", "shot" }.Select(x => Chime.Wav(x, 100)).ToList();
             Ok(chimes.All(x => { int pk = 0; for (int i = 44; i < x.Length; i += 2) pk = Math.Max(pk, Math.Abs((int)BitConverter.ToInt16(x, i))); return pk > 6000 && pk < 32000 && x.Length < 44100 * 2; }) && chimes.Select(Convert.ToBase64String).Distinct().Count() == 9 && Chime.Wav("?", 100) == null, "alert sounds differ and are loud enough");
+            Ok(Account.MayPay(null) && Account.MayPay("microsoft") && !Account.MayPay("discord") && !Account.MayPay("other") && !new Account().CanPay, "only Google and Microsoft accounts can buy Pro");
             Ok(Account.ValidDiscord("123456789012345678") && !Account.ValidDiscord("12") && !Account.ValidDiscord("1234567890123456x8") && Account.Picture("12", "a_b1") == "https://cdn.discordapp.com/avatars/12/a_b1.png?size=128" && Account.Picture("12", "../x") == null && Account.Picture("12", null) == null, "discord checks");
             Ok(Account.Challenge("dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk") == "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM", "PKCE example from RFC 7636");
             Ok(Account.Q("GET /?state=a1&code=4%2Fx HTTP/1.1", "code") == "4/x" && Account.Q("GET /favicon.ico HTTP/1.1", "code") == null, "sign-in reply"); Ok(!Account.ValidClient(new byte[] { 1 }) && Account.ValidClient(System.Text.Encoding.UTF8.GetBytes("{\"installed\":{\"client_id\":\"a\"}}")), "client file check");

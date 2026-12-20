@@ -295,3 +295,18 @@ Google يحفظ إعداداتك في حسابك. Discord يُظهر اسمك و
 الأصوات المحفوظة تخرج مع المايك	As vozes guardadas agora saem pelo seu microfone
 أخفيت الأيقونة الصغيرة التي تظهر يسار الشاشة. لإظهارها مرة أخرى اضغط «أظهرها الآن»، أو فعّلها من الإعدادات.	Você ocultou o ícone pequeno à esquerda do ecrã. Para trazer de volta, aperte “Mostrar agora” ou ligue nas definições.
 أخفيت الأيقونة الصغيرة التي تظهر يسار الشاشة. لإظهارها مرة أخرى اضغط الاختصار:	Você ocultou o ícone pequeno à esquerda do ecrã. Para trazer de volta, aperte este atalho:
+سجّل الدخول بحساب Google أو Microsoft أولًا: الاشتراك يُربط بحسابك، فيعمل على أجهزتك وتسترجعه متى شئت.	Primeiro inicie sessão com a Google ou a Microsoft: o Pro fica associado à sua conta, funciona nos seus PCs e pode recuperá-lo quando quiser.
+الاشتراك يحتاج حساب Google أو Microsoft. أنت داخل الآن بحساب {0}، فادخل بأحدهما لتكمل.	O Pro precisa de uma conta Google ou Microsoft. Tem sessão iniciada com {0}; inicie sessão com uma delas para continuar.
+الاشتراك يحتاج حساب Google أو Microsoft. سجّل الخروج ثم ادخل بأحدهما.	O Pro precisa de uma conta Google ou Microsoft. Termine a sessão e inicie sessão com uma delas.
+الدخول بحساب Microsoft	Iniciar sessão com a Microsoft
+سيُربط Pro بحسابك في {0}: {1}. ادخل بالحساب نفسه لتسترجعه على أي جهاز.	O Pro ficará associado à sua conta {0}: {1}. Inicie sessão com a mesma conta para o recuperar em qualquer PC.
+لتكمل، ادخل بحساب Microsoft مرة أخرى.	Para continuar, inicie sessão novamente com a Microsoft.
+رقم المستخدم:	ID de utilizador:
+نسخ رقم المستخدم	Copiar ID de utilizador
+نُسخ رقم المستخدم	ID de utilizador copiado
+صوت واحد: تنزيل الصوت وتحويل الفيديو إلى صوت	Um só som: transferir o áudio e converter vídeo em áudio
+تنزيل	Transferir
+حفظ المشروع	Guardar projeto
+تنزيل الصوت	Transferir o som
+مشروعك محفوظ في «المشاريع»، ويمكنك تنزيله متى اشتركت.	O seu projeto está guardado em “Projetos”. Pode transferi-lo quando subscrever.
+حُفظ المشروع: 	Projeto guardado: 

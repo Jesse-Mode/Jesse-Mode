@@ -68,7 +68,17 @@ run(async () => {
   const device = 'a'.repeat(64), buy = (u, x) => post('/checkout', Object.assign({ session: session(u), plan: 'yearly', device }, x));
   const r = await buy('g_new'), made = calls.filter((x) => x.path === '/transactions' && x.body).pop().body;
   ok(r.status === 200 && r.body.url.startsWith('https://pay.example.com/checkout/?_ptxn=txn_') && made.items[0].price_id === 'pri_y' && made.custom_data.uid === 'g_new' && made.custom_data.app === 'jessemode', 'checkout: our page, our price, the signed-in account');
-  ok((await buy('d_1')).body.error === 'google_only', 'paying needs a Google account');
+  // nobody pays before signing in with Google or Microsoft: a plan always has an account it can be got back with
+  const sales = () => calls.filter((x) => x.path === '/transactions' && x.body).length, before = sales();
+  const none = [await buy('', { session: undefined }), await buy('', { session: '' }), await buy('', { session: 'made.up' })];
+  ok(none.every((x) => x.status === 401), 'not signed in: no payment is opened');
+  ok((await buy('d_1')).body.error === 'need_account' && (await buy('x_1')).body.error === 'need_account' && (await buy('g_')).body.error === 'need_account', 'signed in with Discord, or with anything else: no payment is opened');
+  ok(sales() === before, 'and Paddle was never asked to make one');
+  const ms = 'm_' + 'a1'.repeat(16), m1 = await buy(ms), bought = calls.filter((x) => x.path === '/transactions' && x.body).pop().body;
+  ok(m1.status === 200 && bought.custom_data.uid === ms, 'signed in with Microsoft: the payment is tied to that account');
+  await send('transaction.completed', txn('tms', ms, 'lifetime', 2499));
+  const back = await post('/status', { session: session(ms), device: 'b'.repeat(64) }), lic = JSON.parse(Buffer.from(back.body.licence.split('.')[0], 'base64url'));
+  ok(pro(ms) && back.status === 200 && JSON.stringify(lic).includes('lifetime'), 'and Pro comes back on another PC with the same Microsoft account');
   ok((await buy('g_p')).body.error === 'already_pro', 'a lifetime customer cannot pay again');
   ok((await buy('g_new', { session: session('g_new') + 'x' })).status === 401 && (await buy('g_new', { plan: 'free' })).body.error === 'plan', 'a changed session or an unknown plan is refused');
   const p = await post('/prices'); ok(p.body.prices.yearly.amount === 1499 && !JSON.stringify(p.body).includes('pro_us'), 'the public prices are those in Paddle');

@@ -115,7 +115,7 @@ namespace JesseMode
         // Before the app really closes (not when it goes to the tray): Cancel stays, Save saves then closes, Don't save closes
         bool MixAskExit()
         {
-            if (mixExitOk || !MixUnsaved()) return false;
+            if (mixExitOk || !Pro.On || !MixUnsaved()) return false; // without Pro there is no file to make: the project is kept (see Shutdown)
             ShowWindow(); F<RadioButton>("NavMix").IsChecked = true;
             var p = OpenOverlay(L.T("هل أنت متأكد من الخروج دون الحفظ؟")); p.Width = 470;
             p.Children.Add(Note(L.T("لم تحفظ الصوت الذي عملته في «صوت واحد». إذا خرجت الآن لن يُحفظ في ملف، ويبقى المشروع في قائمة المشاريع."), S("Sub")));

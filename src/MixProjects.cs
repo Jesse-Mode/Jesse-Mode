@@ -70,7 +70,7 @@ namespace JesseMode
             var acts = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center, Opacity = 0 }; Grid.SetColumn(acts, 1); g.Children.Add(acts);
             foreach (var t in tools) { t.Margin = new Thickness(2, 0, 0, 0); acts.Children.Add(t); }
             var face = new Border { Background = on ? B("RedDark") : Brushes.Transparent, CornerRadius = new CornerRadius(10), Padding = new Thickness(10, 7, 6, 7), Child = g };
-            var b = new Button { Template = MixPlain(), Content = face, Cursor = Cursors.Hand, ToolTip = tip, Margin = new Thickness(0, 0, 0, 2), HorizontalContentAlignment = HorizontalAlignment.Stretch };
+            var b = new Button { Style = S("Bare"), Content = face, Cursor = Cursors.Hand, ToolTip = tip, Margin = new Thickness(0, 0, 0, 2), HorizontalContentAlignment = HorizontalAlignment.Stretch };
             System.Windows.Automation.AutomationProperties.SetName(b, title);
             b.MouseEnter += delegate { if (!on) face.Background = B("Card"); acts.Opacity = 1; }; b.MouseLeave += delegate { if (!on) face.Background = Brushes.Transparent; acts.Opacity = 0; };
             b.GotKeyboardFocus += delegate { acts.Opacity = 1; };
@@ -160,6 +160,12 @@ namespace JesseMode
             }
             catch (Exception e) { Program.Log(e); ShowToast(L.T("تعذّر حفظ المشروع.")); sig = null; }
             projSig = sig; ProjFill();
+        }
+        // "Save project": it saves itself too, the button is for being sure
+        void ProjSaveClick()
+        {
+            if (mixTracks.Count == 0) { ShowToast(L.T("لا يوجد صوت لحفظه. أضف صوتًا أولًا.")); return; }
+            projSave.Stop(); ProjSaveNow(); if (projSig != null) ShowToast(L.T("حُفظ المشروع: ") + projName);
         }
         string ProjNextName()
         {

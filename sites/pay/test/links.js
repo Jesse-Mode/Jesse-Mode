@@ -21,4 +21,8 @@ ok(!left.length, 'no unfilled name and no older brand in the published pages ' +
 const dead = [];
 for (const x of ['home', 'pay', 'control']) { const pub = path.join(sites, x, 'public'); walk(pub, (p) => { if (!p.endsWith('.html')) return; for (const m of text(p).matchAll(/\s(?:href|src)="([^"#?]+)/g)) { const u = m[1]; if (/^(https?:|mailto:|data:)/.test(u)) continue; const f = u.startsWith('/') ? path.join(pub, u) : path.join(path.dirname(p), u); if (!fs.existsSync(u.endsWith('/') ? path.join(f, 'index.html') : f)) dead.push(path.relative(sites, p) + ' -> ' + u); } }); }
 ok(!dead.length, 'every link inside the sites leads somewhere ' + dead.join(', '));
+// a secret the server asks for under a name nobody was told about would only fail once it is live
+const code = text(path.join(sites, 'pay', 'core.js')), told = text(path.join(sites, 'pay', 'README.md')), lines = code.split('\n').filter((l) => /defineSecret\(/.test(l) && !/^function/.test(l));
+const untold = lines.flatMap((l) => l.match(/\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\b/g) || []).filter((x) => !told.includes('`' + x + '`'));
+ok(lines.length > 5 && !untold.length, 'every secret the server reads is named in the guide ' + untold.join(' '));
 console.log(bad ? bad + ' FAILED' : n + ' passed'); process.exit(bad ? 1 : 0);

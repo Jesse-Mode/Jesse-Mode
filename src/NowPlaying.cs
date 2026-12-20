@@ -169,7 +169,7 @@ namespace JesseMode
             // the small record left at the top when the player fades away: a click brings the player back
             miniDisc = new Vinyl(false) { Width = 30, Height = 30, IsHitTestVisible = false };
             var face = new Grid { Width = 40, Height = 40 }; var back = new System.Windows.Shapes.Ellipse(); back.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, "Panel"); back.SetResourceReference(System.Windows.Shapes.Shape.StrokeProperty, "Line"); face.Children.Add(back); face.Children.Add(miniDisc);
-            mini = new Button { Template = new ControlTemplate(typeof(Button)) { VisualTree = new FrameworkElementFactory(typeof(ContentPresenter)) }, Content = face, Focusable = false, Cursor = Cursors.Hand, ToolTip = L.T("إظهار المشغل"), VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(16, 6, 16, 6), Visibility = Visibility.Collapsed, Opacity = 0.75,
+            mini = new Button { Style = (Style)Application.Current.Resources["Bare"], Content = face, Focusable = false, Cursor = Cursors.Hand, ToolTip = L.T("إظهار المشغل"), VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(16, 6, 16, 6), Visibility = Visibility.Collapsed, Opacity = 0.75,
                 Effect = new DropShadowEffect { BlurRadius = 10, ShadowDepth = 2, Direction = 270, Opacity = 0.3 } };
             System.Windows.Automation.AutomationProperties.SetName(mini, L.T("إظهار المشغل"));
             mini.MouseEnter += delegate { mini.Opacity = 1; }; mini.MouseLeave += delegate { mini.Opacity = 0.75; }; mini.Click += delegate { Show(); };

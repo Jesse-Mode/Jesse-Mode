@@ -42,7 +42,7 @@ namespace JesseMode
             var lb = new TextBlock { Text = name, FontSize = 11, TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0), Foreground = on ? B("RedHi") : B("Text"), FontWeight = on ? FontWeights.SemiBold : FontWeights.Normal };
             words.Children.Add(ico); words.Children.Add(lb);
             var face = new Border { Width = 60, MinHeight = 54, CornerRadius = new CornerRadius(11), Padding = new Thickness(2, 8, 2, 6), Background = on ? B("RedDark") : B("Card"), BorderBrush = on ? B("RedHi") : Brushes.Transparent, BorderThickness = new Thickness(1), Child = words };
-            var b = new Button { Template = MixPlain(), Content = face, Cursor = Cursors.Hand, Margin = new Thickness(0, 0, 4, 4), ToolTip = tip, IsEnabled = enabled, Opacity = enabled ? 1 : 0.45, Focusable = true };
+            var b = new Button { Style = S("Bare"), Content = face, Cursor = Cursors.Hand, Margin = new Thickness(0, 0, 4, 4), ToolTip = tip, IsEnabled = enabled, Opacity = enabled ? 1 : 0.45, Focusable = true };
             System.Windows.Automation.AutomationProperties.SetName(b, name + (on ? " (" + L.T("مستخدَم") + ")" : ""));
             b.MouseEnter += delegate { if (!on) face.Background = B("CardHi"); }; b.MouseLeave += delegate { if (!on) face.Background = B("Card"); };
             b.Click += delegate { click(); };
@@ -79,7 +79,7 @@ namespace JesseMode
             mixToolTiles.Children.Add(MixTile("", L.T("تحريك"), L.T("اسحب القطعة على مسارها لتحدد أين تبدأ"), mixMode == "move", ok, delegate { MixModeStart("move"); }));
             mixToolTiles.Children.Add(MixTile("", L.T("عكس"), L.T("عكس الصوت (من النهاية إلى البداية)"), e.Reverse, ok, delegate { bool v = !e.Reverse; MixToolSet(x => x.Reverse = v); }));
             mixToolTiles.Children.Add(MixTile("", L.T("أعلى مستوى"), L.T("رفع الصوت لأعلى مستوى بدون تشويه"), e.Normalize, ok, delegate { bool v = !e.Normalize; MixToolSet(x => x.Normalize = v); }));
-            Button split = null; split = MixTile("", L.T("فصل الكلام"), L.T("فصل الكلام عن الموسيقى"), t != null && t.Split, ok, delegate { MixSplitClick(split, t); });
+            Button split = null; split = MixTile("", WithLock("فصل الكلام"), L.T("فصل الكلام عن الموسيقى"), t != null && t.Split, ok, delegate { MixSplitClick(split, t); });
             mixToolTiles.Children.Add(split);
             mixToolTiles.Children.Add(MixTile("", L.T("قص"), L.T("يقص مسار الصوت المحدد عند المؤشر إلى قطعتين"), false, ok, delegate { MixCutHere(); }));
             Button react = null; react = MixTile("", L.T("رياكشن"), L.T("أضف رياكشن عند المؤشر"), false, MixLaneCount < MixMax, delegate { MixReaction(react); });

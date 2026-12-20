@@ -36,17 +36,12 @@ namespace JesseMode
             if (wheelSounds.Count == 0) { Say("", L.T("لا توجد رياكشنات في العجلة بعد. أضف رياكشنات من صفحة الرياكشنات.")); return; }
             wheelKey = st.Hotkeys.FirstOrDefault(h => h.Action == "act:wheel");
             if (wheelWin == null) WheelBuild();
+            if (wheelDemo != null) wheelDemo.Stop();
             WheelLayout();
             wheelX = wheelY = 0; wheelPick = -1; wheelOpen = true; wheelAt = DateTime.UtcNow; WheelFace();
 
             // on the screen of the game (the window in front), in the middle
-            var scr = System.Windows.Forms.Screen.FromHandle(GetForegroundWindow()).Bounds;
-            var src = PresentationSource.FromVisual(w); double k = src != null ? src.CompositionTarget.TransformToDevice.M11 : 1;
-            int side = (int)Math.Round(WheelSide * WheelScale * k);
-            wheelCx = scr.Left + scr.Width / 2; wheelCy = scr.Top + scr.Height / 2;
-            wheelWin.Opacity = 0; wheelWin.Show();
-            var hw = new WindowInteropHelper(wheelWin).Handle;
-            SetWindowPos(hw, new IntPtr(-1), wheelCx - side / 2, wheelCy - side / 2, side, side, 0x0010 | 0x0040); // topmost, no activate, show
+            wheelWin.Opacity = 0; wheelWin.Show(); Float.Through(wheelWin, false); WheelPlace(GetForegroundWindow());
             wheelWin.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(1, TimeSpan.FromMilliseconds(110)));
             Fx.Pop(wheelArt, 0.86);
 
@@ -56,6 +51,29 @@ namespace JesseMode
             wheelHook = SetWindowsHookEx(14, wheelProc, GetModuleHandle(null), 0); // WH_MOUSE_LL
             if (wheelTimer == null) { wheelTimer = new DispatcherTimer(DispatcherPriority.Input) { Interval = TimeSpan.FromMilliseconds(15) }; wheelTimer.Tick += delegate { WheelTick(); }; }
             wheelTimer.Start();
+        }
+
+        // In the middle of the screen that shows this window, at the size chosen in the settings
+        void WheelPlace(IntPtr on)
+        {
+            var scr = System.Windows.Forms.Screen.FromHandle(on).Bounds;
+            double k = HwndSource.FromHwnd(hwnd).CompositionTarget.TransformToDevice.M11; // from the window's handle: the window itself may never have been shown (a start in the tray)
+            int side = Math.Min((int)Math.Round(WheelSide * WheelScale * k), Math.Min(scr.Width, scr.Height));
+            wheelCx = scr.Left + scr.Width / 2; wheelCy = scr.Top + scr.Height / 2;
+            SetWindowPos(new WindowInteropHelper(wheelWin).Handle, new IntPtr(-1), wheelCx - side / 2, wheelCy - side / 2, side, side, 0x0010 | 0x0040); // topmost, no activate, show
+        }
+        // While its size is being set, the wheel itself is on the screen at that size. The mouse goes through it.
+        DispatcherTimer wheelDemo;
+        void WheelDemo()
+        {
+            if (wheelOpen || !w.IsVisible) return; if (wheelWin == null) WheelBuild();
+            if (wheelDemo == null) { wheelDemo = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1.5) }; wheelDemo.Tick += delegate { wheelDemo.Stop(); WheelHide(); }; }
+            if (!wheelDemo.IsEnabled)
+            {
+                wheelSounds = sounds.Take(Pro.WheelCountFor(st.WheelCount, Pro.On)).ToList(); WheelLayout(); wheelX = wheelY = 0; wheelPick = -1; WheelFace();
+                wheelWin.BeginAnimation(UIElement.OpacityProperty, null); wheelWin.Opacity = 0.9; wheelWin.Show(); Float.Through(wheelWin, true);
+            }
+            wheelDemo.Stop(); wheelDemo.Start(); WheelPlace(hwnd);
         }
 
         // Every mouse event while the wheel is open: the movement moves the pointer, a left click chooses, a right click closes. None reaches the game.
@@ -112,7 +130,7 @@ namespace JesseMode
         {
             if (wheelWin == null || !wheelWin.IsVisible) return;
             var a = new DoubleAnimation(0, TimeSpan.FromMilliseconds(140));
-            a.Completed += delegate { if (!wheelOpen) wheelWin.Hide(); };
+            a.Completed += delegate { if (!wheelOpen && (wheelDemo == null || !wheelDemo.IsEnabled)) wheelWin.Hide(); };
             wheelWin.BeginAnimation(UIElement.OpacityProperty, a);
         }
 
@@ -222,7 +240,7 @@ namespace JesseMode
             string[] waits = { L.T("فورًا"), "1", "2", "3", "5" }; int[] secs = { 0, 1, 2, 3, 5 };
             p.Children.Add(Row(L.T("العد قبل التشغيل (ث)"), Pick(waits, st.WheelNoWait ? 0 : Math.Max(1, Array.IndexOf(secs, st.WheelDelay)), delegate(int i) { st.WheelNoWait = i == 0; if (i > 0) st.WheelDelay = secs[i]; Dirty(); })));
             Bar(p, L.T("سرعة المؤشر"), 0, 100, st.WheelSens, v => Math.Round(v) + "%", v => { st.WheelSens = v; Dirty(); });
-            Bar(p, L.T("حجم العجلة"), 60, 160, st.WheelSize, v => Math.Round(v) + "%", v => { st.WheelSize = v; Dirty(); });
+            Bar(p, L.T("حجم العجلة"), 60, 160, st.WheelSize, v => Math.Round(v) + "%", v => { st.WheelSize = v; Dirty(); WheelDemo(); });
             p.Children.Add(new TextBlock { Style = S("Sub"), TextWrapping = TextWrapping.Wrap, Text = L.T("اضغط الاختصار مع الاستمرار: تظهر العجلة وسط الشاشة، والماوس يحرّك المؤشر بدل السهم. أفلت الاختصار ليعمل الرياكشن الذي يشير إليه بعد العد، أو اضغط الزر الأيسر لاختياره، أو Esc للإلغاء. تأخذ العجلة أول الرياكشنات بترتيب صفحة الرياكشنات، من الأعلى مع عقارب الساعة. الدائرة السفلية × تلغي بلا تشغيل.") });
         }
 

@@ -65,10 +65,11 @@ Jesse Mode برنامج يجمع ما يحتاجه اللاعب وصانع ال�
 • تسجيل الشاشة والمقتطفات حتى 720p و60 إطارًا في الثانية.
 • 4 رياكشنات في العجلة.
 • 5 رياكشنات من المكتبة (ملفاتك الخاصة بلا حد).
-• «صوت واحد» (تحرير الأصوات ودمجها)، و«آخر كلمة»، و«مقطع للنشر»، وتعديل الفيديو: غير متاحة إلا مع Pro.
+• «صوت واحد» (تحرير الأصوات ودمجها) مجاني مع حفظ المشروع. تنزيل الصوت وتحويل الفيديو إلى صوت وفصل الكلام عن الموسيقى تحتاج Pro.
+• «آخر كلمة»، و«مقطع للنشر»، وتعديل الفيديو: غير متاحة إلا مع Pro.
 
 باقة Pro (شراء اختياري)
-Pro يزيل الحدود السابقة كلها. ‎$4.99 شهريًا، أو ‎$14.99 سنويًا، أو ‎$24.99 مرة واحدة مدى الحياة. قد يختلف السعر حسب بلدك ويظهر قبل الدفع. الشراء يتم خارج متجر Microsoft عبر Paddle ويحتاج إلى حساب Google. الاشتراك الشهري والسنوي يتجددان تلقائيًا حتى تلغيهما من الإعدادات، ويمكنك استرداد المبلغ كاملًا خلال 7 أيام من الدفع.
+Pro يزيل الحدود السابقة كلها. ‎$3.25 شهريًا، أو ‎$9.25 سنويًا، أو ‎$19.25 مرة واحدة مدى الحياة. قد يختلف السعر حسب بلدك ويظهر قبل الدفع. الشراء يتم خارج متجر Microsoft عبر Paddle ويحتاج إلى حساب Google. الاشتراك الشهري والسنوي يتجددان تلقائيًا حتى تلغيهما من الإعدادات، ويمكنك استرداد المبلغ كاملًا خلال 7 أيام من الدفع.
 
 لا توجد تجربة مجانية لـ Pro
 لا توجد فترة تجريبية محدودة بوقت: يبدأ الدفع عند الشراء، والنسخة المجانية لا تنتهي. إذا ألغيت Pro أو انتهى، يرجع البرنامج إلى الحدود المجانية المذكورة أعلاه، وتبقى تسجيلاتك وأصواتك المحفوظة على جهازك.
@@ -107,10 +108,11 @@ Jesse Mode is free to use with no time limit. The free version is limited to:
 • Screen recording and Moments up to 720p and 60 FPS.
 • 4 reactions on the wheel.
 • 5 reactions from the library (your own files are unlimited).
-• One Sound (edit and merge sounds), Last word, publishing clips and video editing are not available without Pro.
+• One Sound (edit and merge sounds) is free, and projects are saved. Downloading the sound, turning video into audio, and splitting voice from music need Pro.
+• Last word, publishing clips and video editing are not available without Pro.
 
 JESSE MODE PRO (OPTIONAL PURCHASE)
-Pro removes all the limits above. $4.99 per month, $14.99 per year, or $24.99 once for lifetime. The price may differ by country and is shown before you pay. Pro is bought outside the Microsoft Store, through Paddle, and needs a Google account. Monthly and yearly plans renew automatically until you cancel in Settings. You can get a full refund within 7 days of paying.
+Pro removes all the limits above. $3.25 per month, $9.25 per year, or $19.25 once for lifetime. The price may differ by country and is shown before you pay. Pro is bought outside the Microsoft Store, through Paddle, and needs a Google account. Monthly and yearly plans renew automatically until you cancel in Settings. You can get a full refund within 7 days of paying.
 
 NO FREE TRIAL
 There is no time-limited trial of Pro: you are charged when you buy it, and the free version never expires. If you cancel Pro or it ends, the app returns to the free limits listed above. Your saved recordings and sounds stay on your computer.

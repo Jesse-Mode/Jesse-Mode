@@ -99,7 +99,7 @@ namespace JesseMode
 
             var host = new Grid { Tag = x }; host.Children.Add(c);
             var add = new Button { Style = S("Flat"), Width = 30, Height = 30, Padding = new Thickness(0), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, -6, 2, 0), Cursor = Cursors.Hand, ToolTip = L.T("أضفه إلى الرياكشنات"), Opacity = 0, IsHitTestVisible = false };
-            add.Template = new ControlTemplate(typeof(Button)) { VisualTree = new FrameworkElementFactory(typeof(ContentPresenter)) }; // only the red circle, no button frame
+            add.Style = S("Bare"); // only the red circle, no button frame
             var face = new Grid { Width = 26, Height = 26, Background = Brushes.Transparent }; face.Children.Add(new System.Windows.Shapes.Ellipse { Fill = B("Red"), Stroke = B("Panel"), StrokeThickness = 2 });
             var plus = Glyph("\uE710", 11); plus.Foreground = Brushes.White; plus.FontWeight = FontWeights.Bold; plus.HorizontalAlignment = HorizontalAlignment.Center; plus.VerticalAlignment = VerticalAlignment.Center; face.Children.Add(plus); add.Content = face;
             AutomationProperties.SetName(add, L.T("أضف") + " " + x.Name); Panel.SetZIndex(add, 3);

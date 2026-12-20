@@ -25,12 +25,11 @@ function defineSecret(name) {
   return { value() { const v = String(process.env[name] || '').trim(); if (!v) { console.error('missing secret', name); throw new Fail('server', 500); } return v; } };
 }
 const FIREBASE_SERVICE_ACCOUNT = defineSecret('FIREBASE_SERVICE_ACCOUNT'); // the JSON file from Firebase > Project settings > Service accounts
-// live Paddle keys have their own names, so both can be set at once and switching is only paddle.env in services.json
-const LIVE = cfg.paddleEnv === 'production';
-const PADDLE_API_KEY = defineSecret(LIVE ? 'PADDLE_LIVE_API_KEY' : 'PADDLE_API_KEY');
-const PADDLE_WEBHOOK_SECRET = defineSecret(LIVE ? 'PADDLE_LIVE_WEBHOOK_SECRET' : 'PADDLE_WEBHOOK_SECRET');
+// the key and the webhook secret of the Paddle in paddle.env (services.json): change them together
+const PADDLE_API_KEY = defineSecret('PADDLE_API_KEY');
+const PADDLE_WEBHOOK_SECRET = defineSecret('PADDLE_WEBHOOK_SECRET');
 const LICENCE_KEY = defineSecret('LICENCE_KEY');   // keys/pro-private.jwk.json (made by tools/make-keys.js)
-const APP_SECRET = defineSecret('APP_SECRET');     // keys/pro-app-secret.txt: signs sessions and makes Pro IDs
+const APP_SECRET = defineSecret('APP_SECRET');     // keys/pro-app-secret.txt: signs sessions and makes User IDs
 const MS_CLIENT_SECRET = defineSecret('MS_CLIENT_SECRET'); // Microsoft Store refunds; set it to "none" if unused
 const REPLICATE_API_TOKEN = defineSecret('REPLICATE_API_TOKEN'); // replicate.com > Account > API tokens: splits voice from music (One Sound)
 
@@ -306,15 +305,15 @@ async function replicateUpload(mp3) {
 }
 function brake(uid, n) { const k = uid + ':' + Math.floor(Date.now() / 60000), c = (hits.get(k) || 0) + 1; hits.set(k, c); if (hits.size > 5000) hits.clear(); if (c > n) throw new Fail('busy', 429); }
 
-// Paying and gift codes need a Google account (its uid starts with g_); a Discord sign-in cannot subscribe
-function googleOnly(uid) { if (!String(uid || '').startsWith('g_')) throw new Fail('google_only', 403); }
+// Paying and gift codes need a Google (g_) or Microsoft (m_) account, so that Pro can always be got back; Discord, or no account, cannot subscribe
+function payingAccount(uid) { if (!/^[gm]_./.test(String(uid || ''))) throw new Fail('need_account', 403); }
 async function user(uid) { const d = await db.collection('users').doc(uid).get(); return d.exists ? d.data() : null; }
 
 // A customer cancelled and said why: kept, and emailed to the developer. Never gets in the way of the cancellation itself.
 async function tellCancel(uid, u, reason, paid) {
   const r = { at: Date.now(), uid, proId: u.proId || '', plan: u.plan || '', source: u.source || '', refunded: !!paid, reason };
   try { await db.collection('cancels').add(r); } catch (e) { console.error('cancel note', e && e.message); }
-  await mail({ subject: 'طلب إلغاء اشتراك', text: 'السبب: ' + reason + '\n\nPro ID: ' + (r.proId || '-') + '\nPlan: ' + r.plan + ' (' + r.source + ')\nRefunded: ' + (paid ? 'yes' : 'no, nothing was charged') + '\nAccount: ' + uid + '\nTime: ' + new Date(r.at).toISOString() });
+  await mail({ subject: 'طلب إلغاء اشتراك', text: 'السبب: ' + reason + '\n\nUser ID: ' + (r.proId || '-') + '\nPlan: ' + r.plan + ' (' + r.source + ')\nRefunded: ' + (paid ? 'yes' : 'no, nothing was charged') + '\nAccount: ' + uid + '\nTime: ' + new Date(r.at).toISOString() });
 }
 
 // Emails the developer through Resend. false when it could not (no key, Resend down)
@@ -353,10 +352,11 @@ const routes = {
     return { ok: true };
   },
 
-  // The announcement shown at every app start (set in the dashboard)
+  // What the app shows at every start (set in the dashboard): the announcement, and whether the Pro window opens by itself
   async '/announce'() {
-    const d = (await db.collection('config').doc('announce').get()).data();
-    return d && d.on ? { on: true, img: d.img || '', text: d.text || '', id: d.id || '' } : { on: false };
+    const [d, s] = (await Promise.all(['announce', 'startup'].map((n) => db.collection('config').doc(n).get()))).map((x) => x.data());
+    const offer = !s || s.offer !== false;
+    return d && d.on ? { on: true, img: d.img || '', text: d.text || '', id: d.id || '', offer } : { on: false, offer };
   },
 
   async '/auth'(b) {
@@ -435,7 +435,7 @@ const routes = {
 
   // A checkout made here, with the price and the account fixed by the server; the website only shows it
   async '/checkout'(b) {
-    const s = readSession(b.session); brake(s.u, 10); googleOnly(s.u);
+    const s = readSession(b.session); brake(s.u, 10); payingAccount(s.u);
     if (!['monthly', 'yearly', 'lifetime'].includes(b.plan) || !validDevice(b.device)) throw new Fail('plan');
     const u = (await user(s.u)) || {};
     if (isPro(u, Date.now()) && (u.source !== 'gift' || u.plan === 'lifetime') && (u.plan === 'lifetime' || b.plan !== 'lifetime')) throw new Fail('already_pro', 409);
@@ -485,7 +485,7 @@ const routes = {
 
   // A gift code from the dashboard: Pro for some days (or for life), with no payment. Each account uses a code once.
   async '/redeem'(b) {
-    const s = readSession(b.session); brake(s.u, 5); googleOnly(s.u);
+    const s = readSession(b.session); brake(s.u, 5); payingAccount(s.u);
     const code = String(b.code || '').trim().toUpperCase(); if (!/^[A-Z0-9-]{4,40}$/.test(code)) throw new Fail('bad_code', 404);
     const gref = db.collection('gifts').doc(code), uref = db.collection('users').doc(s.u), used = gref.collection('used').doc(s.u);
     await db.runTransaction(async (t) => {
@@ -592,7 +592,7 @@ async function admin(req) {
 }
 // Every change made from the dashboard needs the PIN too. There is none at first: the owner chooses it before the first change.
 // Kept only as a scrypt hash in config/adminPin; 5 wrong tries lock changes for 15 minutes.
-const PIN_ACTIONS = new Set(['/admin/report/done', '/admin/announce/save', '/admin/cancel', '/admin/price', '/admin/discount', '/admin/discount/off', '/admin/gift', '/admin/gift/off', '/admin/pin']);
+const PIN_ACTIONS = new Set(['/admin/report/done', '/admin/announce/save', '/admin/startup/save', '/admin/cancel', '/admin/price', '/admin/discount', '/admin/discount/off', '/admin/gift', '/admin/gift/off', '/admin/pin']);
 const pinHash = (pin, salt) => crypto.scryptSync(String(pin), salt, 32).toString('hex');
 async function checkPin(pin, path) {
   const ref = db.collection('config').doc('adminPin'), d = (await ref.get()).data() || {}, now = Date.now();
@@ -659,7 +659,7 @@ const adminRoutes = {
     overCache[key] = { at: Date.now(), data }; return data;
   },
 
-  // Subscribers: the newest 200, or a search by Pro ID, email or account id
+  // Subscribers: the newest 200, or a search by User ID, email or account id
   async '/admin/users'(b) {
     const q = String(b.q || b.proId || '').trim();
     const one = async (uid) => { const u = await user(uid); return { users: u ? [Object.assign({ uid }, strip(u))] : [] }; };
@@ -795,7 +795,13 @@ const adminRoutes = {
     return { ok: true };
   },
   async '/admin/announce'() {
-    return (await db.collection('config').doc('announce').get()).data() || { on: false };
+    const [d, s] = (await Promise.all(['announce', 'startup'].map((n) => db.collection('config').doc(n).get()))).map((x) => x.data());
+    return Object.assign({ on: false }, d, { offer: !s || s.offer !== false });
+  },
+  async '/admin/startup/save'(b, who) {
+    if (typeof b.offer !== 'boolean') throw new Fail('bad_request');
+    await db.collection('config').doc('startup').set({ offer: b.offer, at: Date.now() }); await audit(who, 'startup', { offer: b.offer });
+    return { ok: true, offer: b.offer };
   },
   async '/admin/announce/save'(b, who) {
     const img = String(b.img || ''), text = String(b.text || '').slice(0, 500);

@@ -31,6 +31,7 @@ namespace JesseMode
             var h = new WindowInteropHelper(w).Handle; SetWindowLong(h, -20, GetWindowLong(h, -20) | 0x08000000 | 0x80 | (clickThrough ? 0x20 : 0));
             if (!Environment.GetCommandLineArgs().Contains("--show-overlays")) SetWindowDisplayAffinity(h, 0x11); // not part of recordings
         }
+        public static void Through(Window w, bool on) { var h = new WindowInteropHelper(w).Handle; int s = GetWindowLong(h, -20); SetWindowLong(h, -20, on ? s | 0x20 : s & ~0x20); }
         public static void Top(IntPtr h) { SetWindowPos(h, new IntPtr(-1), 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010); }
     }
 

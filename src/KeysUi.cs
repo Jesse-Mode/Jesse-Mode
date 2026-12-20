@@ -64,6 +64,14 @@ namespace JesseMode
                 if (RegisterHotKey(hwnd, n, (uint)h.Mods | 0x4000u, (uint)h.Vk)) hotIds[n] = h.Action; else hotFailed.Add(h.Action);
             }
         }
+        // A shortcut another program holds works here as soon as that program lets go of it: no restart
+        void RetryHotkeys()
+        {
+            if (hotFailed.Count == 0 || hwnd == IntPtr.Zero) return; int n = 100; bool got = false;
+            foreach (var h in st.Hotkeys) { n++; if (h.Vk != 0 && !hotIds.ContainsKey(n) && hotFailed.Contains(h.Action) && RegisterHotKey(hwnd, n, (uint)h.Mods | 0x4000u, (uint)h.Vk)) { hotIds[n] = h.Action; got = true; } }
+            if (!got) return; n = 100; hotFailed.Clear(); foreach (var h in st.Hotkeys) { n++; if (h.Vk != 0 && !hotIds.ContainsKey(n)) hotFailed.Add(h.Action); }
+            if (w.IsVisible) RefreshKeys();
+        }
         IntPtr Hook(IntPtr h, int msg, IntPtr wp, IntPtr lp, ref bool handled)
         {
             string a; if (msg == 0x0312 && hotIds.TryGetValue(wp.ToInt32(), out a)) { Act(a); handled = true; }

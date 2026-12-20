@@ -512,7 +512,6 @@ Google يحفظ إعداداتك في حسابك. Microsoft وDiscord يُظهر
 فتح المجلد	Ordner öffnen
 اختر مكان الحفظ	Speicherort wählen
 مكان الحفظ	Speichern in
-مثل الشاشة	Wie Bildschirm
 دقة الفيديو	Auflösung
 جودة الفيديو	Videoqualität
 منخفضة (حجم صغير)	Niedrig (kleine Dateien)
@@ -783,7 +782,7 @@ Pro {0}. ينتهي في {1} ولن يتجدد.	Pro {0}. Endet am {1} ohne Verl�
 إظهار هذا الخط	Diese Linie zeigen
 اجعله مثل البقية	Wie die anderen
 أكثر من 5 رياكشنات من المكتبة	Mehr als 5 Reaktionen aus der Bibliothek
-صوت واحد: تحرير الصوت ودمج المقاطع	Ein Ton: Audio bearbeiten und Clips verbinden
+صوت واحد: تنزيل الصوت وتحويل الفيديو إلى صوت	Ein Ton: Ton herunterladen und Video in Ton umwandeln
 نشر المقاطع وتعديلها	Videos veröffentlichen und bearbeiten
 أكثر من 4 رياكشنات في العجلة	Mehr als 4 Reaktionen im Rad
 ما سبب الإلغاء؟	Warum kündigst du?
@@ -1067,11 +1066,9 @@ Pro ينتهي في {0}.	Pro endet am {0}.
 راسل الدعم	Hilfe per E-Mail
 رجعت إلى الباقة المجانية. إن كان قد خُصم مبلغ فسيعود إليك كاملًا خلال أيام.	Du bist wieder in der Gratisversion. Falls abgebucht wurde, erhältst du den ganzen Betrag in wenigen Tagen zurück.
 رجوع	Zurück
-رقم Pro الخاص بك: 	Deine Pro-ID: 
-رقم Pro الخاص بك:	Deine Pro-ID:
+رقم المستخدم:	Benutzer-ID:
 سنوي	jährlich
 شهري	monatlich
-آخر كلمة من مزايا Pro	„Letzter Satz“ ist eine Pro-Funktion
 عندك سؤال أو مشكلة، أو تحتاج مساعدة في اشتراك Pro؟ راسلنا وسنرد عليك.	Frage, Problem oder Hilfe mit Pro? Schreib uns, wir antworten.
 فيديو ولقطات بدقة أعلى من 720p وأسرع من 60 FPS	Video und Momente über 720p und mehr als 60 FPS
 كل المزايا مفتوحة الآن. شكرًا لدعمك!	Alle Funktionen sind frei. Danke für deine Unterstützung!
@@ -1090,11 +1087,11 @@ Pro ينتهي في {0}.	Pro endet am {0}.
 ميزة Pro. اضغط للاشتراك.	Pro-Funktion. Klick zum Abonnieren.
 نجلب الأسعار…	Preise werden geholt…
 نسخ البريد	E-Mail kopieren
-نسخ رقم Pro	Pro-ID kopieren
+نسخ رقم المستخدم	Benutzer-ID kopieren
 نسخ	Kopieren
 نفتح صفحة الدفع الآمنة…	Sichere Zahlungsseite wird geöffnet…
 نُسخ البريد	E-Mail kopiert
-نُسخ رقم Pro	Pro-ID kopiert
+نُسخ رقم المستخدم	Benutzer-ID kopiert
 وفّر {0}%	{0}% sparen
 يبقى Pro يعمل حتى نهاية المدة المدفوعة، ولن يُخصم منك شيء بعدها.	Pro läuft bis zum Ende des bezahlten Zeitraums, danach keine Abbuchung mehr.
 يتجدد الاشتراك تلقائيًا حتى تلغيه من الإعدادات.	Das Abo verlängert sich automatisch, bis du es in den Einstellungen kündigst.
@@ -1162,12 +1159,20 @@ Pro ينتهي في {0}.	Pro endet am {0}.
 المقتطفات تعمل الآن	Momente sind an
 توقفت المقتطفات	Momente sind aus
 المقتطفات	Momente
-الاشتراك يحتاج حساب Google. أنت داخل الآن بحساب {0}، فادخل بحساب Google لتكمل.	Pro braucht ein Google-Konto. Du bist mit {0} angemeldet; melde dich mit Google an.
-سجّل الدخول بحساب Google أولًا: الاشتراك يُربط بحسابك، فيعمل على أجهزتك وتسترجعه متى شئت.	Melde dich zuerst mit Google an: Pro hängt an deinem Konto, läuft auf deinen PCs und ist jederzeit wiederzubekommen.
 الدخول بحساب Google	Mit Google anmelden
 أين الأيقونة الصغيرة؟	Wo ist das kleine Symbol?
 الأيقونة الصغيرة مخفية	Das kleine Symbol ist verborgen
 أخفيت الأيقونة الصغيرة التي تظهر يسار الشاشة. لإظهارها مرة أخرى اضغط «أظهرها الآن»، أو فعّلها من الإعدادات.	Du hast das kleine Symbol links am Bildschirm verborgen. Drücke „Jetzt zeigen“ oder schalte es in den Einstellungen ein.
 أخفيت الأيقونة الصغيرة التي تظهر يسار الشاشة. لإظهارها مرة أخرى اضغط الاختصار:	Du hast das kleine Symbol links am Bildschirm verborgen. Zum Zurückholen drücke dieses Kürzel:
 أظهرها الآن	Jetzt zeigen
-الاشتراك يحتاج حساب Google. سجّل الخروج ثم ادخل بحساب Google.	Pro braucht ein Google-Konto. Melde dich ab und mit Google an.
+سجّل الدخول بحساب Google أو Microsoft أولًا: الاشتراك يُربط بحسابك، فيعمل على أجهزتك وتسترجعه متى شئت.	Melde dich zuerst mit Google oder Microsoft an: Pro ist an dein Konto gebunden, funktioniert auf deinen PCs und lässt sich jederzeit wiederherstellen.
+الاشتراك يحتاج حساب Google أو Microsoft. أنت داخل الآن بحساب {0}، فادخل بأحدهما لتكمل.	Pro braucht ein Google- oder Microsoft-Konto. Du bist mit {0} angemeldet. Melde dich mit einem der beiden an, um fortzufahren.
+الاشتراك يحتاج حساب Google أو Microsoft. سجّل الخروج ثم ادخل بأحدهما.	Pro braucht ein Google- oder Microsoft-Konto. Melde dich ab und dann mit einem der beiden an.
+الدخول بحساب Microsoft	Mit Microsoft anmelden
+سيُربط Pro بحسابك في {0}: {1}. ادخل بالحساب نفسه لتسترجعه على أي جهاز.	Pro wird an dein {0}-Konto gebunden: {1}. Melde dich mit demselben Konto an, um es auf jedem PC wiederherzustellen.
+لتكمل، ادخل بحساب Microsoft مرة أخرى.	Melde dich erneut mit Microsoft an, um fortzufahren.
+تنزيل	Herunterladen
+حفظ المشروع	Projekt speichern
+تنزيل الصوت	Ton herunterladen
+مشروعك محفوظ في «المشاريع»، ويمكنك تنزيله متى اشتركت.	Dein Projekt ist unter „Projekte“ gespeichert. Du kannst es herunterladen, sobald du ein Abo hast.
+حُفظ المشروع: 	Projekt gespeichert: 

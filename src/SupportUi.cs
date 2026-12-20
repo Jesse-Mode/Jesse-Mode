@@ -53,12 +53,21 @@ namespace JesseMode
             w.Dispatcher.BeginInvoke(new Action(delegate { text.Focus(); }), DispatcherPriority.Input);
         }
 
-        // Asked once at start; shown when no other dialog is open (the Pro window waits first)
+        // Asked at start, before the Pro window: the dashboard can turn it off. The last answer is kept, for a start without internet.
+        void AskStart(int wait, Action<global::JesseMode.Support.Ad> then)
+        {
+            var ask = Task.Run(delegate
+            {
+                var a = global::JesseMode.Support.Start(); if (a != null) Ui(delegate { bool no = a.offer == false; if (st.NoOffer != no) { st.NoOffer = no; Dirty(); } }); return a;
+            });
+            Task.Run(delegate { bool got = ask.Wait(wait); Ui(delegate { then(got ? ask.Result : null); }); });
+        }
+        // Shown when no other dialog is open (the Pro window waits first)
         void ShowAnnouncement(Action then)
         {
-            Task.Run(delegate
+            AskStart(60000, delegate(global::JesseMode.Support.Ad a)
             {
-                var a = global::JesseMode.Support.Announcement(); if (a == null) { Ui(then); return; }
+                if (a == null || !a.on) { Ui(then); return; }
                 var pic = global::JesseMode.Support.Image(a.img); string text = (a.text ?? "").Trim();
                 if (pic == null && text.Length == 0) { Ui(then); return; }
                 Ui(delegate

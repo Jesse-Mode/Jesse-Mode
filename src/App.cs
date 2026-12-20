@@ -62,16 +62,16 @@ namespace JesseMode
             RegisterHotkeys(); StartCapture();
             meter.Interval = TimeSpan.FromMilliseconds(33); meter.Tick += delegate { MeterTick(); MixTick(); int ms = Seen ? 33 : 500; if (meter.Interval.Milliseconds != ms) meter.Interval = TimeSpan.FromMilliseconds(ms); }; meter.Start();
             DependencyPropertyChangedEventHandler wake = delegate { if (Seen) meter.Interval = TimeSpan.FromMilliseconds(33); }; w.IsVisibleChanged += wake; w.StateChanged += delegate { wake(null, new DependencyPropertyChangedEventArgs()); };
-            slow.Interval = TimeSpan.FromSeconds(3); slow.Tick += delegate { eng.CheckDefaults(); bool h = st.HearMyself; GuardEcho(); if (h && !st.HearMyself) { UpdateBar(); ShowToast(L.T("أوقفت «اسمع نفسي» لأن الصوت صار يخرج من سماعات خارجية.")); } if (w.IsVisible) { CheckLoop(); CheckNewMic(); } }; slow.Start();
+            slow.Interval = TimeSpan.FromSeconds(3); slow.Tick += delegate { eng.CheckDefaults(); RetryHotkeys(); bool h = st.HearMyself; GuardEcho(); if (h && !st.HearMyself) { UpdateBar(); ShowToast(L.T("أوقفت «اسمع نفسي» لأن الصوت صار يخرج من سماعات خارجية.")); } if (w.IsVisible) { CheckLoop(); CheckNewMic(); } }; slow.Start();
             mixer.Start(); StartSync(); StartUpdates(); StartPro();
             // Without Pro the subscription window shows once at every start: first at the first start, otherwise after the announcement
             bool nag = Pro.Ready && !Pro.On;
             Action setup = delegate { FirstRun(); st.FirstRunDone = st.MicOffered = true; SaveNow(); tourPending = true; }; // the tour follows the welcome (see CloseOverlay) // shown once only, even if closed early
-            if (!st.FirstRunDone) { if (nag) { ProOffer(null); WhenFree(setup); } else setup(); return; } // no announcement at the first start
+            if (!st.FirstRunDone) { if (nag) AskStart(5000, delegate { if (!st.NoOffer) ProOffer(null); WhenFree(setup); }); else setup(); return; } // no announcement at the first start
             if (!st.MicOffered) OfferMic();
             else if (wasHearing && !st.HearMyself) ShowToast(L.T("أوقفت «اسمع نفسي» لأن صوت السماعات يرجع إلى المايك ويسبب صدى."));
             else if (hotFailed.Count > 0) ShowToast(L.T("بعض الاختصارات يستخدمها برنامج آخر. راجع الاختصارات في الإعدادات."));
-            ShowAnnouncement(delegate { if (nag) WhenFree(delegate { if (!Pro.On) ProOffer(null); }); });
+            ShowAnnouncement(delegate { if (nag && !st.NoOffer) WhenFree(delegate { if (!Pro.On) ProOffer(null); }); });
         }
 
         void AutoStart()
@@ -216,6 +216,7 @@ namespace JesseMode
             if (exiting) return;
             if (MixAskExit()) return; // a One Sound mix that was not saved: ask first
             exiting = true;
+            projSave.Stop(); ProjSaveNow(); // the open One Sound project, with its last change
             KeepPlace(); SaveNow(); foreach (var id in hotIds.Keys) UnregisterHotKey(hwnd, id);
             tray.Visible = false; tray.Dispose(); meter.Stop(); slow.Stop(); StopCapture(); mixer.Dispose(); acc.Cancel(); eng.Dispose(); Perf.Stop(); w.Close(); Application.Current.Shutdown();
             // Safety net: if some audio or capture thread still keeps the process alive, end it, so nothing is left in the background

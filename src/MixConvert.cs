@@ -17,11 +17,12 @@ namespace JesseMode
         {
             var b = new Button { Content = L.T("تحويل إلى MP3"), MinWidth = 124, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0), ToolTip = L.T("اختر مقطع فيديو أو صوت وحوّله إلى ملف MP3") };
             b.Click += delegate { if (mixConverting) { mixConvStop = true; return; } MixConvert(); };
-            return mixConvBtn = b;
+            mixConvBtn = b; Action face = delegate { if (!mixConverting) b.Content = WithLock("تحويل إلى MP3"); }; face(); proFaces.Add(face); return b;
         }
 
         void MixConvert()
         {
+            if (!Pro.On) { ProOffer(L.T("تحويل إلى MP3")); return; }
             var open = new Microsoft.Win32.OpenFileDialog { Title = L.T("اختر مقطعًا لتحويله إلى MP3"), Filter = L.T("مقاطع الفيديو والصوت") + "|" + ConvertExt + "|" + L.T("كل الملفات") + "|*.*" };
             if (open.ShowDialog(w) != true) return;
             string src = open.FileName;
@@ -50,7 +51,7 @@ namespace JesseMode
                 catch (Exception e) { Program.Log(e); bad = L.T("تعذّر تحويل هذا المقطع. قد لا يحتوي على صوت، أو صيغته غير مدعومة."); }
                 w.Dispatcher.BeginInvoke(new Action(delegate
                 {
-                    mixConverting = false; mixConvBtn.Content = L.T("تحويل إلى MP3"); mixConvBtn.ToolTip = L.T("اختر مقطع فيديو أو صوت وحوّله إلى ملف MP3");
+                    mixConverting = false; mixConvBtn.Content = WithLock("تحويل إلى MP3"); mixConvBtn.ToolTip = L.T("اختر مقطع فيديو أو صوت وحوّله إلى ملف MP3");
                     if (stopped) ShowToast(L.T("تم إيقاف التحويل."));
                     else if (bad != null) ShowToast(L.T("لم يتم التحويل: ") + bad);
                     else ShowToast(L.T("تم التحويل: ") + System.IO.Path.GetFileName(dst));

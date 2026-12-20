@@ -42,7 +42,7 @@ namespace JesseMode
     }
 
     // A Border with soft, smoothly rounded corners (like Apple's). CornerRadius is drawn a quarter larger, so every box in the app looks rounder.
-    // A StackPanel that never cuts what its children draw past its edges (a hovered button's glow)
+    // A StackPanel that never cuts what its children draw past its edges (a card that grows under the mouse)
     public class OpenGrid : Grid { protected override Geometry GetLayoutClip(Size layoutSlotSize) { return null; } }
     public class Open : StackPanel
     {
@@ -51,8 +51,16 @@ namespace JesseMode
 
     public class Cut : Border
     {
-        public static readonly DependencyProperty GlowProperty = DependencyProperty.Register("Glow", typeof(Color), typeof(Cut), new FrameworkPropertyMetadata(Colors.Transparent, FrameworkPropertyMetadataOptions.AffectsRender));
-        public Color Glow { get { return (Color)GetValue(GlowProperty); } set { SetValue(GlowProperty, value); } }
+        // 0 to 1: how much the box is shaded. A button is shaded under the mouse, and more while it is pressed.
+        public static readonly DependencyProperty ShadeProperty = DependencyProperty.Register("Shade", typeof(double), typeof(Cut), new FrameworkPropertyMetadata(0.0, FrameworkPropertyMetadataOptions.AffectsRender));
+        public double Shade { get { return (double)GetValue(ShadeProperty); } set { SetValue(ShadeProperty, value); } }
+        public bool Circle { get; set; } // a small box is shaded as a circle: for the veil over round buttons
+        // darker; on the greys of the dark look, lighter, or it would not be seen
+        static Brush Veil(Brush under, double shade)
+        {
+            var s = under as SolidColorBrush; Color c = s == null ? Colors.Transparent : s.Color; bool grey = under == null || s != null && (c.A < 128 || Math.Max(c.R, Math.Max(c.G, c.B)) - Math.Min(c.R, Math.Min(c.G, c.B)) < 40);
+            byte v = (byte)(Pal.Dark && grey ? 255 : 0); var b = new SolidColorBrush(Color.FromArgb((byte)(255 * Math.Min(1, shade)), v, v, v)); b.Freeze(); return b;
+        }
         public bool ClipChild { get; set; }
 
         static Geometry Shape(Rect r, CornerRadius c)
@@ -81,15 +89,10 @@ namespace JesseMode
         {
             double w = RenderSize.Width, h = RenderSize.Height, t = BorderThickness.Left;
             if (w <= t || h <= t) return;
-            // soft glow made of wide faint lines: much cheaper than a blur effect with software rendering
-            if (Glow.A > 0)
-                for (int i = 1; i <= 4; i++)
-                {
-                    var p = new Pen(new SolidColorBrush(Color.FromArgb(34, Glow.R, Glow.G, Glow.B)), i * 4) { LineJoin = PenLineJoin.Round }; p.Freeze();
-                    dc.DrawGeometry(null, p, Shape(new Rect(0, 0, w, h), CornerRadius));
-                }
             Pen pen = BorderBrush != null && t > 0 ? new Pen(BorderBrush, t) : null;
-            dc.DrawGeometry(Background, pen, Shape(new Rect(t / 2, t / 2, w - t, h - t), CornerRadius));
+            var box = Shape(new Rect(t / 2, t / 2, w - t, h - t), Circle && Math.Min(w, h) <= 64 ? new CornerRadius(64) : CornerRadius);
+            dc.DrawGeometry(Background, pen, box);
+            if (Shade > 0) dc.DrawGeometry(Veil(Background, Shade), null, box);
         }
 
         protected override void OnRenderSizeChanged(SizeChangedInfo info)

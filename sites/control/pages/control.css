@@ -98,3 +98,6 @@ label.pick{display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--di
 .meta{color:var(--dim);font-size:13px;padding:0 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .sound .warn{font-size:13px;padding:0 8px}
 @media (max-width:640px){.head h1{font-size:22px}.price{grid-template-columns:1fr}.sound{grid-template-columns:auto auto auto 1fr}.sound .acts{grid-column:1/-1}}
+
+/* the state of the start window, beside its button */
+#oState { align-self: center; }

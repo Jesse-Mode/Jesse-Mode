@@ -53,6 +53,16 @@ run(async () => {
   const ad = await post('/admin/announce', {}, true);
   ok(ad.status === 200 && ad.body.text === 'عرض جديد', 'admin reads the announcement');
 
+  // the Pro window at start: on until it is turned off, whatever the announcement is
+  ok(a.body.offer === true && ad.body.offer === true, 'the start window is on by default');
+  r = await post('/admin/startup/save', { offer: false, pin: '7391' }, true);
+  const s1 = await post('/announce', {}), s2 = await post('/admin/announce', {}, true);
+  ok(r.status === 200 && s1.body.offer === false && s1.body.on === true && s2.body.offer === false, 'the start window turned off, the announcement stays');
+  const n1 = await post('/admin/startup/save', { offer: true, pin: '1234' }, true), n2 = await post('/admin/startup/save', { offer: true, pin: '7391' }, false), n3 = await post('/admin/startup/save', { offer: 'yes', pin: '7391' }, true);
+  ok(n1.status === 403 && n2.status === 401 && n3.status === 400 && (await post('/announce', {})).body.offer === false, 'the start window needs the admin, the PIN and a plain yes or no');
+  await post('/admin/startup/save', { offer: true, pin: '7391' }, true);
+  ok((await post('/announce', {})).body.offer === true, 'the start window turned on again');
+
   r = await post('/admin/reports', {}, true);
   const list = r.body.reports || [];
   ok(r.status === 200 && list.length >= 5 && list.every((x, i) => !i || list[i - 1].at >= x.at) && list[0].id, 'admin reports list, newest first');

@@ -4,7 +4,7 @@ import { $, LOC, el, note, btn, table, toast, ask, why, money, toMinor, digits, 
 const planName = { monthly: "شهري", yearly: "سنوي", lifetime: "مدى الحياة", gift: "هدية", free: "مجاني" };
 const stateName = { active: "نشط", trialing: "تجربة مجانية", canceled: "ملغى", refunded: "مسترد", past_due: "دفع متأخر" };
 const srcName = { paddle: "الموقع", store: "المتجر", gift: "هدية" };
-const whatName = { report_done: "بلاغ: تم", announce: "تغيير الإعلان", cancel: "إلغاء اشتراك", price: "تغيير سعر", discount: "كود خصم جديد", discount_off: "إيقاف كود خصم", gift: "أكواد هدايا جديدة", gift_off: "إيقاف كود هدية", pin: "تغيير PIN", cancel_failed: "تعذّر إيقاف اشتراك قديم: أوقفه من Paddle" };
+const whatName = { report_done: "بلاغ: تم", announce: "تغيير الإعلان", startup: "نافذة الاشتراك عند التشغيل", cancel: "إلغاء اشتراك", price: "تغيير سعر", discount: "كود خصم جديد", discount_off: "إيقاف كود خصم", gift: "أكواد هدايا جديدة", gift_off: "إيقاف كود هدية", pin: "تغيير PIN", cancel_failed: "تعذّر إيقاف اشتراك قديم: أوقفه من Paddle" };
 
 export function owner(call) {
   async function load(box, path, body, draw) {
@@ -76,7 +76,7 @@ export function owner(call) {
   function drawUsers() {
     const box = $("usersBody"), q = $("find").value.trim(), hits = list.filter((u) => q || !$("onlyPro").checked || u.pro || u.plan);
     if (!hits.length) return box.replaceChildren(note(q ? "لا نتائج." : "لا مشتركين بعد."));
-    box.replaceChildren(table(["الحساب", "رقم Pro", "الباقة", "الحالة", "بدأ الاشتراك", "ينتهي / يتجدد", "آخر دفعة", "مجموع ما دفع", ""], hits.map((u) => {
+    box.replaceChildren(table(["الحساب", "User ID", "الباقة", "الحالة", "بدأ الاشتراك", "ينتهي / يتجدد", "آخر دفعة", "مجموع ما دفع", ""], hits.map((u) => {
       const tr = el("tr"), who = el("td"), id = el("td"), plan = el("td"), st = el("td", "", stateName[u.status] || u.status || "—"), acts = el("td"), a = el("div", "acts"), sub = el("div", "dim"); sub.append(el("span", "ltr", u.uid), u.createdAt ? " · " + day(u.createdAt) : "");
       who.append(el("div", "", u.email || u.name || "—"), sub); id.append(el("code", "", u.proId || "—"));
       plan.append(el("span", "badge" + (u.pro ? " pro" : ""), u.pro ? "Pro " + (planName[u.plan] || u.plan) : "مجاني")); if (u.source) plan.append(el("div", "dim", srcName[u.source] || u.source));
@@ -174,11 +174,15 @@ export function owner(call) {
   }
 
   // ---------- the announcement ----------
-  let img = "";
+  let img = "", offer = true;
+  function offerFace() { $("oState").textContent = offer ? "تظهر الآن" : "مطفأة الآن"; $("oFlip").textContent = offer ? "أطفئها" : "شغّلها"; $("oFlip").className = offer ? "" : "red"; $("oFlip").disabled = false; }
+  $("oFlip").onclick = async () => {
+    const r = await change(offer ? "إطفاء نافذة الاشتراك؟ لن تظهر عند تشغيل البرنامج القادم." : "تشغيل نافذة الاشتراك؟ ستظهر لأصحاب الباقة المجانية عند كل تشغيل.", "/admin/startup/save", { offer: !offer }, offer ? "أُطفئت النافذة" : "اشتغلت النافذة", $("oFlip")); if (r) { offer = r.offer; offerFace(); }
+  };
   function prev() { $("aPrev").hidden = !img; if (img) $("aPrev").src = img; else $("aPrev").removeAttribute("src"); }
   async function announce() {
     $("aMsg").textContent = "جارٍ التحميل…";
-    try { const d = await call("/admin/announce"); img = d.img || ""; $("aText").value = d.text || ""; $("aOn").checked = !!d.on; $("aMsg").textContent = d.id ? "آخر حفظ: " + when(d.id) : ""; prev(); } catch (e) { $("aMsg").textContent = why(e); }
+    try { const d = await call("/admin/announce"); offer = d.offer !== false; offerFace(); $("oMsg").textContent = ""; img = d.img || ""; $("aText").value = d.text || ""; $("aOn").checked = !!d.on; $("aMsg").textContent = d.id ? "آخر حفظ: " + when(d.id) : ""; prev(); } catch (e) { $("aMsg").textContent = $("oMsg").textContent = why(e); }
   }
   // the picked picture, at most 1200 px wide, as a JPEG small enough to keep in one document
   $("aFile").onchange = () => {

@@ -39,18 +39,17 @@ namespace JesseMode
             RefreshVoices(); ApplyVoice(); HearLock(); ShowAvatar(); if (!on && st.HearOn) ApplyHear(); // ShowAvatar: the red light behind the picture
             if (on != proWas && st.MomOn) ReplayChanged(); // Moments keeps more (or less) now
             if (F<FrameworkElement>("SetAccount").IsVisible) RefreshAccount();
-            MixLockCheck();
             if (on && !proWas) Tell(GLock, L.T("أهلًا بك في JesseMode Pro"), L.T("كل المزايا مفتوحة الآن."), "saved");
             proWas = on;
         }
-        // Asks the server again (and signs in to it the first time, with the Google account)
+        // Asks the server again (and signs in to it the first time, with the Google or Microsoft account)
         void ProRefresh(Action done)
         {
             if (!Pro.Ready) { if (done != null) done(); return; }
             Task.Factory.StartNew(delegate
             {
                 string err = null;
-                try { if (!Pro.HasSession && acc.SignedIn && !acc.IsDiscord) Pro.Auth("google", acc.GoogleAccess()); else Pro.Refresh(); }
+                try { if (!Pro.HasSession && acc.CanPay && acc.CanProve) acc.ProSignIn(); else Pro.Refresh(); }
                 catch (Exception e) { Program.Log(e); err = ProError(e); }
                 if (done != null) w.Dispatcher.BeginInvoke(new Action(delegate { if (err != null) ShowToast(err); done(); }));
             });
@@ -63,7 +62,7 @@ namespace JesseMode
                 case "not_ready": return L.T("الاشتراك غير مجهّز بعد في هذه النسخة.");
                 case "signin": return L.T("انتهت صلاحية الدخول. سجّل الخروج ثم ادخل مرة أخرى.");
                 case "already_pro": return L.T("أنت مشترك في Pro بالفعل.");
-                case "google_only": return L.T("الاشتراك يحتاج حساب Google. سجّل الخروج ثم ادخل بحساب Google.");
+                case "need_account": return L.T("الاشتراك يحتاج حساب Google أو Microsoft. سجّل الخروج ثم ادخل بأحدهما.");
                 case "busy": return L.T("محاولات كثيرة. انتظر دقيقة ثم حاول مرة أخرى.");
                 case "not_pro": return L.T("لا يوجد اشتراك لإلغائه.");
                 case "bad_code": return L.T("هذا الكود غير صحيح. تأكد منه وحاول مرة أخرى.");
@@ -137,24 +136,30 @@ namespace JesseMode
             Action fit = delegate { if (!Pro.On && free >= 0 && prev >= 0 && locked(prev) && !locked(free)) chips[free].IsChecked = true; };
             label(); proFaces.Add(label); proFaces.Add(fit); return ChipBox(p);
         }
-        // The Last word page without Pro: greyed, with one line and a button on top
+        // The bar on a page that needs Pro: what it is, and a button that opens the payment window
+        Border ProBar(string page)
+        {
+            var row = new DockPanel(); var b = new Button { Style = S("Primary"), Content = L.T("احصل على Pro"), Padding = new Thickness(18, 8, 18, 8), VerticalAlignment = VerticalAlignment.Center }; b.Click += delegate { ProOffer(page); };
+            DockPanel.SetDock(b, Dock.Right); row.Children.Add(b);
+            var t = new StackPanel { VerticalAlignment = VerticalAlignment.Center }; var tag = ProTag(10); tag.HorizontalAlignment = HorizontalAlignment.Left; t.Children.Add(tag);
+            t.Children.Add(new TextBlock { Text = string.Format(L.T("«{0}» من مزايا Pro."), page), FontSize = 15, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 6, 0, 0) }); row.Children.Add(t);
+            return new Border { Background = B("Card"), BorderBrush = B("RedEdge"), BorderThickness = new Thickness(1.5), CornerRadius = new CornerRadius(14), Padding = new Thickness(18, 14, 18, 14), Margin = new Thickness(0, 0, 0, 14), Child = row };
+        }
+        // Greyed, and neither the mouse nor the Tab key reaches it
+        static void Grey(UIElement e, bool locked)
+        {
+            e.Opacity = locked ? 0.4 : 1; e.IsHitTestVisible = !locked; KeyboardNavigation.SetTabNavigation(e, locked ? KeyboardNavigationMode.None : KeyboardNavigationMode.Continue);
+        }
+        // Last word without Pro: the page is seen, but greyed, with the bar on top
         Border hearLockBar;
         void HearLock()
         {
             var host = F<StackPanel>("HearHost"); if (host.Children.Count == 0) return; bool locked = !Pro.On;
-            if (hearLockBar == null)
-            {
-                var row = new DockPanel(); var b = new Button { Style = S("Primary"), Content = L.T("احصل على Pro"), Padding = new Thickness(18, 8, 18, 8) }; b.Click += delegate { ProOffer(L.T("آخر كلمة")); };
-                DockPanel.SetDock(b, Dock.Right); row.Children.Add(b);
-                var t = new StackPanel { VerticalAlignment = VerticalAlignment.Center }; var tag = ProTag(10); tag.HorizontalAlignment = HorizontalAlignment.Left; t.Children.Add(tag);
-                t.Children.Add(new TextBlock { Text = L.T("آخر كلمة من مزايا Pro"), FontSize = 15, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 6, 0, 0) }); row.Children.Add(t);
-                hearLockBar = new Border { Background = B("Card"), BorderBrush = B("RedEdge"), BorderThickness = new Thickness(1.5), CornerRadius = new CornerRadius(14), Padding = new Thickness(18, 14, 18, 14), Margin = new Thickness(0, 0, 0, 14), Child = row };
-            }
-            if (locked && !host.Children.Contains(hearLockBar)) host.Children.Insert(Math.Min(1, host.Children.Count), hearLockBar);
+            if (hearLockBar == null) hearLockBar = ProBar(L.T("آخر كلمة"));
+            if (locked && !host.Children.Contains(hearLockBar)) host.Children.Insert(1, hearLockBar);
             if (!locked) host.Children.Remove(hearLockBar);
-            foreach (UIElement c in host.Children) if (c != hearLockBar && host.Children.IndexOf(c) > 0) { c.Opacity = locked ? 0.4 : 1; c.IsHitTestVisible = !locked; }
+            for (int i = 1; i < host.Children.Count; i++) if (host.Children[i] != hearLockBar) Grey(host.Children[i], locked);
         }
-
         // Runs once no dialog is open and the window is on screen
         void WhenFree(Action a)
         {
@@ -165,16 +170,17 @@ namespace JesseMode
 
         // ---------- the payment window ----------
         static readonly string[] ProFeatures = {
-            "فيديو ولقطات بدقة أعلى من 720p وأسرع من 60 FPS", "صوت واحد: تحرير الصوت ودمج المقاطع", "آخر كلمة",
+            "فيديو ولقطات بدقة أعلى من 720p وأسرع من 60 FPS", "صوت واحد: تنزيل الصوت وتحويل الفيديو إلى صوت", "آخر كلمة",
             "نشر المقاطع وتعديلها", "أكثر من 4 رياكشنات في العجلة", "أكثر من 5 رياكشنات من المكتبة" };
         int proTurn; // a newer window stops what an older one was waiting for
 
         TextBlock Line2(string s, double size, string color, double top) { return new TextBlock { Text = s, FontSize = size, Foreground = B(color), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, top, 0, 0) }; }
         // Step 1: what Pro gives, then the plans (paid through Paddle)
-        void ProOffer(string why)
+        void ProOffer(string why, string note = null)
         {
             proTurn++; var p = OpenOverlay(L.Name + " Pro"); p.Width = 560;
             if (!string.IsNullOrEmpty(why)) p.Children.Add(Line2(string.Format(L.T("«{0}» من مزايا Pro."), why), 14.5, "RedHi", -6));
+            if (note != null) p.Children.Add(Line2(note, 13.5, "Text", 6));
             var list = new StackPanel { Margin = new Thickness(0, 10, 0, 16) };
             foreach (var f in ProFeatures) { var r = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 3, 0, 3) }; var g = Glyph("", 13); g.Foreground = B("RedHi"); g.Margin = new Thickness(0, 0, 10, 0); r.Children.Add(g); r.Children.Add(new TextBlock { Text = L.T(f), FontSize = 14 }); list.Children.Add(r); }
             p.Children.Add(list);
@@ -189,19 +195,28 @@ namespace JesseMode
         {
             int my = ++proTurn; var p = OpenOverlay(L.T("اختر باقتك")); p.Width = 560;
             if (!Pro.Ready) { p.Children.Add(Note(L.T("الاشتراك غير مجهّز بعد في هذه النسخة."), S("Sub"))); Buttons(p, L.T("رجوع"), delegate { ProOffer(null); }, null, null); return; }
-            // the subscription is tied to a Google account only: signed out, or signed in with Discord, signs in with Google first
-            if (!acc.SignedIn || acc.IsDiscord)
-            {
-                p.Children.Add(Note(acc.IsDiscord ? string.Format(L.T("الاشتراك يحتاج حساب Google. أنت داخل الآن بحساب {0}، فادخل بحساب Google لتكمل."), acc.Via) : L.T("سجّل الدخول بحساب Google أولًا: الاشتراك يُربط بحسابك، فيعمل على أجهزتك وتسترجعه متى شئت."), S("Sub")));
-                Buttons(p, L.T("الدخول بحساب Google"), delegate { CloseOverlay(); bool wasDiscord = acc.IsDiscord; SignIn(false, delegate { if (wasDiscord) Pro.Forget(); ProWeb(); }); }, L.T("رجوع"), delegate { ProOffer(null); }); return;
-            }
+            if (NeedsAccount) { ProAccount(p); return; }
             Busy(p, L.T("نجلب الأسعار…"));
             Task.Factory.StartNew(delegate
             {
                 Pro.PlansR r = null; string err = null;
-                try { if (!Pro.HasSession) Pro.Auth("google", acc.GoogleAccess()); r = Pro.Plans(); } catch (Exception e) { Program.Log(e); err = ProError(e); }
+                try { if (!Pro.HasSession) acc.ProSignIn(); r = Pro.Plans(); } catch (Exception e) { Program.Log(e); err = ProError(e); }
                 w.Dispatcher.BeginInvoke(new Action(delegate { if (my != proTurn) return; if (err != null) ProFail(err, ProWeb); else ProPlans(r); }));
             });
+        }
+        // No prices and no payment before signing in with Google or Microsoft: a plan always belongs to an account it can be got back with
+        bool NeedsAccount { get { return !acc.CanPay || (!Pro.HasSession && !acc.CanProve); } }
+        void ProAccount(StackPanel p)
+        {
+            bool again = acc.CanPay; p.Width = 620; // the same Microsoft account once more: another account would not have the plan
+            p.Children.Add(Note(again ? L.T("لتكمل، ادخل بحساب Microsoft مرة أخرى.") : acc.SignedIn ? string.Format(L.T("الاشتراك يحتاج حساب Google أو Microsoft. أنت داخل الآن بحساب {0}، فادخل بأحدهما لتكمل."), acc.Via)
+                : L.T("سجّل الدخول بحساب Google أو Microsoft أولًا: الاشتراك يُربط بحسابك، فيعمل على أجهزتك وتسترجعه متى شئت."), S("Sub")));
+            Action google = delegate { CloseOverlay(); SignIn("google", ProWeb); }, microsoft = delegate { CloseOverlay(); SignIn("microsoft", ProWeb); }, back = delegate { ProOffer(null); };
+            if (again) { Buttons(p, L.T("الدخول بحساب Microsoft"), microsoft, L.T("رجوع"), back); return; }
+            Buttons(p, L.T("الدخول بحساب Google"), google, L.T("رجوع"), back);
+            if (!Account.MicrosoftReady) return;
+            var m = new Button { Style = S("Primary"), Content = L.T("الدخول بحساب Microsoft"), MinWidth = 110, Margin = new Thickness(10, 0, 0, 0) }; m.Click += delegate { microsoft(); };
+            ((StackPanel)p.Children[p.Children.Count - 1]).Children.Insert(1, m);
         }
         void ProFail(string err, Action again)
         {
@@ -249,6 +264,7 @@ namespace JesseMode
             var ask = new Button { Style = S("Boxed"), Content = L.T("عندك كود خصم؟") }; ask.Click += delegate { ask.Visibility = Visibility.Collapsed; code.Visibility = Visibility.Visible; code.Focus(); };
             var gift = new Button { Style = S("Boxed"), Content = L.T("عندك كود هدية؟") }; gift.Click += delegate { ProGift(); };
             codes.Children.Add(ask); codes.Children.Add(code); codes.Children.Add(gift); p.Children.Add(codes);
+            p.Children.Add(Line2(string.Format(L.T("سيُربط Pro بحسابك في {0}: {1}. ادخل بالحساب نفسه لتسترجعه على أي جهاز."), acc.Via, acc.Email), 13, "Dim", 10));
             p.Children.Add(new Border { Height = 12 });
             Buttons(p, L.T("متابعة إلى الدفع"), delegate { ProCheckout(pick, code.Text.Trim()); }, L.T("رجوع"), delegate { ProOffer(null); });
         }
@@ -291,7 +307,7 @@ namespace JesseMode
         {
             proTurn++; var p = OpenOverlay(L.T("أهلًا بك في JesseMode Pro"));
             p.Children.Add(Note(L.T("كل المزايا مفتوحة الآن. شكرًا لدعمك!"), S("Sub")));
-            if (Pro.ProId != "") p.Children.Add(Note(L.T("رقم Pro الخاص بك: ") + Pro.ProId, S("Sub")));
+            if (Pro.ProId != "") p.Children.Add(Note(L.T("رقم المستخدم:") + " " + Pro.ProId, S("Sub")));
             Buttons(p, L.T("ابدأ"), CloseOverlay, null, null);
         }
 
@@ -300,7 +316,7 @@ namespace JesseMode
         {
             int my = ++proTurn; var p = OpenOverlay(L.T("كود هدية")); p.Width = 500;
             if (!Pro.Ready) { p.Children.Add(Note(L.T("الاشتراك غير مجهّز بعد في هذه النسخة."), S("Sub"))); Buttons(p, L.T("إغلاق"), CloseOverlay, null, null); return; }
-            if (!acc.SignedIn || acc.IsDiscord) { ProWeb(); return; } // the same Google sign-in as subscribing
+            if (NeedsAccount) { ProWeb(); return; } // the same sign-in as subscribing
             p.Children.Add(Note(L.T("اكتب الكود الذي وصلك من JesseMode لتحصل على Pro بدون دفع."), S("Sub")));
             var code = CodeBox(); code.Width = 280; code.Margin = new Thickness(0, 4, 0, 14); code.HorizontalAlignment = HorizontalAlignment.Left; code.FontSize = 15; p.Children.Add(code);
             var err = Line2("", 13, "RedHi", 0); p.Children.Add(err);
@@ -311,7 +327,7 @@ namespace JesseMode
                 code.IsEnabled = false; err.Text = L.T("نتحقق من الكود…");
                 Task.Factory.StartNew(delegate
                 {
-                    string bad = null; try { if (!Pro.HasSession) Pro.Auth("google", acc.GoogleAccess()); Pro.Redeem(c); } catch (Exception e) { Program.Log(e); bad = ProError(e); }
+                    string bad = null; try { if (!Pro.HasSession) acc.ProSignIn(); Pro.Redeem(c); } catch (Exception e) { Program.Log(e); bad = ProError(e); }
                     w.Dispatcher.BeginInvoke(new Action(delegate
                     {
                         if (my != proTurn) return;
@@ -325,28 +341,34 @@ namespace JesseMode
             code.Focus();
         }
 
-        // ---------- the settings: Pro, its ID, and cancelling ----------
+        // ---------- the settings: the plan and the User ID (under the email), then subscribing and cancelling ----------
+        static string PlanState()
+        {
+            var l = Pro.Now;
+            if (!Pro.On) return L.T("أنت على الباقة المجانية.");
+            if (l.Plan == "lifetime" || l.End <= 0) return L.T("Pro ينتهي: للأبد.");
+            if (l.Plan == "gift") return string.Format(L.T("Pro ينتهي في {0}."), Day(l.End)); // a gift is not called a gift: only its end
+            if (l.Status == "trialing") return string.Format(L.T("تجربة مجانية حتى {0}، ثم يُخصم الاشتراك تلقائيًا."), Day(l.TrialEnd));
+            return string.Format(l.Renews ? L.T("Pro {0}. يتجدد تلقائيًا في {1}.") : L.T("Pro {0}. ينتهي في {1} ولن يتجدد."), l.Plan == "yearly" ? L.T("سنوي") : L.T("شهري"), Day(l.End));
+        }
+        void PlanPart(Panel p)
+        {
+            if (!Pro.Ready) return;
+            p.Children.Add(new TextBlock { Text = PlanState(), FontSize = 13.5, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, MaxWidth = 560, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 6, 0, 0) });
+            if (Pro.ProId == "") return;
+            var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 2, 0, 0) };
+            row.Children.Add(new TextBlock { Text = L.T("رقم المستخدم:"), Style = S("Sub"), VerticalAlignment = VerticalAlignment.Center });
+            row.Children.Add(new TextBlock { Text = Pro.ProId, FontFamily = new FontFamily("Consolas"), FontSize = 14, FontWeight = FontWeights.SemiBold, FlowDirection = FlowDirection.LeftToRight, Margin = new Thickness(8, 0, 4, 0), VerticalAlignment = VerticalAlignment.Center });
+            var copy = new Button { Style = S("Flat"), Content = Glyph("\uE8C8", 13), Padding = new Thickness(8, 5, 8, 5), ToolTip = L.T("نسخ") }; System.Windows.Automation.AutomationProperties.SetName(copy, L.T("نسخ رقم المستخدم"));
+            copy.Click += delegate { try { Clipboard.SetText(Pro.ProId); ShowToast(L.T("نُسخ رقم المستخدم")); } catch (Exception) { } }; row.Children.Add(copy); p.Children.Add(row);
+        }
         void ProPart(Panel p)
         {
             var head = new StackPanel { Orientation = Orientation.Horizontal }; head.Children.Add(new TextBlock { Style = S("H2"), Text = L.Name + " Pro" }); p.Children.Add(head);
             if (!Pro.Ready) { p.Children.Add(Note(L.T("الاشتراك غير مجهّز بعد في هذه النسخة."), S("Sub"))); return; }
             var l = Pro.Now; bool on = Pro.On;
-            string state;
-            if (!on) state = L.T("أنت على الباقة المجانية.");
-            else if (l.Plan == "lifetime" || l.End <= 0) state = L.T("Pro ينتهي: للأبد.");
-            else if (l.Plan == "gift") state = string.Format(L.T("Pro ينتهي في {0}."), Day(l.End)); // a gift is not called a gift: only its end
-            else if (l.Status == "trialing") state = string.Format(L.T("تجربة مجانية حتى {0}، ثم يُخصم الاشتراك تلقائيًا."), Day(l.TrialEnd));
-            else state = string.Format(l.Renews ? L.T("Pro {0}. يتجدد تلقائيًا في {1}.") : L.T("Pro {0}. ينتهي في {1} ولن يتجدد."), l.Plan == "yearly" ? L.T("سنوي") : L.T("شهري"), Day(l.End));
-            var st1 = new TextBlock { Text = state, FontSize = 15, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8) }; if (on) { var tag = ProTag(10, false); tag.Margin = new Thickness(10, 0, 0, 0); tag.VerticalAlignment = VerticalAlignment.Center; head.Children.Add(tag); }
-            p.Children.Add(st1);
-            if (Pro.ProId != "")
-            {
-                var idRow = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 12) };
-                idRow.Children.Add(new TextBlock { Text = L.T("رقم Pro الخاص بك:"), Style = S("Sub"), VerticalAlignment = VerticalAlignment.Center });
-                idRow.Children.Add(new TextBlock { Text = Pro.ProId, FontFamily = new FontFamily("Consolas"), FontSize = 14, FontWeight = FontWeights.SemiBold, FlowDirection = FlowDirection.LeftToRight, Margin = new Thickness(8, 0, 4, 0), VerticalAlignment = VerticalAlignment.Center });
-                var cp = new Button { Style = S("Flat"), Content = Glyph("", 13), Padding = new Thickness(8, 5, 8, 5), ToolTip = L.T("نسخ") }; System.Windows.Automation.AutomationProperties.SetName(cp, L.T("نسخ رقم Pro"));
-                cp.Click += delegate { try { Clipboard.SetText(Pro.ProId); ShowToast(L.T("نُسخ رقم Pro")); } catch (Exception) { } }; idRow.Children.Add(cp); p.Children.Add(idRow);
-            }
+            if (on) { var tag = ProTag(10, false); tag.Margin = new Thickness(10, 0, 0, 0); tag.VerticalAlignment = VerticalAlignment.Center; head.Children.Add(tag); }
+            if (!acc.SignedIn) p.Children.Add(new TextBlock { Text = PlanState(), FontSize = 15, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8) }); // signed in: it is under the email
             var b = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 6) };
             if (!on)
             {

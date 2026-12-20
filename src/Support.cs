@@ -9,7 +9,7 @@ namespace JesseMode
     static class Support
     {
         [DataContract] class OkR { [DataMember] public bool ok; }
-        [DataContract] public class Ad { [DataMember] public bool on; [DataMember] public string img, text, id; }
+        [DataContract] public class Ad { [DataMember] public bool on; [DataMember] public string img, text, id; [DataMember] public bool? offer; /* false: the Pro window does not open at start */ }
 
         // The end of a text file (the newest lines of the log), or "" when there is none
         public static string LogTail(string path, int max)
@@ -30,10 +30,10 @@ namespace JesseMode
             Pro.Post<OkR>("/report", ReportBody(Pro.Device, text, email, version, Environment.OSVersion.VersionString, log));
         }
 
-        // Blocks. null when there is none, it is off, or the server can't be reached
-        public static Ad Announcement()
+        // Blocks. What to show at start; null when the server can't be reached
+        public static Ad Start()
         {
-            try { var a = Pro.Post<Ad>("/announce", "{}"); return a != null && a.on ? a : null; } catch (Exception) { return null; }
+            try { var a = Pro.Post<Ad>("/announce", "{}"); return a; } catch (Exception) { return null; }
         }
 
         // A "data:image/...;base64," picture, or null when it is broken

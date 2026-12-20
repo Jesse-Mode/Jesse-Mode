@@ -3,14 +3,44 @@
   "maker": "Amaljefri",
   "support": "jessestudioapp@gmail.com",
   "github": "Jesse-Mode/Jesse-Mode",
-  "sites": { "home": "", "pay": "", "control": "" },
-  "firebase": { "apiKey": "", "projectId": "", "database": "(default)" },
-  "signIn": { "googleClientId": "", "discordId": "", "microsoftId": "" },
-  "paddle": {
-    "env": "sandbox",
-    "sandbox": { "clientToken": "", "monthly": "", "yearly": "", "lifetime": "" },
-    "production": { "clientToken": "", "monthly": "", "yearly": "", "lifetime": "" }
+  "sites": {
+    "home": "https://jesse-mode.netlify.app",
+    "pay": "https://jesse-mode-pay.netlify.app",
+    "control": "https://jesse-mode-control.netlify.app"
   },
-  "shownPrices": { "monthly": "4.99", "yearly": "14.99", "lifetime": "24.99" },
-  "microsoftStore": { "name": "Amaljefri.JesseMode", "publisher": "CN=0D99FAC3-9AC7-4A62-AD4D-1690003F5D28", "publisherName": "Amaljefri" }
+  "firebase": {
+    "apiKey": "AIzaSyCfkuwqyTLMzsIoo02UocKVq1lwCzp59Vw",
+    "projectId": "jesse-mode",
+    "database": "(default)"
+  },
+  "signIn": {
+    "googleClientId": "426455063083-hqul786pt82d1in3f773d6vpjt832er3.apps.googleusercontent.com",
+    "discordId": "1584164855487668377",
+    "microsoftId": "05f2e384-9e23-46e8-8930-8a6e5600af0e"
+  },
+  "paddle": {
+    "env": "production",
+    "sandbox": {
+      "clientToken": "",
+      "monthly": "",
+      "yearly": "",
+      "lifetime": ""
+    },
+    "production": {
+      "clientToken": "live_9a44a2a5634faf9a74544dd0347",
+      "monthly": "pri_01ma9kfc6k1tzrwpjcx05xtej6",
+      "yearly": "pri_01ma9khhyss275pheykvwykgq7",
+      "lifetime": "pri_01ma9kkp70prcx7r2knepcrq2d"
+    }
+  },
+  "shownPrices": {
+    "monthly": "3.25",
+    "yearly": "9.25",
+    "lifetime": "19.25"
+  },
+  "microsoftStore": {
+    "name": "Amaljefri.JesseMode",
+    "publisher": "CN=0D99FAC3-9AC7-4A62-AD4D-1690003F5D28",
+    "publisherName": "Amaljefri"
+  }
 }

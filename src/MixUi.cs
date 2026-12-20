@@ -59,7 +59,9 @@ namespace JesseMode
             header.Children.Add(Title(L.T(ProMix), "عدّل أصواتك وادمجها في صوت واحد جديد، وافصل الكلام عن الموسيقى."));
             var topActs = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 0, 0, 10) }; Grid.SetColumn(topActs, 1); header.Children.Add(topActs);
             mixAddBtn = MixRound("", L.T("إضافة صوت جديد"), 42, 16); ((TextBlock)mixAddBtn.Content).Foreground = B("RedHi"); mixAddBtn.Margin = new Thickness(0, 0, 10, 0); mixAddBtn.Click += delegate { MixAddCircle(); }; topActs.Children.Add(mixAddBtn);
-            mixSaveBtn = new Button { Style = S("Primary"), Content = L.T("حفظ"), MinWidth = 104, VerticalAlignment = VerticalAlignment.Center }; mixSaveBtn.Click += delegate { MixSave(); }; topActs.Children.Add(mixSaveBtn);
+            var keep = new Button { Content = L.T("حفظ المشروع"), MinWidth = 104, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0) }; keep.Click += delegate { ProjSaveClick(); }; topActs.Children.Add(keep);
+            mixSaveBtn = new Button { Style = S("Primary"), MinWidth = 104, VerticalAlignment = VerticalAlignment.Center }; mixSaveBtn.Click += delegate { MixSave(); }; topActs.Children.Add(mixSaveBtn);
+            Action face = delegate { mixSaveBtn.Content = WithLock("تنزيل"); MixToolsFace(); }; face(); proFaces.Add(face);
             topActs.Children.Insert(0, MixConvertButton()); // turn any clip into an MP3
             F<StackPanel>("MixHost").Children.Add(header);
 
@@ -156,14 +158,14 @@ namespace JesseMode
             var g = new Grid { Width = MixSize, Height = MixSize };
             g.Children.Add(new Ellipse { Stroke = B("RedHi"), StrokeThickness = 2.5, StrokeDashArray = new DoubleCollection { 4, 3 }, Fill = Brushes.Transparent });
             g.Children.Add(new TextBlock { Text = "+", FontSize = MixSize * 0.3, FontWeight = FontWeights.Light, Foreground = B("RedHi"), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 0, MixSize * 0.05) });
-            var b = new Button { Content = g, Cursor = Cursors.Hand, ToolTip = L.T("أضف صوتًا من ملف"), Template = MixPlain(), Focusable = true };
+            var b = new Button { Content = g, Cursor = Cursors.Hand, ToolTip = L.T("أضف صوتًا من ملف"), Style = S("Bare"), Focusable = true };
+            var hole = (Ellipse)g.Children[0]; b.MouseEnter += delegate { hole.Fill = B("CardHi"); }; b.MouseLeave += delegate { hole.Fill = Brushes.Transparent; };
             System.Windows.Automation.AutomationProperties.SetName(b, L.T("أضف صوتًا من ملف"));
             b.Click += delegate { MixFromFile(); };
             var sp = new StackPanel { Margin = new Thickness(18, 10, 18, 10), Tag = "plus" + slot }; sp.Children.Add(b);
             sp.Children.Add(new TextBlock { Style = S("Sub"), Text = L.T("أضف صوتًا من ملف"), HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 10, 0, 0) });
             return sp;
         }
-        static ControlTemplate MixPlain() { return new ControlTemplate(typeof(Button)) { VisualTree = new FrameworkElementFactory(typeof(ContentPresenter)) }; }
 
         // A sound: a record (it turns while it is heard), and under it its name, its length, its volume and its buttons:
         // the editing tools, voice and music apart, and delete
@@ -261,7 +263,7 @@ namespace JesseMode
         }
         void MixSplit(MixTrack t)
         {
-            if (!Pro.On) { ProLocked(L.T(ProMix)); return; }
+            if (!Pro.On) { ProOffer(L.T("فصل الكلام")); return; }
             if (!Pro.HasSession) { ShowToast(L.T("سجّل الدخول بحسابك أولًا، ثم حاول.")); return; }
             t.Splitting = true; MixDraw();
             var data = t.Src;
@@ -369,6 +371,7 @@ namespace JesseMode
             if (mixTracks.Count == 0) { ShowToast(L.T("لا يوجد صوت لحفظه. أضف صوتًا أولًا.")); return; }
             if (!MixAudible(false)) { ShowToast(L.T("كل المسارات مكتومة. لا يوجد صوت لحفظه.")); return; }
             MixStop();
+            if (!Pro.On) { projSave.Stop(); ProjSaveNow(); mixAfterSave = null; ProOffer(L.T("تنزيل الصوت"), projSig == null ? null : L.T("مشروعك محفوظ في «المشاريع»، ويمكنك تنزيله متى اشتركت.")); return; }
             var p = OpenOverlay(L.T("حفظ الصوت")); p.Width = 460;
             p.Children.Add(new TextBlock { Style = S("Sub"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 14), Text = string.Format(L.T("المدة {0}. المسارات المكتومة لا تدخل في الملف."), MixLen(MixSeconds * (mixB - mixA))) });
             p.Children.Add(new TextBlock { Text = L.T("الصيغة"), FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 6) });
@@ -611,6 +614,8 @@ namespace JesseMode
                 return Decoder.Load(path, 0); // One Sound takes the whole file, however long
             }); }
         }
+        // The words of a button that needs Pro, with the lock while it is locked
+        static string WithLock(string text) { return L.T(text) + (Pro.On ? "" : " " + GLock); }
         // Opens the sound away from the window, then checks it and puts it in a circle; every failure says why
         void MixLoad(string name, string path, Func<float[]> load) { MixLoad(name, path, load, null, true); }
         void MixLoad(string name, string path, Func<float[]> load, Action<MixTrack> setup, bool recent)
@@ -634,16 +639,6 @@ namespace JesseMode
                 }));
             });
         }
-
-        // A page that needs Pro: the side bar goes back to where it was and the payment window opens
-        bool MixBlocked(string name)
-        {
-            if (name != "Mix" || Pro.On) return false;
-            F<RadioButton>("Nav" + page).IsChecked = true;
-            ProLocked(L.T(ProMix)); return true;
-        }
-        // Pro ended while the page is open: back to the reactions
-        void MixLockCheck() { if (page == "Mix" && !Pro.On) F<RadioButton>("NavSounds").IsChecked = true; }
 
         // The side bar holds one more button now: on a short window its buttons move a little closer, so the account button never covers them
         double navStep = 58; // height of one side button with its margins

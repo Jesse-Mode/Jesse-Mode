@@ -1,0 +1,16 @@
+# Puts a new version on the Releases page. tools/release.js makes the tag: its commit carries the installer, built and signed on
+# the owner's computer (the signing key never leaves it), and this only publishes those files.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh release create "$GITHUB_REF_NAME" release/JesseMode-Setup.exe release/JesseMode-Setup.exe.sig --verify-tag --title "Jesse Mode ${GITHUB_REF_NAME#v}" --notes-file release/notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}

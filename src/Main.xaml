@@ -1,6 +1,6 @@
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:jv="clr-namespace:JesseMode;assembly=JesseMode"
         Title="Jesse Mode" Width="1260" Height="800" MinWidth="1080" MinHeight="640" WindowStartupLocation="CenterScreen" WindowStyle="SingleBorderWindow"
-        Background="{StaticResource Bg}" FontFamily="Segoe UI, Segoe UI Emoji" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" AllowDrop="True">
+        Background="{StaticResource Bg}" FontFamily="Segoe UI, Segoe UI Emoji, Segoe MDL2 Assets" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" AllowDrop="True">
   <WindowChrome.WindowChrome><WindowChrome CaptionHeight="40" ResizeBorderThickness="6" GlassFrameThickness="0,0,0,1" CornerRadius="0" UseAeroCaptionButtons="False"/></WindowChrome.WindowChrome>
   <jv:Cut x:Name="Root" FlowDirection="RightToLeft" CornerRadius="10" Background="{StaticResource Bg}" BorderBrush="{StaticResource Edge}" BorderThickness="1"><Grid>
     <Grid>

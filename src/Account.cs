@@ -40,6 +40,13 @@ namespace JesseMode
         // Signed in with Discord or Microsoft: a name and a picture only, the settings stay on this device
         public bool IsDiscord { get { var x = d; return x != null && (x.Kind == "discord" || x.Kind == "microsoft"); } }
         public string Via { get { var x = d; return x != null && x.Kind == "microsoft" ? "Microsoft" : x != null && x.Kind == "discord" ? "Discord" : "Google"; } }
+        // Pro is bought with a Google or Microsoft account only, so that it can always be got back (the server refuses the others too)
+        internal static bool MayPay(string kind) { return string.IsNullOrEmpty(kind) || kind == "microsoft"; }
+        public bool CanPay { get { var x = d; return x != null && MayPay(x.Kind); } }
+        // Can the Pro server be told now who this is? Google: any time. Microsoft: for a while after signing in (no token is kept on the disk)
+        string msToken; DateTime msEnd;
+        public bool CanProve { get { var x = d; return x != null && (x.Kind == "microsoft" ? msToken != null && DateTime.UtcNow < msEnd : !string.IsNullOrEmpty(x.Refresh)); } }
+        public void ProSignIn() { var x = d; if (x != null && x.Kind == "microsoft") Pro.Auth("microsoft", msToken); else Pro.Auth("google", GoogleAccess()); }
         public bool CanSync { get { return SignedIn && !IsDiscord; } }
         public bool Waiting { get { return waiting != null; } }
         public string Name { get { var x = d; return x == null ? "" : x.Name; } }
@@ -121,7 +128,7 @@ namespace JesseMode
                 var u = From<GUser>(Http("GET", "https://openidconnect.googleapis.com/v1/userinfo", null, null, tok.access_token));
                 try { if (!string.IsNullOrEmpty(u.picture) && u.picture.StartsWith("https://")) File.WriteAllBytes(AvatarPath, Http("GET", u.picture, null, null, null)); } catch (Exception) { } // the picture is only decoration
                 access = tok.access_token; accessEnd = DateTime.UtcNow.AddSeconds(tok.expires_in - 60);
-                if (Pro.Ready) try { Pro.Auth("google", tok.access_token); } catch (Exception) { } // JesseMode Pro knows the account by this
+                if (Pro.Ready) try { Pro.Forget(); /* never the session of the account before */ Pro.Auth("google", tok.access_token); } catch (Exception) { } // JesseMode Pro knows the account by this
                 var x = new AccData { Refresh = tok.refresh_token, Email = u.email ?? "", Name = string.IsNullOrEmpty(u.name) ? (u.email ?? "") : u.name, Md5 = "" }; Store(x); d = x;
             }
             finally { l.Stop(); if (waiting == l) waiting = null; }
@@ -206,7 +213,7 @@ namespace JesseMode
                 catch (WebException e) { if (e.Response == null) throw; throw new AccountException(L.T("رفض Discord تسجيل الدخول. تأكد أن Public Client مفعّل في تطبيق Discord.")); }
                 if (waiting != l) throw new OperationCanceledException();
                 try { File.Delete(AvatarPath); string pic = Picture(u.id, u.avatar); if (pic != null) { Directory.CreateDirectory(Settings.Dir); File.WriteAllBytes(AvatarPath, Http("GET", pic, null, null, null)); } } catch (Exception) { } // the picture is only decoration
-                if (Pro.Ready) try { Pro.Auth("discord", tok.access_token); } catch (Exception) { } // JesseMode Pro knows the account by this, before the token is dropped
+                if (Pro.Ready) try { Pro.Forget(); Pro.Auth("discord", tok.access_token); } catch (Exception) { } // JesseMode Pro knows the account by this, before the token is dropped
                 try { Http("POST", "https://discord.com/api/oauth2/token/revoke", form, Encoding.ASCII.GetBytes("client_id=" + id + "&token=" + Uri.EscapeDataString(tok.access_token)), null); } catch (Exception) { } // not needed any more
                 var x = new AccData { Kind = "discord", Refresh = "", Email = "@" + u.username, Name = string.IsNullOrEmpty(u.global_name) ? u.username : u.global_name, Md5 = "" }; Store(x); d = x;
             }
@@ -233,7 +240,8 @@ namespace JesseMode
                 catch (WebException e) { if (e.Response == null) throw; throw new AccountException(L.T("رفض Microsoft تسجيل الدخول. حاول مرة أخرى.")); }
                 if (waiting != l) throw new OperationCanceledException();
                 try { File.Delete(AvatarPath); Directory.CreateDirectory(Settings.Dir); File.WriteAllBytes(AvatarPath, Http("GET", "https://graph.microsoft.com/v1.0/me/photos/96x96/$value", null, null, tok.access_token)); } catch (Exception) { } // many accounts have no picture
-                if (Pro.Ready) try { Pro.Auth("microsoft", tok.id_token); } catch (Exception) { } // JesseMode Pro knows the account by this: Microsoft's signed statement, made for this program only
+                msToken = tok.id_token; msEnd = DateTime.UtcNow.AddMinutes(50);
+                if (Pro.Ready) try { Pro.Forget(); Pro.Auth("microsoft", tok.id_token); } catch (Exception) { } // JesseMode Pro knows the account by this: Microsoft's signed statement, made for this program only
                 string mail = !string.IsNullOrEmpty(u.mail) ? u.mail : (u.userPrincipalName ?? "");
                 var x = new AccData { Kind = "microsoft", Refresh = "", Email = mail, Name = string.IsNullOrEmpty(u.displayName) ? mail : u.displayName, Md5 = "" }; Store(x); d = x;
             }
@@ -248,7 +256,7 @@ namespace JesseMode
         {
             lock (lk)
             {
-                string r = d == null ? null : d.Refresh; d = null; access = null; Pro.Forget();
+                string r = d == null ? null : d.Refresh; d = null; access = null; msToken = null; Pro.Forget();
                 foreach (var f in new[] { DataPath, AvatarPath }) try { File.Delete(f); } catch (IOException) { }
                 if (!string.IsNullOrEmpty(r)) try { Http("POST", "https://oauth2.googleapis.com/revoke", "application/x-www-form-urlencoded", Encoding.ASCII.GetBytes("token=" + Uri.EscapeDataString(r)), null); } catch (Exception) { }
             }

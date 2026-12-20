@@ -144,7 +144,7 @@ namespace JesseMode
                     for (int i = 0; i < px.Length; i += 4) { px[i] = 230; px[i + 2] = 0; } g.Upload(blue, px, w);
                     using (var wr = new Writer(g, path, w, h, fps, 8000000, sound))
                     {
-                        wr.SrcW = w; wr.SrcH = h; var pcm = new byte[4800 * 4];
+                        wr.Offline = true; wr.SrcW = w; wr.SrcH = h; var pcm = new byte[4800 * 4];
                         for (int f = 0; f < sec * fps; f++)
                         {
                             long t = f * 10000000L / fps; wr.Frame(f < sec * fps / 2 ? red : blue, t); int per = fps / 10;

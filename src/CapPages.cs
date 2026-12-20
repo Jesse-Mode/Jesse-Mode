@@ -62,7 +62,7 @@ namespace JesseMode
         }
         void VideoRows(Panel a, Panel b, VideoSet v, Action changed)
         {
-            string[] sz = VideoSet.Sizes.Select(x => x == "0" ? L.T("مثل الشاشة") : x + "p").ToArray();
+            string[] sz = VideoSet.Sizes.Select(x => x + "p").ToArray();
             a.Children.Add(Under(L.T("دقة الفيديو"), ProPick(sz, Array.IndexOf(VideoSet.Sizes, v.Size), delegate(int i) { return Pro.LockedSize(VideoSet.Sizes[i]); }, L.T("دقة أعلى من 720p"), delegate(int i) { v.Size = VideoSet.Sizes[i]; changed(); }, Array.IndexOf(VideoSet.Sizes, Pro.FreeHeight.ToString()))));
             a.Children.Add(Under(L.T("جودة الفيديو"), Pick(new[] { L.T("منخفضة (حجم صغير)"), L.T("متوسطة"), L.T("عالية"), L.T("ممتازة (حجم كبير)") }, v.Quality, delegate(int i) { v.Quality = i; changed(); })));
             a.Children.Add(Under("FPS", ProSeg(VideoSet.FpsList.Select(x => x.ToString()).ToArray(), Array.IndexOf(VideoSet.FpsList, v.Fps), delegate(int i) { return VideoSet.FpsList[i] > Pro.FreeFps; }, L.T("أسرع من 60 FPS"), delegate(int i) { v.Fps = VideoSet.FpsList[i]; changed(); }, Pro.FreeFpsAt())));
@@ -267,7 +267,7 @@ namespace JesseMode
         Button BigButton(string glyph, string text, Action click)
         {
             var b = new Button { Style = S("Primary"), MinWidth = 170, MinHeight = 44, FontSize = 15, Content = Row(Glyph(glyph, 15), new TextBlock { Text = L.T(text), Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center }) };
-            var tag = ProTag(9, false); tag.Margin = new Thickness(8, 0, 0, 0); tag.Background = Brushes.Black; ((Panel)b.Content).Children.Add(tag);
+            var tag = ProTag(9); tag.Margin = new Thickness(8, 0, 0, 0); tag.Background = Brushes.Black; tag.VerticalAlignment = VerticalAlignment.Center; ((Panel)b.Content).Children.Add(tag);
             Action face = delegate { tag.Visibility = Pro.On ? Visibility.Collapsed : Visibility.Visible; }; face(); proFaces.Add(face);
             AutomationProperties.SetName(b, L.T(text)); b.Click += delegate { if (!Pro.On) { ProLocked(L.T(text)); return; } click(); }; return b;
         }
@@ -291,7 +291,8 @@ namespace JesseMode
             { t.Margin = new Thickness(18, 4, 0, 4); t.VerticalAlignment = VerticalAlignment.Center; bar.Children.Add(t); }
             const string noRec = "لا توجد تسجيلات بعد. اضغط «ابدأ التسجيل»."; // a 9:16 clip from a recording, or edit one
             var recClip = BigButton("", "مقطع للنشر", delegate { ClipPicker("اختر تسجيلًا للمقطع", st.Rec.Folder("Recordings"), noRec, ClipDialog); }); 
-            var recEdit = BigButton("", "تعديل", delegate { ClipPicker("اختر تسجيلًا للتعديل", st.Rec.Folder("Recordings"), noRec, EditDialog); }); recEdit.Margin = new Thickness(8, 0, 0, 0);
+            var recEdit = BigButton("", "تعديل", delegate { ClipPicker("اختر تسجيلًا للتعديل", st.Rec.Folder("Recordings"), noRec, EditDialog); }); recEdit.Margin = new Thickness(8, 0, 28, 0); // beside the round «؟» of the page, not under it
+           
             // publish and edit stay together at the far end; only what is before them wraps when the window is narrow
             var ends = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(18, 0, 0, 0) }; ends.Children.Add(recClip); ends.Children.Add(recEdit);
             var row = new Grid(); row.ColumnDefinitions.Add(new ColumnDefinition()); row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });

@@ -16,7 +16,7 @@ namespace JesseMode
     {
         [DataMember(Name = "v")] public int V;
         [DataMember(Name = "u")] public string Uid;
-        [DataMember(Name = "id")] public string Id;       // the subscriber's own Pro ID, JM-XXXX-XXXX-XXXX
+        [DataMember(Name = "id")] public string Id;       // the User ID shown under the email, JM-XXXX-XXXX-XXXX
         [DataMember(Name = "pro")] public bool Pro;
         [DataMember(Name = "p")] public string Plan;       // free, monthly, yearly, lifetime
         [DataMember(Name = "s")] public string Status;     // free, trialing, active, canceled, refunded
@@ -224,14 +224,12 @@ namespace JesseMode
         public static VideoSet Cap(VideoSet v, bool pro)
         {
             var c = v.Copy(); if (pro) return c;
-            int h; if (!int.TryParse(c.Size, out h) || h > FreeHeight || (h == 0 && !SmallScreens())) c.Size = FreeHeight.ToString();
+            int h; if (!int.TryParse(c.Size, out h) || h > FreeHeight) c.Size = FreeHeight.ToString();
             if (c.Fps > FreeFps) c.Fps = VideoSet.FpsList.Where(x => x <= FreeFps).DefaultIfEmpty(30).Max();
             return c;
         }
-        // "As the screen" stays as it is when no screen is taller than 720p
-        static bool SmallScreens() { try { return System.Windows.Forms.Screen.AllScreens.All(x => x.Bounds.Height <= FreeHeight); } catch (Exception) { return false; } }
         public static int FreeFpsAt() { int at = -1; for (int i = 0; i < VideoSet.FpsList.Length; i++) if (VideoSet.FpsList[i] <= FreeFps && (at < 0 || VideoSet.FpsList[i] > VideoSet.FpsList[at])) at = i; return at; }
-        public static bool LockedSize(string size) { int h; return int.TryParse(size, out h) && h > FreeHeight; } // "0" = as the screen: allowed, and kept to 720p by Cap
+        public static bool LockedSize(string size) { int h; return int.TryParse(size, out h) && h > FreeHeight; }
         // without Pro: a few reactions from the library on top of the starter ones
         public static bool LibRoom(int have, bool pro) { return pro || have < FreeLibSounds; }
         // how many reactions the wheel holds: 3 to 12, and at most FreeWheel without Pro

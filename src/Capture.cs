@@ -14,9 +14,9 @@ namespace JesseMode
     // Choices of one kind of video
     public class VideoSet
     {
-        public int Fps = 60, Quality = 2; public string Size = "0", Dir = ""; public bool Mic = true, Game = true, Cursor = true;
+        public int Fps = 60, Quality = 2; public string Size = Best(Screens.MaxHeight()), Dir = ""; public bool Mic = true, Game = true, Cursor = true;
         public static readonly int ScreenHz = Screens.MaxHz(); // the fastest screen, as it is set now
-        public static readonly int[] FpsList = Rates(ScreenHz); public static readonly string[] Sizes = { "0", "2160", "1440", "1080", "720", "480" };
+        public static readonly int[] FpsList = Rates(ScreenHz); public static readonly string[] Sizes = { "2160", "1440", "1080", "720", "480" };
         // Only what this computer's screen shows: a 60 Hz screen has no more than 60 new pictures a second, a 300 Hz one has 300
         public static int[] Rates(int hz)
         {
@@ -26,13 +26,15 @@ namespace JesseMode
             if (hz > 30 && l.All(x => Math.Abs(x - hz) > 2)) l.Add(hz); // 50, 75, 100, 180, 300 Hz...
             l.Sort(); return l.ToArray();
         }
-        public void Fix() { if (!FpsList.Contains(Fps)) Fps = FpsList.Where(x => x <= Fps).DefaultIfEmpty(FpsList[0]).Max(); Quality = Math.Max(0, Math.Min(3, Quality)); if (!Sizes.Contains(Size)) Size = "0"; Dir = Dir ?? ""; }
+        public void Fix() { if (!FpsList.Contains(Fps)) Fps = FpsList.Where(x => x <= Fps).DefaultIfEmpty(FpsList[0]).Max(); Quality = Math.Max(0, Math.Min(3, Quality)); if (!Sizes.Contains(Size)) Size = Best(Screens.MaxHeight()); Dir = Dir ?? ""; }
+        // The largest of the sizes this screen can fill: for a new user, and in place of the old "same as screen"
+        public static string Best(int high) { return Sizes.FirstOrDefault(x => int.Parse(x) <= high) ?? Sizes.Last(); }
         public string Folder(string sub) { return Dir != "" ? Dir : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyVideos), "JesseMode", sub); }
         public VideoSet Copy() { return (VideoSet)MemberwiseClone(); }
         // Picture size inside the screen's shape: never larger than the screen, always even
         public void Fit(int sw, int sh, out int w, out int h)
         {
-            int want = int.Parse(Size); h = want == 0 ? sh : Math.Min(sh, want); double k = h / (double)sh; w = (int)Math.Round(sw * k);
+            h = Math.Min(sh, int.Parse(Size)); double k = h / (double)sh; w = (int)Math.Round(sw * k);
             if (w > 4096) { h = (int)(h * 4096.0 / w); w = 4096; } w &= ~1; h &= ~1;
         }
         public int Bitrate(int w, int h) { double[] bpp = { 0.045, 0.075, 0.12, 0.19 }; return (int)Math.Max(1500000, Math.Min(120e6, bpp[Quality] * w * h * Math.Pow(Fps / 30.0, 0.75) * 30)); }
@@ -52,9 +54,12 @@ namespace JesseMode
         }
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern bool EnumDisplayDevicesW(string dev, int i, ref DisplayDevice d, int flags);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern bool EnumDisplaySettingsW(string dev, int mode, ref DevMode m);
-        public static int MaxHz()
+        public static int MaxHz() { int high; return Max(out high); }
+        public static int MaxHeight() { int high; Max(out high); return high > 0 ? high : 1080; }
+        // The fastest rate and the tallest picture of the screens in use
+        static int Max(out int high)
         {
-            int best = 0;
+            int best = 0; high = 0;
             try
             {
                 for (int i = 0; i < 16; i++)
@@ -62,7 +67,7 @@ namespace JesseMode
                     var d = new DisplayDevice(); d.Cb = Marshal.SizeOf(d); if (!EnumDisplayDevicesW(null, i, ref d, 0)) break;
                     if ((d.State & 1) == 0) continue; // not on the desktop
                     var m = new DevMode(); m.Size = (short)Marshal.SizeOf(m);
-                    if (EnumDisplaySettingsW(d.Name, -1, ref m) && m.Hz > 1) best = Math.Max(best, m.Hz); // -1: as it is set now; 0 and 1 mean "the hardware's default"
+                    if (!EnumDisplaySettingsW(d.Name, -1, ref m)) continue; high = Math.Max(high, m.Height); if (m.Hz > 1) best = Math.Max(best, m.Hz); // -1: as it is set now; 0 and 1 mean "the hardware's default"
                 }
             }
             catch (Exception) { }

@@ -19,7 +19,7 @@ run(async () => {
   r = await post('/redeem', { session: session('g_5'), code, device: dev('b') });
   ok(r.status === 200 && data['users/g_5'].plan === 'gift' && data['gifts/' + code].uses === 1, 'a gift code opens Pro');
   ok((await post('/redeem', { session: session('g_6'), code, device: dev('b') })).body.error === 'code_used', 'a used-up gift code is refused');
-  ok((await post('/redeem', { session: session('d_6'), code: 'GIFT-XXXX' })).body.error === 'google_only', 'a gift needs a Google account');
+  ok((await post('/redeem', { session: session('d_6'), code: 'GIFT-XXXX' })).body.error === 'need_account', 'a gift needs a Google or Microsoft account');
 
   // discount codes, beside the codes of another product
   paddle.discounts.push({ id: 'dsc_theirs', code: 'OTHER10', type: 'percentage', amount: '10', status: 'active', enabled_for_checkout: true, restrict_to: ['pro_other'] }, { id: 'dsc_any', code: 'ANY10', type: 'percentage', amount: '10', status: 'active', enabled_for_checkout: true, restrict_to: null });

@@ -512,7 +512,6 @@ Google يحفظ إعداداتك في حسابك. Microsoft وDiscord يُظهر
 فتح المجلد	Abrir pasta
 اختر مكان الحفظ	Escolha onde salvar
 مكان الحفظ	Salvar em
-مثل الشاشة	Igual à tela
 دقة الفيديو	Resolução
 جودة الفيديو	Qualidade do vídeo
 منخفضة (حجم صغير)	Baixa (arquivos pequenos)
@@ -783,7 +782,7 @@ Pro {0}. ينتهي في {1} ولن يتجدد.	Pro {0}. Termina em {1} sem reno
 إظهار هذا الخط	Mostrar esta linha
 اجعله مثل البقية	Igualar às outras
 أكثر من 5 رياكشنات من المكتبة	Mais de 5 reações da biblioteca
-صوت واحد: تحرير الصوت ودمج المقاطع	Um só som: editar áudio e juntar clipes
+صوت واحد: تنزيل الصوت وتحويل الفيديو إلى صوت	Um só som: baixar o áudio e converter vídeo em áudio
 نشر المقاطع وتعديلها	Publicar e editar vídeos
 أكثر من 4 رياكشنات في العجلة	Mais de 4 reações na roda
 ما سبب الإلغاء؟	Por que está cancelando?
@@ -1067,11 +1066,9 @@ Pro ينتهي في {0}.	O Pro termina em {0}.
 راسل الدعم	Suporte por e-mail
 رجعت إلى الباقة المجانية. إن كان قد خُصم مبلغ فسيعود إليك كاملًا خلال أيام.	Você voltou ao plano gratuito. Se houve cobrança, o valor total volta em alguns dias.
 رجوع	Voltar
-رقم Pro الخاص بك: 	Seu ID Pro: 
-رقم Pro الخاص بك:	Seu ID Pro:
+رقم المستخدم:	ID do usuário:
 سنوي	anual
 شهري	mensal
-آخر كلمة من مزايا Pro	“Última frase” é um recurso Pro
 عندك سؤال أو مشكلة، أو تحتاج مساعدة في اشتراك Pro؟ راسلنا وسنرد عليك.	Dúvida, problema ou ajuda com o Pro? Escreva e responderemos.
 فيديو ولقطات بدقة أعلى من 720p وأسرع من 60 FPS	Vídeo e Momentos acima de 720p e 60 FPS
 كل المزايا مفتوحة الآن. شكرًا لدعمك!	Todos os recursos estão liberados. Obrigado pelo apoio!
@@ -1090,11 +1087,11 @@ Pro ينتهي في {0}.	O Pro termina em {0}.
 ميزة Pro. اضغط للاشتراك.	Recurso Pro. Clique para assinar.
 نجلب الأسعار…	Buscando preços…
 نسخ البريد	Copiar e-mail
-نسخ رقم Pro	Copiar ID Pro
+نسخ رقم المستخدم	Copiar ID do usuário
 نسخ	Copiar
 نفتح صفحة الدفع الآمنة…	Abrindo a página de pagamento seguro…
 نُسخ البريد	E-mail copiado
-نُسخ رقم Pro	ID Pro copiado
+نُسخ رقم المستخدم	ID do usuário copiado
 وفّر {0}%	Economize {0}%
 يبقى Pro يعمل حتى نهاية المدة المدفوعة، ولن يُخصم منك شيء بعدها.	O Pro segue até o fim do período pago e não haverá nova cobrança.
 يتجدد الاشتراك تلقائيًا حتى تلغيه من الإعدادات.	A assinatura se renova sozinha até você cancelar nas configurações.
@@ -1162,12 +1159,20 @@ Pro ينتهي في {0}.	O Pro termina em {0}.
 المقتطفات تعمل الآن	Momentos ligado
 توقفت المقتطفات	Momentos desligado
 المقتطفات	Momentos
-الاشتراك يحتاج حساب Google. أنت داخل الآن بحساب {0}، فادخل بحساب Google لتكمل.	O Pro exige uma conta Google. Você entrou com {0}; entre com o Google para continuar.
-سجّل الدخول بحساب Google أولًا: الاشتراك يُربط بحسابك، فيعمل على أجهزتك وتسترجعه متى شئت.	Entre primeiro com o Google: o Pro fica ligado à sua conta, funciona nos seus PCs e pode ser recuperado quando quiser.
 الدخول بحساب Google	Entrar com o Google
 أين الأيقونة الصغيرة؟	Onde está o ícone pequeno?
 الأيقونة الصغيرة مخفية	O ícone pequeno está oculto
 أخفيت الأيقونة الصغيرة التي تظهر يسار الشاشة. لإظهارها مرة أخرى اضغط «أظهرها الآن»، أو فعّلها من الإعدادات.	Você ocultou o ícone pequeno à esquerda da tela. Para trazer de volta, aperte “Mostrar agora” ou ligue nas configurações.
 أخفيت الأيقونة الصغيرة التي تظهر يسار الشاشة. لإظهارها مرة أخرى اضغط الاختصار:	Você ocultou o ícone pequeno à esquerda da tela. Para trazer de volta, aperte este atalho:
 أظهرها الآن	Mostrar agora
-الاشتراك يحتاج حساب Google. سجّل الخروج ثم ادخل بحساب Google.	O Pro exige uma conta Google. Saia e entre com o Google.
+سجّل الدخول بحساب Google أو Microsoft أولًا: الاشتراك يُربط بحسابك، فيعمل على أجهزتك وتسترجعه متى شئت.	Primeiro entre com o Google ou a Microsoft: o Pro fica vinculado à sua conta, funciona nos seus PCs e você pode recuperá-lo quando quiser.
+الاشتراك يحتاج حساب Google أو Microsoft. أنت داخل الآن بحساب {0}، فادخل بأحدهما لتكمل.	O Pro precisa de uma conta Google ou Microsoft. Você entrou com {0}; entre com uma delas para continuar.
+الاشتراك يحتاج حساب Google أو Microsoft. سجّل الخروج ثم ادخل بأحدهما.	O Pro precisa de uma conta Google ou Microsoft. Saia e entre com uma delas.
+الدخول بحساب Microsoft	Entrar com a Microsoft
+سيُربط Pro بحسابك في {0}: {1}. ادخل بالحساب نفسه لتسترجعه على أي جهاز.	O Pro será vinculado à sua conta {0}: {1}. Entre com a mesma conta para recuperá-lo em qualquer PC.
+لتكمل، ادخل بحساب Microsoft مرة أخرى.	Para continuar, entre com a Microsoft novamente.
+تنزيل	Baixar
+حفظ المشروع	Salvar projeto
+تنزيل الصوت	Baixar o som
+مشروعك محفوظ في «المشاريع»، ويمكنك تنزيله متى اشتركت.	Seu projeto está salvo em “Projetos”. Você pode baixá-lo quando assinar.
+حُفظ المشروع: 	Projeto salvo: 

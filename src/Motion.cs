@@ -17,7 +17,7 @@ namespace JesseMode
 
         void ShowPage(string name)
         {
-            if (name == page || MixBlocked(name)) return;
+            if (name == page) return;
             int to = Array.IndexOf(Pages, name); foreach (var q in Pages) F<FrameworkElement>("Pg" + q).Visibility = q == name ? Visibility.Visible : Visibility.Collapsed;
             page = name; PageHelpFace(); Fx.Slide(F<TranslateTransform>("NavMark"), Pages.Take(to).Count(q => F<FrameworkElement>("Nav" + q).Visibility == Visibility.Visible) * navStep); // a hidden button takes no place
             // a page always opens at its start: Settings on General, the mixer on its levels, every list scrolled to the top

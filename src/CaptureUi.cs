@@ -203,7 +203,7 @@ namespace JesseMode
             var ring = new System.Windows.Shapes.Ellipse { Width = 24, Height = 24, Stroke = B("Dim"), StrokeThickness = 1.6, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center }; face.Children.Add(ring);
             var q = new TextBlock { Text = "?", FontSize = 14, FontWeight = FontWeights.Bold, Foreground = B("Dim"), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, FlowDirection = FlowDirection.LeftToRight, Margin = new Thickness(0, 0, 0, 1) }; face.Children.Add(q);
             var b = new Button { Content = face, Width = 48, Height = 48, Margin = new Thickness(0, 5, 0, 5), Cursor = System.Windows.Input.Cursors.Hand, ToolTip = L.T("أين الأيقونة الصغيرة؟"), Focusable = true };
-            b.Template = new ControlTemplate(typeof(Button)) { VisualTree = new FrameworkElementFactory(typeof(ContentPresenter)) };
+            b.Style = S("Bare");
             b.MouseEnter += delegate { back.Background = B("Card"); ring.Stroke = q.Foreground = B("Text"); }; b.MouseLeave += delegate { back.Background = Brushes.Transparent; ring.Stroke = q.Foreground = B("Dim"); };
             System.Windows.Automation.AutomationProperties.SetName(b, L.T("أين الأيقونة الصغيرة؟")); DockPanel.SetDock(b, Dock.Top);
             b.Click += delegate { BubbleHelpTell(); };

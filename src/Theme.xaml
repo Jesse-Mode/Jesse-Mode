@@ -30,30 +30,29 @@
     <Setter Property="Padding" Value="14,8"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontSize" Value="13"/>
     <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
     <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
-      <jv:Cut x:Name="b" RenderTransformOrigin="0.5,0.5" CornerRadius="8" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
-        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"><ContentPresenter.Resources><Style TargetType="TextBlock"/></ContentPresenter.Resources></ContentPresenter><jv:Cut.RenderTransform><ScaleTransform x:Name="sc"/></jv:Cut.RenderTransform></jv:Cut>
+      <jv:Cut x:Name="b" CornerRadius="8" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"><ContentPresenter.Resources><Style TargetType="TextBlock"/></ContentPresenter.Resources></ContentPresenter></jv:Cut>
       <ControlTemplate.Triggers>
-        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{StaticResource RedHi}"/><Setter TargetName="b" Property="Glow" Value="#50E80028"/>
-          </Trigger>
-        <Trigger Property="Tag" Value="hot"><Setter TargetName="b" Property="Glow" Value="#E80028"/></Trigger>
-        <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.8"/>
-          </Trigger>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Shade" Value="0.09"/></Trigger>
+        <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Shade" Value="0.2"/><Setter Property="jv:Press.State" Value="1"/></Trigger>
         <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.4"/></Trigger>
       </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
   </Style>
+  <!-- A button that draws its own face: only the press comes from here -->
+  <Style x:Key="Bare" TargetType="Button"><Setter Property="Cursor" Value="Hand"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><ContentPresenter/><ControlTemplate.Triggers><Trigger Property="IsPressed" Value="True"><Setter Property="jv:Press.State" Value="1"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
   <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Style.Resources><Style TargetType="TextBlock"/></Style.Resources><Setter Property="Background" Value="{StaticResource Red}"/><Setter Property="BorderBrush" Value="{StaticResource Red}"/><Setter Property="Foreground" Value="{StaticResource OnRed}"/><Setter Property="FontWeight" Value="Bold"/></Style>
   <Style x:Key="Boxed" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Padding" Value="12,6"/><Setter Property="Margin" Value="6,0,0,0"/></Style>
   <Style x:Key="Flat" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="Padding" Value="8,4"/></Style>
   <Style x:Key="Cap" TargetType="Button">
     <Setter Property="Width" Value="46"/><Setter Property="Foreground" Value="{StaticResource Dim}"/><Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="FontSize" Value="10"/><Setter Property="Focusable" Value="False"/>
     <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><jv:Cut x:Name="b" Background="Transparent"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></jv:Cut>
-      <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource Red}"/><Setter Property="Foreground" Value="White"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+      <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource Red}"/><Setter Property="Foreground" Value="White"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Shade" Value="0.2"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
   </Style>
 
   <Style x:Key="Nav" TargetType="RadioButton">
     <Setter Property="Foreground" Value="{StaticResource Dim}"/><Setter Property="Width" Value="48"/><Setter Property="Height" Value="48"/><Setter Property="Margin" Value="0,5"/><Setter Property="Cursor" Value="Hand"/><Setter Property="GroupName" Value="nav"/><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="ToolTipService.InitialShowDelay" Value="200"/>
     <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
-      <Grid Background="Transparent"><Border x:Name="b" CornerRadius="14" Background="Transparent"/>
+      <Grid Background="Transparent"><jv:Cut x:Name="b" CornerRadius="11" Background="Transparent"/>
         <Grid x:Name="i" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5"><Grid.RenderTransform><ScaleTransform x:Name="sc"/></Grid.RenderTransform><TextBlock Text="{TemplateBinding Tag}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{TemplateBinding Foreground}"/><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Grid></Grid>
       <ControlTemplate.Triggers>
         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource Card}"/><Setter Property="Foreground" Value="{StaticResource Text}"/>
@@ -61,26 +60,28 @@
           <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="sc" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.18"/><DoubleAnimation Storyboard.TargetName="sc" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.18"/></Storyboard></BeginStoryboard></Trigger.ExitActions></Trigger>
         <Trigger Property="IsChecked" Value="True"><Setter TargetName="b" Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="{StaticResource RedHi}"/>
           <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="sc" Storyboard.TargetProperty="ScaleX" From="0.6" To="1" Duration="0:0:0.3"><DoubleAnimation.EasingFunction><BackEase Amplitude="0.6" EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation><DoubleAnimation Storyboard.TargetName="sc" Storyboard.TargetProperty="ScaleY" From="0.6" To="1" Duration="0:0:0.3"><DoubleAnimation.EasingFunction><BackEase Amplitude="0.6" EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation></Storyboard></BeginStoryboard></Trigger.EnterActions></Trigger>
+        <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Shade" Value="0.2"/><Setter Property="jv:Press.State" Value="1"/></Trigger>
       </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
   </Style>
   <Style x:Key="Round" TargetType="Button">
     <Setter Property="Foreground" Value="{StaticResource Text}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Grid x:Name="b" Background="Transparent" RenderTransformOrigin="0.5,0.4"><Grid.RenderTransform><ScaleTransform x:Name="sc"/></Grid.RenderTransform><ContentPresenter Margin="{TemplateBinding Padding}"/></Grid>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Grid x:Name="b" Background="Transparent" RenderTransformOrigin="0.5,0.4"><Grid.RenderTransform><ScaleTransform x:Name="sc"/></Grid.RenderTransform><ContentPresenter Margin="{TemplateBinding Padding}"/><jv:Cut x:Name="v" Circle="True" CornerRadius="11" IsHitTestVisible="False"/></Grid>
       <ControlTemplate.Triggers>
-        <Trigger Property="IsMouseOver" Value="True">
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="v" Property="Shade" Value="0.09"/>
           <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="sc" Storyboard.TargetProperty="ScaleX" To="1.06" Duration="0:0:0.14"/><DoubleAnimation Storyboard.TargetName="sc" Storyboard.TargetProperty="ScaleY" To="1.06" Duration="0:0:0.14"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
           <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="sc" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.18"/><DoubleAnimation Storyboard.TargetName="sc" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.18"/></Storyboard></BeginStoryboard></Trigger.ExitActions></Trigger>
-        <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.75"/></Trigger>
+        <Trigger Property="IsPressed" Value="True"><Setter TargetName="v" Property="Shade" Value="0.2"/><Setter Property="jv:Press.State" Value="1"/></Trigger>
       </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
   </Style>
   <Style x:Key="MixMute" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Width" Value="42"/><Setter Property="Height" Value="36"/><Setter Property="Padding" Value="0"/><Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="FontSize" Value="15"/></Style>
   <Style x:Key="Chip" TargetType="RadioButton">
     <Setter Property="Foreground" Value="{StaticResource Dim}"/><Setter Property="FontSize" Value="13"/><Setter Property="Margin" Value="0,0,8,0"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
     <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
-      <jv:Cut x:Name="b" CornerRadius="8" Background="{StaticResource Card}" Padding="14,7" RenderTransformOrigin="0.5,0.5"><jv:Cut.RenderTransform><ScaleTransform x:Name="sc"/></jv:Cut.RenderTransform><TextBlock Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"/></jv:Cut>
+      <jv:Cut x:Name="b" CornerRadius="8" Background="{StaticResource Card}" Padding="14,7"><TextBlock Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"/></jv:Cut>
       <ControlTemplate.Triggers>
-        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource CardHi}"/></Trigger>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Shade" Value="0.09"/></Trigger>
         <Trigger Property="IsChecked" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource Red}"/><Setter Property="Foreground" Value="White"/></Trigger>
+        <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Shade" Value="0.2"/><Setter Property="jv:Press.State" Value="1"/></Trigger>
       </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
   </Style>
 
@@ -91,6 +92,8 @@
         <jv:Cut x:Name="t" Width="40" Height="22" CornerRadius="6" Background="{StaticResource CardHi}" VerticalAlignment="Center"><Ellipse x:Name="k" Width="16" Height="16" Fill="{StaticResource Dim}" HorizontalAlignment="Left" Margin="3"><Ellipse.RenderTransform><TranslateTransform x:Name="kx"/></Ellipse.RenderTransform></Ellipse></jv:Cut>
         <ContentPresenter Margin="12,0,0,0" VerticalAlignment="Center"/></StackPanel>
       <ControlTemplate.Triggers>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="t" Property="Shade" Value="0.09"/></Trigger>
+        <Trigger Property="IsPressed" Value="True"><Setter TargetName="t" Property="Shade" Value="0.2"/><Setter Property="jv:Press.State" Value="1"/></Trigger>
         <Trigger Property="IsChecked" Value="True"><Setter TargetName="t" Property="Background" Value="{StaticResource Red}"/><Setter TargetName="k" Property="Fill" Value="White"/>
           <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="kx" Storyboard.TargetProperty="X" To="18" Duration="0:0:0.18"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
           <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="kx" Storyboard.TargetProperty="X" To="0" Duration="0:0:0.18"/></Storyboard></BeginStoryboard></Trigger.ExitActions></Trigger>
@@ -148,7 +151,7 @@
     <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox"><Grid>
       <ToggleButton Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
         <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><jv:Cut x:Name="b" CornerRadius="8" Background="{StaticResource Card}" BorderBrush="{StaticResource Line}" BorderThickness="1"><TextBlock Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="11" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="14,0" Foreground="{StaticResource Dim}"/></jv:Cut>
-          <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{StaticResource RedHi}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></ToggleButton.Template></ToggleButton>
+          <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Shade" Value="0.09"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Shade" Value="0.2"/></Trigger></ControlTemplate.Triggers></ControlTemplate></ToggleButton.Template></ToggleButton>
       <ContentPresenter IsHitTestVisible="False" Margin="14,0,38,0" VerticalAlignment="Center" Content="{TemplateBinding SelectionBoxItem}"/>
       <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" PopupAnimation="Fade" Placement="Bottom" Focusable="False">
         <jv:Cut Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="8" Margin="0,4,0,0" MaxHeight="300" MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"><ScrollViewer><ItemsPresenter/></ScrollViewer></jv:Cut></Popup>

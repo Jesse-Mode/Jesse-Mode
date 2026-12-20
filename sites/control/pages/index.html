@@ -40,7 +40,7 @@
     <!-- subscribers -->
     <section data-p="users" hidden>
       <div class="row gap">
-        <input id="find" class="grow" type="search" placeholder="ابحث برقم Pro (JM-…) أو البريد أو رقم الحساب" aria-label="بحث">
+        <input id="find" class="grow" type="search" placeholder="ابحث بالـ User ID (JM-…) أو البريد أو رقم الحساب" aria-label="بحث">
         <button id="findBtn">بحث</button>
         <label class="inline"><input type="checkbox" id="onlyPro" checked> من اشترك فقط</label>
       </div>
@@ -126,6 +126,11 @@
 
     <!-- the announcement shown at every app start -->
     <section data-p="announce" hidden>
+      <div class="box">
+        <h2>نافذة الاشتراك عند التشغيل</h2>
+        <p class="sub">النافذة التي تعرض مزايا Pro لأصحاب الباقة المجانية أول ما يشتغل البرنامج. إطفاؤها لا يمنع الاشتراك من داخل البرنامج.</p>
+        <div class="row"><b id="oState"></b><button class="red" id="oFlip" disabled></button><span class="sub" id="oMsg"></span></div>
+      </div>
       <div class="box">
         <h2>الإعلان</h2>
         <p class="sub">يظهر للمستخدمين في نافذة عند كل تشغيل للبرنامج (ليس في أول تشغيل)، مع زر OK.</p>

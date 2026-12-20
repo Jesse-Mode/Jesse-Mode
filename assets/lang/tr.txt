@@ -512,7 +512,6 @@ Google يحفظ إعداداتك في حسابك. Microsoft وDiscord يُظهر
 فتح المجلد	Klasörü aç
 اختر مكان الحفظ	Nereye kaydedileceğini seç
 مكان الحفظ	Kaydetme yeri
-مثل الشاشة	Ekranla aynı
 دقة الفيديو	Çözünürlük
 جودة الفيديو	Video kalitesi
 منخفضة (حجم صغير)	Düşük (küçük dosya)
@@ -783,7 +782,7 @@ Pro {0}. ينتهي في {1} ولن يتجدد.	Pro {0}. {1} tarihinde biter, ye
 إظهار هذا الخط	Bu çizgiyi göster
 اجعله مثل البقية	Diğerleriyle aynı yap
 أكثر من 5 رياكشنات من المكتبة	Kütüphaneden 5 tepkiden fazlası
-صوت واحد: تحرير الصوت ودمج المقاطع	Tek Ses: ses düzenle, klipleri birleştir
+صوت واحد: تنزيل الصوت وتحويل الفيديو إلى صوت	Tek Ses: sesi indir, videoyu sese dönüştür
 نشر المقاطع وتعديلها	Video yayımlama ve düzenleme
 أكثر من 4 رياكشنات في العجلة	Çarkta 4 tepkiden fazlası
 ما سبب الإلغاء؟	Neden iptal ediyorsun?
@@ -1067,11 +1066,9 @@ Pro ينتهي في {0}.	Pro {0} tarihinde biter.
 راسل الدعم	E-posta desteği
 رجعت إلى الباقة المجانية. إن كان قد خُصم مبلغ فسيعود إليك كاملًا خلال أيام.	Ücretsiz plana döndün. Ücret alındıysa tamamı birkaç günde iade edilir.
 رجوع	Geri
-رقم Pro الخاص بك: 	Pro kimliğin: 
-رقم Pro الخاص بك:	Pro kimliğin:
+رقم المستخدم:	Kullanıcı kimliği:
 سنوي	yıllık
 شهري	aylık
-آخر كلمة من مزايا Pro	“Son söz” bir Pro özelliğidir
 عندك سؤال أو مشكلة، أو تحتاج مساعدة في اشتراك Pro؟ راسلنا وسنرد عليك.	Sorun, sorunun veya Pro için yardıma ihtiyacın mı var? Yaz, yanıtlayalım.
 فيديو ولقطات بدقة أعلى من 720p وأسرع من 60 FPS	720p ve 60 FPS üstü video ve Anlar
 كل المزايا مفتوحة الآن. شكرًا لدعمك!	Tüm özellikler açık. Desteğin için teşekkürler!
@@ -1090,11 +1087,11 @@ Pro ينتهي في {0}.	Pro {0} tarihinde biter.
 ميزة Pro. اضغط للاشتراك.	Pro özelliği. Abone olmak için tıkla.
 نجلب الأسعار…	Fiyatlar alınıyor…
 نسخ البريد	E-postayı kopyala
-نسخ رقم Pro	Pro kimliğini kopyala
+نسخ رقم المستخدم	Kullanıcı kimliğini kopyala
 نسخ	Kopyala
 نفتح صفحة الدفع الآمنة…	Güvenli ödeme sayfası açılıyor…
 نُسخ البريد	E-posta kopyalandı
-نُسخ رقم Pro	Pro kimliği kopyalandı
+نُسخ رقم المستخدم	Kullanıcı kimliği kopyalandı
 وفّر {0}%	%{0} tasarruf
 يبقى Pro يعمل حتى نهاية المدة المدفوعة، ولن يُخصم منك شيء بعدها.	Pro ödenen dönemin sonuna kadar sürer, yeniden ücret alınmaz.
 يتجدد الاشتراك تلقائيًا حتى تلغيه من الإعدادات.	Abonelik Ayarlar'dan iptal edene kadar kendiliğinden yenilenir.
@@ -1162,12 +1159,20 @@ Pro ينتهي في {0}.	Pro {0} tarihinde biter.
 المقتطفات تعمل الآن	Anlar açık
 توقفت المقتطفات	Anlar kapalı
 المقتطفات	Anlar
-الاشتراك يحتاج حساب Google. أنت داخل الآن بحساب {0}، فادخل بحساب Google لتكمل.	Pro için Google hesabı gerekir. {0} ile giriş yaptın; devam etmek için Google ile gir.
-سجّل الدخول بحساب Google أولًا: الاشتراك يُربط بحسابك، فيعمل على أجهزتك وتسترجعه متى شئت.	Önce Google ile gir: Pro hesabına bağlıdır, bilgisayarlarında çalışır ve istediğinde geri alırsın.
 الدخول بحساب Google	Google ile giriş yap
 أين الأيقونة الصغيرة؟	Küçük simge nerede?
 الأيقونة الصغيرة مخفية	Küçük simge gizli
 أخفيت الأيقونة الصغيرة التي تظهر يسار الشاشة. لإظهارها مرة أخرى اضغط «أظهرها الآن»، أو فعّلها من الإعدادات.	Ekranın solundaki küçük simgeyi gizledin. Geri getirmek için “Şimdi göster”e bas veya Ayarlar'dan aç.
 أخفيت الأيقونة الصغيرة التي تظهر يسار الشاشة. لإظهارها مرة أخرى اضغط الاختصار:	Ekranın solundaki küçük simgeyi gizledin. Geri getirmek için bu kısayola bas:
 أظهرها الآن	Şimdi göster
-الاشتراك يحتاج حساب Google. سجّل الخروج ثم ادخل بحساب Google.	Pro için Google hesabı gerekir. Çıkış yapıp Google ile gir.
+سجّل الدخول بحساب Google أو Microsoft أولًا: الاشتراك يُربط بحسابك، فيعمل على أجهزتك وتسترجعه متى شئت.	Önce Google veya Microsoft ile oturum açın: Pro hesabınıza bağlanır, bilgisayarlarınızda çalışır ve istediğiniz zaman geri alabilirsiniz.
+الاشتراك يحتاج حساب Google أو Microsoft. أنت داخل الآن بحساب {0}، فادخل بأحدهما لتكمل.	Pro için Google veya Microsoft hesabı gerekir. Şu anda {0} ile oturum açtınız. Devam etmek için bunlardan biriyle oturum açın.
+الاشتراك يحتاج حساب Google أو Microsoft. سجّل الخروج ثم ادخل بأحدهما.	Pro için Google veya Microsoft hesabı gerekir. Oturumu kapatın, ardından bunlardan biriyle oturum açın.
+الدخول بحساب Microsoft	Microsoft ile oturum aç
+سيُربط Pro بحسابك في {0}: {1}. ادخل بالحساب نفسه لتسترجعه على أي جهاز.	Pro, {0} hesabınıza bağlanacak: {1}. Herhangi bir bilgisayarda geri almak için aynı hesapla oturum açın.
+لتكمل، ادخل بحساب Microsoft مرة أخرى.	Devam etmek için Microsoft ile yeniden oturum açın.
+تنزيل	İndir
+حفظ المشروع	Projeyi kaydet
+تنزيل الصوت	Sesi indirme
+مشروعك محفوظ في «المشاريع»، ويمكنك تنزيله متى اشتركت.	Projen “Projeler” bölümünde kayıtlı. Abone olduğunda indirebilirsin.
+حُفظ المشروع: 	Proje kaydedildi: 
