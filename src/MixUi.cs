@@ -249,7 +249,7 @@ namespace JesseMode
         }
 
         // ---------- voice and music apart (on the server) ----------
-        // The first click sends the sound to the server, which splits it (about 10-30 seconds); then the sound has two lanes,
+        // The first click sends the sound to the server, which splits it (about 10-30 seconds; a long one goes piece by piece, SplitPieces); then the sound has two lanes,
         // its voice and its music, each with its own mute. After that the button switches between the two parts and the whole sound.
         void MixSplitClick(Button at, MixTrack t)
         {
@@ -265,6 +265,7 @@ namespace JesseMode
         {
             if (!Pro.On) { ProOffer(L.T("فصل الكلام")); return; }
             if (!Pro.HasSession) { ShowToast(L.T("سجّل الدخول بحسابك أولًا، ثم حاول.")); return; }
+            if (t.Src.Length / 2 > SplitPieces.Longest * SplitPieces.Rate) { ShowToast(MixSplitError("split_size")); return; }
             t.Splitting = true; MixDraw();
             var data = t.Src;
             Task.Factory.StartNew(delegate
@@ -272,18 +273,19 @@ namespace JesseMode
                 float[] voice = null, music = null; byte[] vraw = null, mraw = null; string bad = null;
                 try
                 {
-                    // the sound goes as an MP3 (192 kbps; 128 if it would be too big to send)
-                    byte[] mp3 = MixMp3(data, 1); if (mp3.Length > 3300000) mp3 = MixMp3(data, 0);
-                    string job = Pro.SplitStart(mp3); Pro.SplitR r = null; var clock = System.Diagnostics.Stopwatch.StartNew();
-                    while (true)
+                    var plan = SplitPieces.Plan(data.Length / 2);
+                    if (plan.Length == 1) { if (!MixSplitOne(data, out voice, out music, out vraw, out mraw)) bad = L.T("تعذّر فصل هذا الصوت. جرّب صوتًا آخر."); }
+                    else
                     {
-                        System.Threading.Thread.Sleep(2000);
-                        r = Pro.SplitStatus(job);
-                        if (r.state == "done" || r.state == "failed") break;
-                        if (clock.Elapsed.TotalSeconds > 240) throw new TimeoutException();
+                        voice = new float[data.Length]; music = new float[data.Length];
+                        foreach (var piece in plan)
+                        {
+                            float[] v, m; byte[] x, y;
+                            if (!MixSplitOne(SplitPieces.Cut(data, piece), out v, out m, out x, out y)) { bad = L.T("تعذّر فصل هذا الصوت. جرّب صوتًا آخر."); break; }
+                            SplitPieces.Put(voice, v, piece); SplitPieces.Put(music, m, piece);
+                        }
+                        if (bad == null) { vraw = MixMp3(voice, 1); mraw = MixMp3(music, 1); } // what the project keeps
                     }
-                    if (r.state != "done") bad = L.T("تعذّر فصل هذا الصوت. جرّب صوتًا آخر.");
-                    else { voice = MixFetch(job, "voice", r.voice, data.Length, out vraw); music = MixFetch(job, "music", r.music, data.Length, out mraw); }
                 }
                 catch (ProException e) { bad = MixSplitError(e.Code); }
                 catch (TimeoutException) { bad = L.T("استغرق الفصل وقتًا طويلًا. حاول مرة أخرى."); }
@@ -299,6 +301,20 @@ namespace JesseMode
                     MixApply(t, t.Edit, t.Name + ": " + L.T("تم فصل الكلام عن الموسيقى.")); // the editing tools go on the two parts too
                 }));
             });
+        }
+        // One request: the sound goes as an MP3 (192 kbps), then we ask until its two parts are ready. False: the service could not split it.
+        static bool MixSplitOne(float[] data, out float[] voice, out float[] music, out byte[] vraw, out byte[] mraw)
+        {
+            voice = music = null; vraw = mraw = null;
+            string job = Pro.SplitStart(MixMp3(data, 1)); Pro.SplitR r; var clock = System.Diagnostics.Stopwatch.StartNew(); int lost = 0;
+            while (true)
+            {
+                System.Threading.Thread.Sleep(2000); if (clock.Elapsed.TotalSeconds > 240) throw new TimeoutException();
+                try { r = Pro.SplitStatus(job); lost = 0; } catch (System.Net.WebException) { if (++lost > 5) throw; continue; } // a short break in the line
+                if (r.state == "failed") return false;
+                if (r.state == "done") break;
+            }
+            voice = MixFetch(job, "voice", r.voice, data.Length, out vraw); music = MixFetch(job, "music", r.music, data.Length, out mraw); return true;
         }
         static string MixSplitError(string code)
         {

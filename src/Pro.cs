@@ -164,11 +164,13 @@ namespace JesseMode
         static string Q(string x) { var b = new StringBuilder("\""); foreach (char c in x ?? "") { if (c == '"' || c == '\\') b.Append('\\').Append(c); else if (c < ' ') b.Append("\\u").Append(((int)c).ToString("x4")); else b.Append(c); } return b.Append('"').ToString(); }
         internal static string Body(params string[] kv) { var b = new StringBuilder("{"); for (int i = 0; i + 1 < kv.Length; i += 2) { if (i > 0) b.Append(','); b.Append(Q(kv[i])).Append(':').Append(Q(kv[i + 1])); } return b.Append('}').ToString(); }
         // Blocks: call from a worker thread
-        internal static T Post<T>(string path, string json) where T : class
+        internal static T Post<T>(string path, string json, int wait = 30000) where T : class
         {
             if (!Ready) throw new ProException("not_ready");
-            var r = (HttpWebRequest)WebRequest.Create(Config.api.TrimEnd('/') + path); r.Method = "POST"; r.Timeout = 30000; r.ReadWriteTimeout = 30000; r.UserAgent = "JesseMode"; r.ContentType = "application/json";
-            var b = Encoding.UTF8.GetBytes(json); r.ContentLength = b.Length; using (var o = r.GetRequestStream()) o.Write(b, 0, b.Length);
+            var r = (HttpWebRequest)WebRequest.Create(Config.api.TrimEnd('/') + path); r.Method = "POST"; r.Timeout = wait; r.ReadWriteTimeout = wait; r.UserAgent = "JesseMode"; r.ContentType = "application/json";
+            var b = Encoding.UTF8.GetBytes(json); r.ContentLength = b.Length; 
+            // a line that breaks while sending is a connection problem, like one that breaks while waiting
+            try { using (var o = r.GetRequestStream()) o.Write(b, 0, b.Length); } catch (IOException e) { throw new WebException(e.Message, e, WebExceptionStatus.SendFailure, null); }
             try
             {
                 using (var rs = r.GetResponse()) using (var st = rs.GetResponseStream()) { var m = new MemoryStream(); st.CopyTo(m); m.Position = 0; return (T)new DataContractJsonSerializer(typeof(T)).ReadObject(m); }
@@ -212,7 +214,7 @@ namespace JesseMode
             lock (lk) s.Trial = r.trial; Take(r.licence, r.session);
         }
         // One Sound: the server splits a sound (MP3) into its voice and its music. Blocks: call from a worker thread.
-        public static string SplitStart(byte[] mp3) { return Post<JobR>("/split/start", Body("session", s.Session, "device", Device, "audio", Convert.ToBase64String(mp3))).job; }
+        public static string SplitStart(byte[] mp3) { return Post<JobR>("/split/start", Body("session", s.Session, "device", Device, "audio", Convert.ToBase64String(mp3)), 120000).job; }
         public static SplitR SplitStatus(string job) { return Post<SplitR>("/split/status", Body("session", s.Session, "device", Device, "job", job)); }
         public static byte[] SplitFile(string job, string part) { return Convert.FromBase64String(Post<DataR>("/split/file", Body("session", s.Session, "device", Device, "job", job, "part", part)).data ?? ""); }
         public static PlansR Plans() { var r = Post<PlansR>("/plans", Body("session", s.Session, "device", Device)); lock (lk) s.Trial = r.trial; return r; }
