@@ -1,0 +1,11 @@
+# The main site. Publish from the main folder:  node tools/publish.js home
+[build]
+  command = "node ../../tools/links.js --need home"
+  publish = "public"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"

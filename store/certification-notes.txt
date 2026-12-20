@@ -1,0 +1,29 @@
+Notes for certification (paste into Partner Center > Submission options > Notes for certification)
+
+Why the app uses the restricted capability allowElevation:
+
+Jesse Mode is a voice changer. To let other apps (Discord, games) hear the changed voice through the user's usual
+microphone, without installing a third-party virtual audio driver, the app adds a small user-mode audio effect (APO,
+"Jesse Mode Voice", included in the package) to the user's microphones.
+
+- This happens only after the user presses Next in the first-start steps (or "Set up the Jesse Mode mic" in
+  Settings > Audio). Windows then shows its own administrator prompt. Nothing happens if the user declines.
+- The elevated step writes the effect's COM registration under HKLM\SOFTWARE\Classes, copies the DLL to
+  C:\Program Files\Jesse Mode Voice, and adds the effect to the microphones' endpoint effect list. The Windows
+  audio service restarts for about a second.
+- While Jesse Mode is closed, the effect passes the microphone through unchanged.
+- The user can undo it at any time with Settings > Audio > "Remove the Jesse Mode mic". This restores the
+  microphone exactly as it was, from a backup taken at setup.
+- No drivers are installed, nothing is downloaded, and no code from outside the package is run.
+
+How to test:
+1. Start the app and choose "Continue without an account".
+2. Choose a microphone and headphones, then press Next and accept the Windows prompt.
+3. Open Discord (or Windows Sound Recorder), select the same microphone, turn a voice on in Jesse Mode, and speak.
+   The other app hears the changed voice.
+
+Purchases:
+Jesse Mode is free. An optional "Pro" plan is sold outside the Store through Paddle (Store policy 10.8.2, non-game app).
+The subscription window opens once at start for people without Pro and can be closed; the free features keep working.
+There is no time-limited trial. Without Pro the app keeps working with the free limits listed in the description.
+Buying Pro needs a sign-in; everything in the free plan works with "Continue without an account".

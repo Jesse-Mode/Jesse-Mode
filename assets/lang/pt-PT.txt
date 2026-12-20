@@ -1,0 +1,297 @@
+الإعدادات	Definições
+برامج بلا قناة	Aplicações sem canal
+برامج تستخدم المايك	Aplicações a usar o microfone
+البرامج	Aplicações
+تعذّر نقل أحد البرامج إلى هذه السماعة. غيّرها من إعدادات Windows.	Não foi possível mover uma aplicação para este dispositivo. Altere nas definições do Windows.
+احفظ كصوت جديد	Guardar como voz nova
+تم حفظ الصوت في «أصواتي»	Guardada em Minhas vozes
+لا توجد أصوات خاصة بك بعد. عدّل أي صوت ثم اضغط «احفظ كصوت جديد».	Você ainda não tem vozes próprias. Edite uma voz e toque em “Guardar como voz nova”.
+ملف الصوت	Ficheiro de som
+اختر ملف صوت (MP3، WAV، M4A، FLAC، WMA…)	Escolha um ficheiro de som (MP3, WAV, M4A, FLAC, WMA…)
+اختر ملف صوت	Escolha um ficheiro de som
+ملفات صوتية	Ficheiros de som
+اختر ملف الصوت أولًا.	Escolha primeiro o ficheiro de som.
+تم الحفظ	Guardado
+جارٍ إضافة الأصوات…	A adicionar…
+حذف	Eliminar
+حذف الصوت «	Eliminar “
+ملف الصوت غير موجود	O ficheiro de som sumiu
+الملف لا يحتوي على صوت	O ficheiro não tem som
+تعذّر قراءة الملف الصوتي (صيغة غير مدعومة أو ملف تالف)	Não foi possível ler o ficheiro de som (sem suporte ou danificado)
+تم حفظ الاختصار: ‎	Atalho guardado: 
+أضف Ctrl أو Alt حتى لا يتعطل هذا المفتاح أثناء الكتابة	Adicione Ctrl ou Alt para a tecla continuar servindo para escrever
+بعض الاختصارات يستخدمها برنامج آخر. راجع الاختصارات في الإعدادات.	Outro programa usa alguns atalhos. Veja Atalhos nas definições.
+الشاشة كاملة	Ecrã inteiro
+تعذّر التسجيل: التطبيق الذي اخترته ليس مفتوحًا. افتحه أو اختر غيره.	Não foi possível gravar: a aplicação escolhida não está aberta. Abra-a ou escolha outra.
+أُغلق التطبيق الذي تسجله، فانتهى التسجيل.	A aplicação que você gravava foi fechada, então a gravação terminou.
+اختر ملفات لحذفها	Escolha ficheiros para eliminar
+حذف ({0})	Eliminar ({0})
+حذف هذا الملف؟	Eliminar este ficheiro?
+حذف {0} ملفات؟	Eliminar {0} ficheiros?
+تُنقل إلى سلة المحذوفات، ويمكنك استرجاعها منها.	Eles vão para a Reciclagem e podem ser restaurados de lá.
+التسجيل الحالي لا يُحذف قبل أن ينتهي.	A gravação em andamento só pode ser eliminada quando terminar.
+تعذّر حذف بعض الملفات: 	Não foi possível eliminar alguns ficheiros: 
+نُقل الملف إلى سلة المحذوفات	O ficheiro foi para a Reciclagem
+نُقلت {0} ملفات إلى سلة المحذوفات	{0} ficheiros foram para a Reciclagem
+إعداد المايك	Definição do microfone
+اضغط على الصوت لتشغيله الآن، أو بالزر الأيمن ليعمل بعد ثوانٍ، وبزر العجلة لإيقافه. اضغط ⋯ لتعديل الصوت أو قصّه. ويمكنك سحب ملفاتك إلى هنا.	Clique num som para tocar, clique direito para tocar em alguns segundos, clique do meio para parar. Use ⋯ para editar ou cortar. Você também pode arrastar ficheiros para cá.
+كل تغيير يُحفظ تلقائيًا ويبقى بعد إغلاق الجهاز.	Toda mudança é guardada sozinha e continua após reiniciar.
+لا يتصل بالإنترنت إلا للبحث عن تحديثات، ولحفظ إعداداتك إذا سجّلت الدخول، ولمكتبة المجتمع واشتراك Pro، ولإعلانات JesseMode وبلاغات المشاكل التي ترسلها. الأيقونات: Fluent Emoji من Microsoft (رخصة MIT). إلغاء الضوضاء: RNNoise من Mozilla وXiph.Org (رخصة BSD).	Só usa a internet para procurar atualizações, guardar suas definições se você entrar, a biblioteca da comunidade e o Pro, avisos do JesseMode e os relatos de problema que você enviar. Ícones: Microsoft Fluent Emoji (licença MIT). Remoção de ruído: RNNoise da Mozilla e Xiph.Org (licença BSD).
+التشغيل مع Windows: من إعدادات بدء التشغيل في Windows	Iniciar com o Windows: nas definições de inicialização do Windows
+نبحث عن تحديث…	A procurar atualização…
+تعذّر الوصول إلى خادم التحديثات. تأكد من الإنترنت.	Não foi possível falar com o servidor de atualização. Verifique a ligação.
+هل تريد تثبيته الآن؟ إعداداتك وأصواتك تبقى كما هي.	Instalar agora? Suas definições e vozes continuam iguais.
+جارٍ تنزيل التحديث	A transferir a atualização
+تعذّر تنزيل التحديث. تأكد من الإنترنت وحاول مرة أخرى.	Não foi possível transferir a atualização. Verifique a ligação e tente de novo.
+وصل ملف التحديث ناقصًا. حاول مرة أخرى.	O ficheiro de atualização chegou incompleto. Tente de novo.
+ملف التحديث لا يطابق ما نشره JesseMode، فلم يُثبَّت.	O ficheiro não bate com o publicado pelo JesseMode, então não foi instalado.
+السماعات (تسمع منها نفسك والرياكشنات)	Auscultadores (onde você se ouve e ouve as reações)
+مستوى السماعات	Volume dos auscultadores
+تستخدم الآن VB-CABLE. جهّز مايك JesseMode لتستغني عنه.	Você está a usar o VB-CABLE. Configure o microfone JesseMode para não precisar dele.
+يعمل: Discord والألعاب تسمع صوتك المعدّل من مايكك.	A funcionar: Discord e jogos ouvem sua voz modificada pelo seu microfone.
+السماعات تعمل	Os auscultadores funcionam
+جهاز مفصول	Dispositivo desligado
+تعذّر حفظ الإعدادات: 	Não foi possível guardar as definições: 
+لم أسمع صوتًا. تأكد من المايك المختار في الإعدادات.	Não ouvi nada. Verifique o microfone escolhido nas definições.
+حفظ	Guardar
+اختر أجهزتك للبدء. يمكنك تغييرها لاحقًا من الإعدادات.	Escolha seus dispositivos. Dá para mudar depois nas definições.
+سماعاتك	Seus auscultadores
+هل تلبس سماعة رأس؟	Você está de auscultadores?
+ألبس سماعة رأس	Estou de auscultadores
+الصوت يخرج الآن من سماعات خارجية. إذا شغّلت «اسمع نفسي» فسيلتقطه المايك مرة أخرى، ويظهر صدى مشوّش بعد كل كلمة.\n\nلتسمع صوتك بلا صدى، البس سماعة رأس أو استخدم زر «جرّب صوتك».	O som sai pelas caixas. Com “Me ouvir”, o microfone capta de novo e fica um eco depois de cada palavra.\n\nPara se ouvir sem eco, use auscultadores ou “Teste sua voz”.
+«اسمع نفسي» يحتاج سماعة رأس. افتح البرنامج لتفعيله.	“Me ouvir” precisa de auscultadores. Abra o JesseMode para ligar.
+Windows يمنع الوصول للمايك. فعّله من: الإعدادات ← الخصوصية ← الميكروفون	O Windows está a bloquear o microfone. Libere em Definições > Privacidade > Microfone
+الجهاز غير موجود أو مفصول	O dispositivo sumiu ou foi desligado
+الجهاز مستخدم حصريًا من برنامج آخر	Outro programa está a usar este dispositivo com exclusividade
+تم فصل الجهاز	O dispositivo foi desligado
+أكمل تسجيل الدخول في المتصفح ثم ارجع إلى هنا.	Termine o início de sessão no navegador e volte aqui.
+أنت مسجّل الدخول على هذا الجهاز، ولن تحتاج إلى الدخول مرة أخرى. تُحفظ إعداداتك ورياكشناتك في حسابك تلقائيًا.	Você entrou neste PC e não precisa fazer de novo. Suas definições e reações são guardadas sozinhas na sua conta.
+سجّل الدخول مرة واحدة فقط، وتُحفظ إعداداتك وأصواتك ورياكشناتك في حسابك لتسترجعها على أي جهاز. البرنامج يعمل كاملًا بدون تسجيل أيضًا.	Entre uma vez. Definições, vozes e reações ficam guardadas na sua conta para restaurar em qualquer PC. Tudo também funciona sem início de sessão.
+يطلب Google أن يكون لكل برنامج ملف تعريف خاص به:\n1. افتح Google Cloud Console وأنشئ مشروعًا باسم JesseMode.\n2. من APIs & Services ← Library فعّل Google Drive API.\n3. من OAuth consent screen اختر External، وأكمل الاسم والبريد، ثم اضغط Publish app حتى لا ينتهي الدخول كل 7 أيام.\n4. من Credentials اختر Create credentials ← OAuth client ID ← Desktop app.\n5. اضغط Download JSON، ثم اختر الملف من الزر بالأسفل.	O Google exige que cada programa tenha o próprio ficheiro de identificação:\n1. Abra o Google Cloud Console e crie um projeto chamado JesseMode.\n2. Em APIs e serviços > Biblioteca, ative a Google Drive API.\n3. No ecrã de consentimento OAuth, escolha Externo, preencha nome e e-mail e clique em Publicar aplicação para o início de sessão não expirar a cada 7 dias.\n4. Em Credenciais, escolha Criar credenciais > ID do cliente OAuth > Aplicação para computador.\n5. Clique em Transferir JSON e escolha o ficheiro no botão abaixo.
+اختر ملف JSON	Escolher ficheiro JSON
+هذا ليس ملف OAuth من نوع Desktop app.	Este não é um ficheiro OAuth de aplicação para computador.
+تعذّر الاتصال. تأكد من الإنترنت.	Não foi possível ligar. Verifique a internet.
+Google يحفظ إعداداتك في حسابك. Microsoft وDiscord يُظهران اسمك وصورتك فقط.	O Google guarda suas definições na sua conta. Microsoft e Discord só mostram seu nome e foto.
+الدخول عبر Discord غير مجهّز بعد في هذه النسخة.	O início de sessão com Discord ainda não está configurado nesta versão.
+جارٍ تسجيل الدخول	A iniciar sessão
+نجلب إعداداتك…	A procurar suas definições…
+جارٍ تجهيز JesseMode	A preparar o JesseMode
+نجهّز المايك والأصوات…	A preparar o microfone e as vozes…
+برنامج آخر يمنع تسجيل الدخول. أغلقه وحاول مرة أخرى.	Outro programa está a bloquear o início de sessão. Feche-o e tente de novo.
+رفض Discord تسجيل الدخول. تأكد أن Public Client مفعّل في تطبيق Discord.	O Discord recusou o início de sessão. Veja se “Public Client” está ativado na aplicação do Discord.
+أنت مسجّل الدخول عبر {0}. إعداداتك محفوظة على هذا الجهاز. لنقلها إلى جهاز آخر، سجّل الدخول بحساب Google.	Você entrou com {0}. Suas definições ficam neste PC. Para levá-las a outro PC, entre com o Google.
+تحفظ إعداداتك وأصواتك ورياكشناتك في ملف واحد، وتسترجعها على أي جهاز. لا تحتاج إلى حساب.	Guarda definições, vozes e reações em um ficheiro que pode ser restaurado em qualquer PC. Sem conta.
+احفظ نسخة	Guardar backup
+استرجع من ملف	Restaurar de ficheiro
+حُفظت النسخة الاحتياطية	Backup guardado
+تعذّر حفظ النسخة: 	Não foi possível guardar o backup: 
+تستبدل إعدادات هذا الجهاز بما في الملف، ثم يُعاد تشغيل البرنامج.	As definições deste PC são trocadas pelas do ficheiro e o programa reinicia.
+أوقف التسجيل وانتظر حفظ اللقطة أولًا.	Pare a gravação e espere o clipe ser guardado.
+هذا ليس ملف نسخة احتياطية صحيحًا.	Este não é um ficheiro de backup válido.
+1. افتح صفحة مطوّري Discord وأنشئ تطبيقًا باسم JesseMode.\n2. من OAuth2 فعّل Public Client.\n3. أضف هذا العنوان في Redirects ثم احفظ:	1. Abra a página de desenvolvedor do Discord e crie uma aplicação chamada JesseMode.\n2. Em OAuth2, ative Public Client.\n3. Adicione este endereço em Redirects e guarde:
+جارٍ المزامنة…	A sincronizar…
+استرجاع الإعدادات من حسابك؟	Restaurar as definições da sua conta?
+«استرجع» يستبدل إعدادات هذا الجهاز بالنسخة المحفوظة في حسابك، ثم يعيد تشغيل البرنامج.\n«احتفظ بهذا الجهاز» يحفظ إعدادات هذا الجهاز في حسابك بدلًا منها.	“Restaurar” troca as definições deste PC pela cópia da conta e reinicia o JesseMode.\n“Manter este PC” guarda na conta as definições deste PC.
+جارٍ الاسترجاع…	A restaurar…
+لا توجد نسخة محفوظة في حسابك بعد.	Ainda não há cópia guardada na sua conta.
+ملف Google غير موجود	O ficheiro de identificação do Google sumiu
+انتهى وقت تسجيل الدخول. حاول مرة أخرى.	O tempo de início de sessão acabou. Tente de novo.
+لم يُكمل Google تسجيل الدخول. حاول مرة أخرى.	O Google não concluiu o início de sessão. Tente de novo.
+يجب السماح بحفظ الإعدادات في Drive. أعد المحاولة وضع علامة على الخيار.	É preciso permitir guardar no Drive. Tente de novo e marque essa opção.
+برامج المحادثة مثل Discord	Aplicações de conversa como o Discord
+أي برامج أخرى	Qualquer outra aplicação
+برامج هذه القناة	Aplicações neste canal
+لا توجد برامج هنا الآن. اضغط على برنامج من القائمة التالية لإضافته.	Não há aplicações aqui. Clique numa aplicação na lista abaixo para adicionar.
+برامج أخرى تعمل الآن	Outras aplicações abertas
+اضغط على البرنامج لنقله إلى هذه القناة. يظهر هنا كل برنامج يفتح صوتًا.	Clique numa aplicação para movê-la para este canal. Toda a aplicação que abre som aparece aqui.
+من حفظك	Guardado por você
+احفظ كإعداد جديد	Guardar como nova predefinição
+تم حفظ الإعداد	Predefinição guardada
+احفظ التعديلات	Guardar alterações
+حذف الإعداد «	Eliminar a predefinição “
+لاعب في الفريق	Jogador de equipa
+يبقي البرنامج آخر الثواني مما تسمعه: كلام أصحابك في الديسكورد أو في اللعبة. عندما يقول أحدهم شيئًا، اضغط الاختصار فيُحفظ هنا، وأعده متى شئت فيسمعه الجميع.	O Jesse Mode guarda os últimos segundos do que você ouve: amigos no Discord ou no jogo. Quando alguém disser algo, aperte o atalho e fica guardado aqui. Toque quando quiser e todos ouvem.
+لا يسمع البرنامج صوتك أنت ولا أصواته هو. ما يسمعه يبقى في الذاكرة فقط، ولا يُحفظ في ملف إلا عندما تضغط «احفظ».	Ele nunca ouve sua própria voz nem os sons dele. O que ouve fica na memória e só vai para um ficheiro quando você aperta Guardar.
+الأصوات المحفوظة	Vozes guardadas
+حذف الكل	Eliminar tudo
+حذف كل الأصوات المحفوظة؟	Eliminar todas as vozes guardadas?
+اختر Discord مثلًا ليُحفظ كلام أصحابك فقط بدون صوت اللعبة.	Escolha o Discord, por exemplo, para guardar só os amigos sem o som do jogo.
+آخر كلمة: احفظ آخر الثواني	Última frase: guardar os últimos segundos
+لا توجد أصوات محفوظة بعد.	Ainda não há vozes guardadas.
+بدأ الاستماع. من الآن يمكنك حفظ آخر الثواني.	Escutando. A partir de agora dá para guardar os últimos segundos.
+تعذّر حفظ الصوت: 	Não foi possível guardar a voz: 
+حُفظ الصوت في آخر كلمة	Guardado em “Última frase”
+أظهر الملف	Mostrar o ficheiro
+لا توجد أصوات محفوظة بعد. شغّل الاستماع، وعندما يقول أحدهم شيئًا اضغط «احفظ».	Ainda não há vozes guardadas. Ligue a escuta e, quando alguém falar, aperte Guardar.
+احفظ آخر {0} ثوانٍ	Guardar os últimos {0} segundos
+اضغط «احفظ» بعد أن يقول أحدهم شيئًا.	Aperte Guardar depois que alguém falar.
+اضغط {0} في أي وقت، حتى داخل اللعبة، ليُحفظ آخر {1} ثوانٍ.	Aperte {0} a qualquer momento, mesmo jogando, para guardar os últimos {1} segundos.
+ينتظر أن تفتح {0}	À espera que {0} abra
+تعذّر حفظ التسجيل: 	Não foi possível guardar a gravação: 
+لقطة سابقة تُحفظ الآن.	Um clipe anterior ainda está a ser guardado.
+تعذّر حفظ اللقطة: 	Não foi possível guardar o clipe: 
+تعذّر حفظ الصورة: 	Não foi possível guardar a captura: 
+تسجيل الشاشة	Gravação de ecrã
+يسجل الآن	A gravar
+تُحفظ اللقطة…	A guardar o clipe…
+تراقب لعبك الآن	A observar sua partida
+تنتظر أن تفتح لعبة بملء الشاشة	À espera de um jogo em ecrã inteiro
+اختر مكان الحفظ	Escolha onde guardar
+مكان الحفظ	Guardar em
+مثل الشاشة	Igual ao ecrã
+منخفضة (حجم صغير)	Baixa (ficheiros pequenos)
+ممتازة (حجم كبير)	Máxima (ficheiros grandes)
+إظهار مؤشر الفأرة	Mostrar o ponteiro do rato
+تحفظ آخر الدقائق من لعبك عندما تحدث لقطة رائعة، أو عندما تضغط الاختصار.	Guarda os últimos minutos da partida quando algo grande acontece ou pelo atalho.
+احفظ اللقطة الآن	Guardar clipe agora
+صوّر الشاشة	Capturar o ecrã
+صور الشاشة	Capturas de ecrã
+يسجل الشاشة وصوت الجهاز ومايكك في ملف MP4.	Grava o ecrã, o som do PC e o microfone em um ficheiro MP4.
+عند الخط المتقطع تُحفظ اللقطة	Na linha tracejada o clipe é guardado
+احفظ اللقطات الرائعة تلقائيًا	Guardar grandes momentos sozinho
+لا توجد لقطات بعد. شغّل المقتطفات، ثم العب أو اضغط «احفظ اللقطة الآن».	Ainda não há clipes. Ligue o Momentos e jogue, ou aperte “Guardar clipe agora”.
+الصوت والحفظ	Som e gravação
+الملفات	Ficheiros
+اسحب الحافتين لتحدد الجزء الذي يعمل، ثم جرّبه واحفظه. التجربة تسمعها أنت فقط.	Arraste as duas bordas para escolher o trecho, teste e guarde. Só você ouve a prévia.
+جارٍ تحميل الصوت…	A carregar o som…
+حفظ الترتيب	Guardar ordem
+تم حفظ الترتيب	Ordem guardada
+إذا حفظته، سيُنقل إلى هذه الوظيفة.	Se guardar, passa para esta função.
+لإعادتها افتح الإعدادات	Para trazer de volta, abra as Definições
+انتهى التسجيل وحُفظ	Gravação encerrada e guardada
+تُحفظ بعد 10 ثوانٍ.	Será guardado em 10 segundos.
+حُفظت اللقطة	Clipe guardado
+أظهر أيقونة صغيرة يسار الشاشة عندما يكون البرنامج مصغّرًا	Mostrar um ícone pequeno à esquerda do ecrã com o programa minimizado
+علامة تصويب في منتصف اللعبة. تظهر فوق الشاشة ولا تلمس اللعبة.	Uma marca de mira no centro do jogo. É desenhada sobre o ecrã e não mexe no jogo.
+وسط الشاشة	Centro do ecrã
+المقتطفات: احفظ اللقطة	Momentos: guardar clipe
+التطبيقات	Aplicações
+الكاميرا	Câmara
+جارٍ عرض البرامج المفتوحة…	A procurar aplicações abertas…
+لا توجد برامج مفتوحة يمكن تسجيلها.	Nenhuma aplicação aberta para gravar.
+مكان الكاميرا	Posição da câmara
+أضف الكاميرا فوق التسجيل	Adicionar câmara por cima
+لا توجد كاميرا متصلة لإضافتها فوق التسجيل.	Nenhuma câmara ligada para adicionar.
+تظهر صورتك من الكاميرا في زاوية الفيديو. تختار مكانها وحجمها، ويمكنك تحريكها حتى أثناء التسجيل.	Sua câmara aparece num canto do vídeo. Você escolhe lugar e tamanho, até durante a gravação.
+لا توجد كاميرا متصلة.	Nenhuma câmara ligada.
+يسجّل الكاميرا وحدها مع الصوت. لتظهر الكاميرا فوق الشاشة، اختر «الشاشة كاملة» أو «التطبيقات» وفعّل «أضف الكاميرا فوق التسجيل».	Grava só a câmara, com som. Para mostrá-la sobre o ecrã, escolha “Ecrã inteiro” ou “Aplicações” e ligue “Adicionar câmara por cima”.
+تعذّر تشغيل الكاميرا: 	Não foi possível iniciar a câmara: 
+تعذّر التسجيل: لا توجد كاميرا متصلة.	Não foi possível gravar: nenhuma câmara ligada.
+الكاميرا مستخدمة الآن بإعداد آخر.	A câmara está em uso com outra definição.
+تعذّر فتح الكاميرا	Não foi possível abrir a câmara
+الكاميرا لا تدعم الألوان المطلوبة	A câmara não tem as cores necessárias
+الكاميرا لم تعطِ صورة	A câmara não mostrou imagem
+انقطعت الكاميرا	A câmara foi desconectada
+اسحب صورة الكاميرا إلى المكان الذي تريده في الفيديو، واسحب الدائرة لتكبيرها أو تصغيرها.	Arraste a câmara para onde quiser no vídeo e arraste o círculo para mudar o tamanho.
+استرجع الرياكشنات المحذوفة	Recuperar reações eliminadas
+رجعت الرياكشنات المحذوفة	As reações eliminadas voltaram
+تعديل: الترتيب والحذف	Editar: ordenar e eliminar
+يمين الشاشة	À direita do ecrã
+يسار الشاشة	À esquerda do ecrã
+لا توجد أجهزة متصلة.	Nenhum dispositivo ligado.
+رتّب الرياكشنات بالسحب أو احذفها	Ordene as reações arrastando, ou elimine
+اسحب أي برنامج إلى قناة، أو اضغط عليه لاختيار القناة. يظهر البرنامج في لوحة التحكم عندما يفتح صوتًا. زر «إعداد» فوق كل قناة يفتح إعداداتها. MASTER هو صوت Windows نفسه: يتحرك مع أزرار الصوت وشريط المهام ويحركهما. والقنوات المربوطة به تتحرك معه بالمقدار نفسه: عند 0 تصير 0، وعند 100 تصير 100. زر الربط فوق كل قناة يفكها أو يربطها، والمايك مفكوك حتى تربطه.	Arraste uma aplicação para um canal ou clique nela para escolher. Ela aparece aqui quando toca som. O botão “Configurar” acima de cada canal abre os ajustes dele. MASTER é o volume do Windows: acompanha as teclas de volume e a barra de tarefas, e as move. Os canais vinculados se movem junto na mesma quantidade: em 0 ficam 0, em 100 ficam 100. O botão de vínculo acima de cada canal vincula ou desvincula; o microfone fica solto até você vincular.
+جارٍ التحميل…	A carregar…
+تعذّر فتح المكتبة. تأكد من اتصالك بالإنترنت ثم اضغط تحديث.	Não foi possível abrir a biblioteca. Verifique a ligação e aperte Atualizar.
+المكتبة فارغة حتى الآن. كن أول من يشارك صوتًا!	A biblioteca está vazia. Seja o primeiro a partilhar um som!
+تعذّر تحميل الصوت: 	Não foi possível transferir o som: 
+جارٍ…	A processar…
+تعذّر الحفظ: 	Não foi possível guardar: 
+هذا الملف ليس صوتًا	Este ficheiro não é um som
+الملف كبير جدًا	O ficheiro é grande demais
+لا يوجد اتصال بالإنترنت	Sem ligação com a internet
+السرعات المعروضة تناسب شاشتك ({0} Hz): لا يمكن تسجيل صور أكثر مما تعرضه الشاشة.	Essas taxas são as do seu ecrã ({0} Hz): não dá para gravar mais quadros do que ela mostra.
+أصوات شاركها مستخدمو JesseMode وراجعناها قبل نشرها. اضغط على الصوت لتسمعه وحدك، و＋ لتضيفه إلى رياكشناتك.	Sons partilhados por utilizadores do JesseMode e revisados antes de publicar. Clique para ouvir e em ＋ para adicionar às reações.
+اختر الأصوات التي تريدها من مكتبة المجتمع، أو أضف ملفاتك الصوتية.	Escolha sons na biblioteca da comunidade ou adicione seus próprios ficheiros.
+أضف ملفاتك الصوتية لتصير رياكشنات.	Adicione seus ficheiros de som para criar reações.
+ينزّله Microsoft Store ويثبّته، ثم يفتح البرنامج من جديد. إعداداتك وأصواتك تبقى كما هي.	A Microsoft Store baixa, instala e reabre o programa. Suas definições e sons são mantidos.
+اضغط لاستخدامه الآن، أو اسحبه لتغيير ترتيبه. يبدأ البرنامج بأول جهاز متصل في القائمة.	Clique para usar agora, ou arraste para mudar o lugar. O programa começa com o primeiro dispositivo ligado da lista.
+بدونه لن يسمعك أصحابك بصوتك المعدّل. يمكنك تجهيزه لاحقًا من الإعدادات.	Sem ele os amigos não ouvirão sua voz modificada. Você pode configurar depois nas definições.
+في Discord افتح الإعدادات ← الصوت والفيديو، واختر مايكك المعتاد، ثم اجعل «Input Profile» على «Studio» حتى لا يغيّر Discord صوتك المعدّل.	No Discord, abra Definições → Voz e vídeo, escolha seu microfone de sempre e deixe “Perfil de entrada” em “Estúdio” para o Discord não mexer na sua voz.
+وجدت برنامجًا آخر	Encontrei outra aplicação
+عجلة الرياكشنات: وأنت في اللعبة اضغط {0} مع الاستمرار، حرّك الماوس على الصوت ثم أفلت.	Roda de reações: no jogo, segure {0}, leve o rato até um som e solte.
+اختصار العجلة (من الإعدادات)	o atalho da roda (veja Definições)
+الأفضل أن تضبط وضع الشاشة في اللعبة على Windowed Fullscreen حتى تظهر العجلة فوق اللعبة:	Para a roda aparecer sobre o jogo, deixe de preferência a exibição do jogo em “Janela em ecrã inteiro”:
+احذف الجزء المحدد	Eliminar a parte selecionada
+اسحب الحافتين لتحدد جزءًا ثم احذفه. يُحفظ الفيديو المعدّل كملف جديد ويبقى الأصلي كما هو.	Arraste as duas bordas para marcar um trecho e elimine. O vídeo editado vira um ficheiro novo e o original fica igual.
+جارٍ حفظ الفيديو المعدّل…	A guardar o vídeo editado…
+حُفظ الفيديو المعدّل	Vídeo editado guardado
+تعذّر حفظ الفيديو: 	Não foi possível guardar o vídeo: 
+لا توجد لقطات فيديو بعد. شغّل المقتطفات، ثم العب أو اضغط «احفظ اللقطة الآن».	Ainda não há momentos em vídeo. Ligue o Momentos e jogue, ou aperte “Guardar o momento agora”.
+احفظ المقطع	Guardar o clipe
+جارٍ صنع المقطع…	A criar o clipe…
+هذا الملف قيد التسجيل الآن	Este ficheiro está a ser gravado
+اكتب ما حدث، وما كنت تفعله وقتها:	Conte o que aconteceu e o que você estava a fazer:
+أرفق سجل البرنامج ليساعدنا	Anexar o registo da aplicação para ajudar
+جارٍ الإرسال…	A enviar…
+اضغط «اسمع نفسك» لتسمع صوتك الجديد (البس سماعة)	Clique em “Me ouvir” para ouvir a nova voz (coloque auscultadores)
+اضغط «إعداد» تحت المايك	Clique em “Definições” abaixo do microfone
+المقتطفات: يحفظ أجمل لقطاتك تلقائيًا	Momentos: guarda sozinho suas melhores jogadas
+تسجيل الشاشة: سجّل لعبك بصوتك	Gravação de ecrã: grave partidas com sua voz
+الإعدادات: كل شيء آخر. اضغطها لتنهي الجولة	Definições: todo o resto. Clique para terminar o tour
+كل الملفات	Todos os ficheiros
+احفظ ملف MP3	Guardar o MP3
+اختر اسمًا غير اسم الملف الأصلي.	Escolha um nome diferente do ficheiro original.
+جارٍ التحويل…	A converter…
+هل أنت متأكد من الخروج دون الحفظ؟	Quer mesmo sair sem guardar?
+لم تحفظ الصوت الذي عملته في «صوت واحد». إذا خرجت الآن لن يُحفظ في ملف، ويبقى المشروع في قائمة المشاريع.	Você não guardou o som criado em “Um só som”. Se sair agora, ele não vira ficheiro; o projeto continua na lista.
+عدم الحفظ	Não guardar
+الملفات الأخيرة	Ficheiros recentes
+يُحفظ عندما تضيف صوتًا	Guardado quando você adiciona um som
+تعذّر حفظ المشروع.	Não foi possível guardar o projeto.
+جارٍ فتح المشروع…	A abrir o projeto…
+حذف المشروع «	Eliminar o projeto “
+»؟ يذهب إلى سلة المحذوفات.	”? Ele vai para a Reciclagem.
+تعذّر حذف المشروع.	Não foi possível eliminar o projeto.
+تظهر هنا ملفات الصوت التي تضيفها، لتضيفها مرة أخرى بضغطة.	Os ficheiros de som adicionados aparecem aqui para adicionar de novo com um clique.
+الملف غير موجود	Ficheiro não encontrado
+مشاركة مع المجتمع	Partilhar com a comunidade
+يُرسَل الصوت لفريق JesseMode، وقد يُنشر في مكتبة المجتمع بعد مراجعته. لا تشارك أصواتًا فيها معلومات شخصية.	O som vai para a equipa JesseMode e pode ser publicado na biblioteca após revisão. Não partilhe sons com dados pessoais.
+جارٍ تطبيق التعديلات…	A aplicar as mudanças…
+احفظ الصوت في ملف	Guardar o som em ficheiro
+لا يوجد صوت لحفظه. أضف صوتًا أولًا.	Não há som para guardar. Adicione um.
+احفظ الصوت	Guardar o som
+جارٍ فصل الكلام عن الموسيقى…	A separar voz e música…
+جارٍ الفصل…	A separar…
+كل المسارات مكتومة. لا يوجد صوت لحفظه.	Todas as faixas estão mudas. Não há som para guardar.
+حفظ الصوت	Guardar o som
+المدة {0}. المسارات المكتومة لا تدخل في الملف.	Duração {0}. Faixas mudas não entram no ficheiro.
+اختر مكان الحفظ…	Escolher onde guardar…
+16 بت (حجم أصغر)	16 bits (ficheiro menor)
+جارٍ الحفظ…	A guardar…
+لا توجد صلاحية للحفظ في هذا المكان. اختر مجلدًا آخر.	Não dá para guardar aqui. Escolha outra pasta.
+تعذّر إنشاء الملف بهذه الصيغة. جرّب WAV.	Não foi possível criar ficheiro neste formato. Tente WAV.
+لم يتم الحفظ: 	Não guardado: 
+تم الحفظ: 	Guardado: 
+أضف صوتًا من ملف	Adicionar som de um ficheiro
+هذا الملف فارغ أو تالف.	O ficheiro está vazio ou danificado.
+الملف كبير جدًا.	O ficheiro é grande demais.
+الملف غير موجود.	O ficheiro sumiu.
+تعذّر فتح هذا الملف. قد يكون تالفًا أو بصيغة غير مدعومة.	Não foi possível abrir o ficheiro. Pode estar danificado ou em formato sem suporte.
+إشعارات البرنامج	Notificações da aplicação
+» صوت إشعارات البرنامج	” agora é o som de notificação da aplicação
+إشعارات البرنامج وإشعارات Windows برياكشن من اختيارك.	As notificações da aplicação e do Windows usam uma reação escolhida.
+إشعارات البرنامج برياكشن من اختيارك.	As notificações da aplicação usam uma reação escolhida.
+Google يحفظ إعداداتك في حسابك. Discord يُظهر اسمك وصورتك فقط.	O Google guarda suas definições na sua conta. O Discord só mostra nome e foto.
+الدخول عبر {0} غير مجهّز بعد في هذه النسخة.	O início de sessão com {0} ainda não está configurado nesta versão.
+الدخول عبر Microsoft غير مجهّز بعد في هذه النسخة.	O início de sessão com a Microsoft ainda não está configurado nesta versão.
+رفض Microsoft تسجيل الدخول. حاول مرة أخرى.	A Microsoft recusou o início de sessão. Tente de novo.
+1. افتح Microsoft Entra ← App registrations ← New registration وسمّه JesseMode.\n2. في Supported account types اختر الحسابات الشخصية وحسابات العمل.\n3. في Redirect URI اختر Public client/native وضع هذا العنوان:	1. Abra Microsoft Entra › Registos de aplicação › Novo registo e dê o nome JesseMode.\n2. Em tipos de conta, escolha contas pessoais e corporativas.\n3. Em URI de redirecionamento, escolha Cliente público/nativo e informe este endereço:
+4. انسخ Application (client) ID والصقه هنا. لا تضع Client Secret.	4. Copie o ID da aplicação (cliente) e cole aqui. Não use segredo do cliente.
+تغيّرها من الإعدادات ‹ الاختصارات.	Mude em Definições › Atalhos.
+نجلب الأسعار…	A procurar preços…
+نفتح صفحة الدفع الآمنة…	A abrir a página de pagamento seguro…
+يتجدد الاشتراك تلقائيًا حتى تلغيه من الإعدادات.	A assinatura se renova sozinha até você cancelar nas definições.
+اكتب الكود الذي وصلك من JesseMode لتحصل على Pro بدون دفع.	Escreva o código que o JesseMode deu para ter o Pro sem pagar.
+نتحقق من الكود…	A verificar o código…
+اضغط الاختصار مع الاستمرار: تظهر العجلة وسط الشاشة، والماوس يحرّك المؤشر بدل السهم. أفلت الاختصار ليعمل الرياكشن الذي يشير إليه بعد العد، أو اضغط الزر الأيسر لاختياره، أو Esc للإلغاء. تأخذ العجلة أول الرياكشنات بترتيب صفحة الرياكشنات، من الأعلى مع عقارب الساعة. الدائرة السفلية × تلغي بلا تشغيل.	Segure o atalho: a roda aparece no centro do ecrã e o rato move o ponteiro dela em vez da seta. Solte para tocar a reação apontada após a contagem, clique esquerdo para escolher ou aperte Esc para cancelar. A roda pega as primeiras reações na ordem da página, do topo em sentido horário. O círculo × embaixo cancela sem tocar.
+أُلغي تسجيل الدخول	Início de sessão cancelado
+تم تسجيل الدخول في المتصفح	Início de sessão feito no navegador
+احفظ تعديلاتك على هذا النمط	Guardar as mudanças nesta predefinição
+المايك يقطع الصوت (Clipping): اخفض مستوى المايك في إعدادات Windows، فهذا لا يُصلَح بعد التسجيل.	Seu microfone está estourando: baixe o nível nas definições do Windows. Estouro não se conserta depois.
+تم حفظ التعديلات	Mudanças guardadas
+عند تشغيل صوت محفوظ يخرج مع المايك، فيسمعه من معك في الديسكورد أو اللعبة. أوقفه لتسمعه أنت فقط.	A voz guardada sai pelo seu microfone e é ouvida no Discord ou no jogo. Desligue para só você ouvir.
+الأصوات المحفوظة تسمعها أنت فقط	Agora só você ouve as vozes guardadas
+الأصوات المحفوظة تخرج مع المايك	As vozes guardadas agora saem pelo seu microfone
+أخفيت الأيقونة الصغيرة التي تظهر يسار الشاشة. لإظهارها مرة أخرى اضغط «أظهرها الآن»، أو فعّلها من الإعدادات.	Você ocultou o ícone pequeno à esquerda do ecrã. Para trazer de volta, aperte “Mostrar agora” ou ligue nas definições.
+أخفيت الأيقونة الصغيرة التي تظهر يسار الشاشة. لإظهارها مرة أخرى اضغط الاختصار:	Você ocultou o ícone pequeno à esquerda do ecrã. Para trazer de volta, aperte este atalho:

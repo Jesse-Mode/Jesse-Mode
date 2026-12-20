@@ -1,0 +1,15 @@
+# The private control site. Publish from the main folder:  node tools/publish.js control
+[build]
+  command = "node ../../tools/links.js --need control"
+  publish = "public"
+
+# Search engines stay out, no other site can show it in a frame, and it runs only its own code and Firebase's
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "no-cache"
+    Content-Security-Policy = "default-src 'none'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.googleusercontent.com; media-src blob:; connect-src https:; frame-src https://*.firebaseapp.com; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"

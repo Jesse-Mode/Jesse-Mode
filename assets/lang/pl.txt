@@ -1,0 +1,1173 @@
+لوحة التحكم	Sterowanie
+تعديل الأصوات	Zmieniacz głosu
+الأصوات	Głosy
+الرياكشنات	Reakcje
+الإعدادات	Ustawienia
+الاختصارات	Skróty
+الحساب	Konto
+عام	Ogólne
+الصوت	Dźwięk
+＋ أضف رياكشن	＋ Dodaj reakcję
+تصغير	Minimalizuj
+تكبير	Maksymalizuj
+إغلاق	Zamknij
+نقرتان للرجوع إلى الوسط	Kliknij dwukrotnie, aby wyśrodkować
+نقرتان للرجوع إلى 100%	Kliknij dwukrotnie, aby ustawić 100 %
+الجهاز	urządzenie
+المايك الذي تتكلم فيه	Mikrofon, do którego mówisz
+كتم الصوت	Wycisz
+برامج بلا قناة	Aplikacje bez kanału
+برامج تستخدم المايك	Aplikacje używające mikrofonu
+البرامج	Aplikacje
+الافتراضي	Domyślne
+تعذّر نقل أحد البرامج إلى هذه السماعة. غيّرها من إعدادات Windows.	Nie udało się przenieść aplikacji na to urządzenie. Zmień je w ustawieniach Windows.
+بلا قناة	Brak kanału
+الكل	Wszystkie
+بشري	Ludzie
+مخلوقات	Stwory
+أجهزة	Urządzenia
+أماكن	Miejsca
+مؤثرات	Efekty
+أصواتي	Moje głosy
+صوتي	Mój głos
+صوت عميق	Niski głos
+الراوي	Narrator
+صوت نسائي	Głos kobiecy
+صوت رجالي	Głos męski
+طفل	Dziecko
+عجوز	Starzec
+العملاق	Olbrzym
+السنجاب	Wiewiórka
+الشيطان	Demon
+الوحش	Potwór
+فضائي	Kosmita
+شبح	Duch
+زومبي	Zombie
+روبوت	Robot
+جهاز لاسلكي	Krótkofalówka
+هاتف قديم	Stary telefon
+مكبر صوت	Megafon
+ألعاب 8-بت	Gra 8-bitowa
+قاعة ضخمة	Ogromna sala
+كهف	Jaskinia
+ملعب	Stadion
+تحت الماء	Pod wodą
+حمّام	Łazienka
+همس	Szept
+جوقة	Chór
+دوخة	Oszołomiony
+مجهول الهوية	Anonim
+ستوديو	Studio
+غضب	Furia
+الأساسي	Podstawowe
+حدّة الصوت	Wysokość głosu
+حجم الحنجرة	Rozmiar gardła
+النمط	Tryb
+مستوى الصوت	Głośność
+المعادل	Korektor
+الجهير (Bass)	Basy
+الوسط (Mid)	Średnie
+الحاد (Treble)	Soprany
+قطع المنخفض	Odcięcie dołu
+قطع المرتفع	Odcięcie góry
+تشويه	Zniekształcenie
+صوت رقمي	Cyfrowe
+تردد معدني	Częstotliwość metaliczna
+قوة المعدني	Siła metaliczności
+حركة	Ruch
+سرعة الاهتزاز	Szybkość vibrato
+قوة الاهتزاز	Siła vibrato
+سرعة الرجفة	Szybkość tremolo
+قوة الرجفة	Siła tremolo
+مكان	Przestrzeń
+زمن الصدى	Czas echa
+تكرار الصدى	Powtórzenia echa
+قوة الصدى	Siła echa
+اتساع المكان	Wielkość pomieszczenia
+تشويش راديو	Szum radiowy
+عادي	Normalny
+متوقف	Wyłączony
+جرّب صوتك	Wypróbuj głos
+تكلّم الآن… 	Mów teraz… 
+هكذا يسمعك أصحابك	Tak cię słychać
+قوة التغيير	Natężenie
+ابحث عن صوت	Szukaj głosów
+ابحث عن صوت…	Szukaj głosów…
+حرّك الأشرطة وسيتغير صوتك فورًا	Przesuń suwaki, a głos zmieni się od razu
+احفظ كصوت جديد	Zapisz jako nowy głos
+اسم الصوت	Nazwa głosu
+ (خاص بي)	 (mój)
+استرجاع	Przywróć
+تم حفظ الصوت في «أصواتي»	Zapisano w Moich głosach
+لا توجد أصوات خاصة بك بعد. عدّل أي صوت ثم اضغط «احفظ كصوت جديد».	Nie masz jeszcze własnych głosów. Zmień dowolny głos i naciśnij „Zapisz jako nowy głos”.
+لا توجد نتائج.	Brak wyników.
+تكلّم وشاهد صوتك يتحرك هنا	Mów i patrz, jak twój głos porusza się tutaj
+اختر صوتًا من القائمة ليتغير صوتك	Wybierz głos z listy
+المايك	Mikrofon
+المخرج	Wyjście
+اسمع نفسي	Słysz siebie
+كتم المايك	Wycisz mikrofon
+إلغاء الكتم	Włącz dźwięk
+أوقف الرياكشنات	Zatrzymaj reakcje
+المايك مكتوم	Mikrofon jest wyciszony
+المايك مكتوم. ألغِ الكتم أولًا.	Mikrofon jest wyciszony. Najpierw go włącz.
+تغيير الصوت يعمل	Zmieniacz głosu włączony
+تغيير الصوت متوقف	Zmieniacz głosu wyłączony
+تبديل بين الصوت العادي والمعدّل	Przełącz między głosem naturalnym a zmienionym
+يسمعها الآخرون	Inni je słyszą
+أسمعها أنا	Ja je słyszę
+مستوى الرياكشنات	Głośność reakcji
+إضافة رياكشن	Dodaj reakcję
+تعديل الرياكشن	Edytuj reakcję
+ملف الصوت	Plik dźwiękowy
+اختر ملف صوت (MP3، WAV، M4A، FLAC، WMA…)	Wybierz plik dźwiękowy (MP3, WAV, M4A, FLAC, WMA…)
+اختر ملف صوت	Wybierz plik dźwiękowy
+ملفات صوتية	Pliki dźwiękowe
+الاسم	Nazwa
+الصورة (اختيارية)	Obraz (opcjonalnie)
+اختر صورة	Wybierz obraz
+بدون صورة	Bez obrazu
+صور	Obrazy
+تعذّر فتح هذه الصورة. جرّب PNG أو JPG.	Nie można otworzyć obrazu. Spróbuj PNG lub JPG.
+اختر ملف الصوت أولًا.	Najpierw wybierz plik dźwiękowy.
+اكتب اسم الرياكشن.	Nadaj reakcji nazwę.
+تم الحفظ	Zapisano
+تمت إضافة الرياكشن	Dodano reakcję
+جارٍ إضافة الأصوات…	Dodawanie…
+تمت إضافة 	Dodano 
+ صوت	 dźwięków
+تعذّر قراءة: 	Nie można odczytać: 
+، 	, 
+تعديل الاسم والصورة	Edytuj nazwę i obraz
+خيارات 	Opcje: 
+إيقاف	Zatrzymaj
+حذف	Usuń
+حذف الصوت «	Usunąć „
+»؟	”?
+» من رياكشناتك؟	” z twoich reakcji?
+مستوى «	Głośność „
+»	”
+تم	Gotowe
+تجربة	Test
+ملف الصوت غير موجود	Brak pliku dźwiękowego
+الملف لا يحتوي على صوت	Plik nie ma dźwięku
+تعذّر قراءة الملف الصوتي (صيغة غير مدعومة أو ملف تالف)	Nie można odczytać pliku (nieobsługiwany lub uszkodzony)
+إزالة الاختصار	Usuń skrót
+التحكم	Sterowanie
+مستخدم في برنامج آخر	Używany przez inny program
+اختصار: 	Skrót: 
+اضغط المفاتيح الآن…	Naciśnij teraz klawisze…
+مثال: Ctrl + Alt + 1 أو F9 أو مفاتيح الأرقام الجانبية. مفتاح Esc للإلغاء.	Przykład: Ctrl + Alt + 1, F9 lub klawiatura numeryczna. Esc anuluje.
+هذا الاختصار محجوز لبرنامج آخر، اختر غيره	Inny program używa tego skrótu. Wybierz inny.
+نُقل الاختصار من استخدامه السابق	Skrót przeniesiono z poprzedniego zastosowania
+تم حفظ الاختصار: ‎	Zapisano skrót: 
+أضف Ctrl أو Alt حتى لا يتعطل هذا المفتاح أثناء الكتابة	Dodaj Ctrl lub Alt, aby ten klawisz nadal służył do pisania
+تبديل: صوت عادي / معدّل	Przełącz: głos naturalny / zmieniony
+الصوت التالي	Następny głos
+الصوت السابق	Poprzedni głos
+إيقاف كل الرياكشنات	Zatrzymaj wszystkie reakcje
+تعمل الاختصارات حتى داخل الألعاب وعندما يكون البرنامج مصغّرًا.	Skróty działają w grach i przy zminimalizowanym JesseMode.
+بعض الاختصارات يستخدمها برنامج آخر. راجع الاختصارات في الإعدادات.	Inny program używa niektórych skrótów. Sprawdź „Skróty” w ustawieniach.
+اللغة	Język
+المظهر	Wygląd
+فاتح	Jasny
+داكن	Ciemny
+حسب Windows	Jak Windows
+الشاشة كاملة	Cały ekran
+تعذّر التسجيل: التطبيق الذي اخترته ليس مفتوحًا. افتحه أو اختر غيره.	Nie można nagrać: wybrana aplikacja nie jest otwarta. Otwórz ją lub wybierz inną.
+أُغلق التطبيق الذي تسجله، فانتهى التسجيل.	Nagrywana aplikacja została zamknięta, więc nagranie się skończyło.
+تحديد	Zaznacz
+اختر ملفات لحذفها	Wybierz pliki do usunięcia
+تحديد الكل	Zaznacz wszystko
+إلغاء تحديد الكل	Wyczyść zaznaczenie
+حذف ({0})	Usuń ({0})
+حذف هذا الملف؟	Usunąć ten plik?
+حذف {0} ملفات؟	Usunąć pliki: {0}?
+تُنقل إلى سلة المحذوفات، ويمكنك استرجاعها منها.	Trafią do Kosza i można je stamtąd przywrócić.
+التسجيل الحالي لا يُحذف قبل أن ينتهي.	Trwające nagranie można usunąć dopiero po jego zakończeniu.
+تعذّر حذف بعض الملفات: 	Nie udało się usunąć niektórych plików: 
+نُقل الملف إلى سلة المحذوفات	Plik przeniesiono do Kosza
+نُقلت {0} ملفات إلى سلة المحذوفات	Przeniesiono do Kosza: {0}
+اضغط للتحديد.	Kliknij, aby zaznaczyć.
+إعداد	Skonfiguruj
+إعداد المايك	Konfiguracja mikrofonu
+الرجوع إلى لوحة التحكم	Wróć do Sterowania
+شرح	Pomoc
+الضوضاء البيضاء	Biały szum
+مستوى الضوضاء البيضاء	Głośność białego szumu
+إيقاف الضوضاء البيضاء	Wyłącz biały szum
+تشغيل الضوضاء البيضاء	Włącz biały szum
+الضوضاء البيضاء: تشغيل وإيقاف	Biały szum wł./wył.
+مايك JesseMode لأصحابك	Mikrofon JesseMode dla znajomych
+معلومة	Informacje
+يوازن بين صوت الألعاب وصوت المحادثة: حرّكه نحو Game ليعلو صوت اللعبة، أو نحو Chat ليعلو صوت أصحابك.	Równoważy grę i czat: w stronę Gry głośniej gra, w stronę Czatu lepiej słyszysz znajomych.
+بعض أجهزة اللابتوب تقطع الكلام وتكتم الصوت بمعالجتها الخاصة. شغّل معه إلغاء الضوضاء بالذكاء الاصطناعي. إلغاء الضوضاء والمعادل في صفحة لوحة التحكم: زر «إعداد» فوق المايك.	Niektóre laptopy ucinają słowa i tłumią dźwięk własnym przetwarzaniem. Używaj razem z usuwaniem szumu AI. Usuwanie szumu i korektor są w Sterowaniu: przycisk „Skonfiguruj” nad mikrofonem.
+صوت النقر	Dźwięk kliknięcia
+تشغيل صوت عند الضغط على الأزرار	Odtwarzaj dźwięk przy naciskaniu przycisków
+مستوى صوت النقر	Głośność kliknięcia
+التشغيل	Uruchamianie
+عند الإغلاق يبقى البرنامج يعمل بجانب الساعة	Działaj dalej obok zegara po zamknięciu okna
+رسم الواجهة بكرت الشاشة: حركة أنعم، وذاكرة أكثر	Rysuj okno kartą graficzną: płynniej, więcej pamięci
+يتغيّر بعد إعادة تشغيل JesseMode	Zadziała po ponownym uruchomieniu JesseMode
+تأخير الزر الأيمن	Opóźnienie prawego kliknięcia
+ماذا تريد أن تسجّل؟	Co chcesz nagrać?
+لون مخصص	Własny kolor
+أفتح / أغمق	Jaśniej / ciemniej
+الحالي	Teraz
+الأصلي	Wcześniej
+ارجع إلى اللون الأصلي	Wróć do poprzedniego koloru
+{0} ث	{0} s
+اضغط الرياكشن بالزر الأيسر ليعمل الآن، وبالزر الأيمن ليعمل بعد هذه الثواني.	Lewy klik odtwarza od razu, prawy po tylu sekundach.
+اضغط على الصوت لتشغيله الآن، أو بالزر الأيمن ليعمل بعد ثوانٍ، وبزر العجلة لإيقافه. اضغط ⋯ لتعديل الصوت أو قصّه. ويمكنك سحب ملفاتك إلى هنا.	Kliknij dźwięk, aby go odtworzyć, prawym przyciskiem za kilka sekund, środkowym zatrzymaj. ⋯ pozwala edytować lub przyciąć. Możesz też przeciągnąć tu pliki.
+تشغيل JesseMode مع بدء Windows	Uruchamiaj JesseMode z Windows
+كل تغيير يُحفظ تلقائيًا ويبقى بعد إغلاق الجهاز.	Każda zmiana zapisuje się sama i zostaje po restarcie.
+لا يتصل بالإنترنت إلا للبحث عن تحديثات، ولحفظ إعداداتك إذا سجّلت الدخول، ولمكتبة المجتمع واشتراك Pro، ولإعلانات JesseMode وبلاغات المشاكل التي ترسلها. الأيقونات: Fluent Emoji من Microsoft (رخصة MIT). إلغاء الضوضاء: RNNoise من Mozilla وXiph.Org (رخصة BSD).	Łączy się z internetem tylko po aktualizacje, do zapisu ustawień po zalogowaniu, dla biblioteki społeczności i Pro, ogłoszeń JesseMode oraz wysłanych zgłoszeń. Ikony: Microsoft Fluent Emoji (licencja MIT). Usuwanie szumu: RNNoise od Mozilla i Xiph.Org (licencja BSD).
+التحديثات	Aktualizacje
+التشغيل مع Windows: من إعدادات بدء التشغيل في Windows	Start z Windows: w ustawieniach autostartu Windows
+يبحث JesseMode عن تحديث عند كل تشغيل، ويسألك قبل أن يثبّته.	JesseMode szuka aktualizacji przy każdym starcie i pyta przed instalacją.
+ابحث عن تحديث الآن	Szukaj aktualizacji teraz
+نبحث عن تحديث…	Szukanie aktualizacji…
+تعذّر الوصول إلى خادم التحديثات. تأكد من الإنترنت.	Nie można połączyć z serwerem aktualizacji. Sprawdź połączenie.
+لديك أحدث إصدار	Masz najnowszą wersję
+يوجد إصدار جديد:	Jest nowa wersja:
+يوجد تحديث جديد. افتح البرنامج لتثبيته.	Jest aktualizacja. Otwórz JesseMode, aby ją zainstalować.
+يوجد تحديث جديد	Dostępna aktualizacja
+الإصدار	Wersja
+جاهز، وأنت تستخدم	jest gotowa, a ty masz
+هل تريد تثبيته الآن؟ إعداداتك وأصواتك تبقى كما هي.	Zainstalować teraz? Ustawienia i głosy zostaną bez zmian.
+ثبّت التحديث	Zainstaluj aktualizację
+لاحقًا	Później
+جارٍ تنزيل التحديث	Pobieranie aktualizacji
+تعذّر التحديث	Nie udało się zaktualizować
+تعذّر تنزيل التحديث. تأكد من الإنترنت وحاول مرة أخرى.	Nie udało się pobrać aktualizacji. Sprawdź połączenie i spróbuj ponownie.
+حاول مرة أخرى	Spróbuj ponownie
+تعذّر تشغيل المثبّت.	Nie można uruchomić instalatora.
+وصل ملف التحديث ناقصًا. حاول مرة أخرى.	Plik aktualizacji dotarł niekompletny. Spróbuj ponownie.
+ملف التحديث لا يطابق ما نشره JesseMode، فلم يُثبَّت.	Plik nie zgadza się z opublikowanym przez JesseMode, więc go nie zainstalowano.
+توقيع التحديث غير صحيح، فلم يُثبَّت.	Podpis aktualizacji jest nieprawidłowy, więc jej nie zainstalowano.
+قوة المايك	Moc mikrofonu
+رفع الصوت الضعيف تلقائيًا	Automatycznie podbijaj cichy głos
+الصوت الخام من المايك (تجاوز معالجة Windows)	Surowy dźwięk mikrofonu (bez przetwarzania Windows)
+بعض أجهزة اللابتوب تقطع الكلام وتكتم الصوت بمعالجتها الخاصة. شغّل معه إلغاء الضوضاء بالذكاء الاصطناعي.	Niektóre laptopy ucinają słowa i tłumią głos własnym przetwarzaniem. Używaj z usuwaniem szumu AI.
+المخرج (يذهب إليه صوتك المعدّل)	Wyjście (dokąd trafia zmieniony głos)
+جهّز مايك JesseMode	Skonfiguruj mikrofon JesseMode
+السماعات (تسمع منها نفسك والرياكشنات)	Słuchawki (tu słyszysz siebie i reakcje)
+مستوى السماعات	Głośność słuchawek
+مايك JesseMode يحتاج الصوت الخام دائمًا، وإلا سمع JesseMode صوته المعدّل يرجع إليه.	Mikrofon JesseMode zawsze potrzebuje surowego dźwięku, inaczej JesseMode słyszałby własny zmieniony głos.
+إزالة مايك JesseMode	Usuń mikrofon JesseMode
+مايك JesseMode	Mikrofon JesseMode
+غير مجهّز بعد: لن يسمعك أصحابك بصوتك المعدّل.	Jeszcze nie skonfigurowany: znajomi nie usłyszą zmienionego głosu.
+تستخدم الآن VB-CABLE. جهّز مايك JesseMode لتستغني عنه.	Używasz VB-CABLE. Skonfiguruj mikrofon JesseMode, aby się bez niego obyć.
+تعذّر فصل صوتك الحقيقي عن صوت JesseMode في هذا المايك، لذلك أوقفناه حتى لا يتكرر صوتك.	Na tym mikrofonie nie dało się odróżnić twojego głosu od głosu JesseMode, więc wstrzymano go, by głos się nie powtarzał.
+يعمل: Discord والألعاب تسمع صوتك المعدّل من مايكك.	Działa: Discord i gry słyszą zmieniony głos z twojego mikrofonu.
+المايك الذي اخترته جديد: أزل مايك JesseMode ثم جهّزه مرة أخرى ليشمله.	Wybrany mikrofon jest nowy: usuń mikrofon JesseMode i skonfiguruj go ponownie.
+جاهز: اختر مايكك المعتاد في Discord أو اللعبة.	Gotowe: wybierz swój zwykły mikrofon w Discordzie lub grze.
+مايك JesseMode جاهز. اختر مايكك المعتاد في Discord أو اللعبة، وسيسمعون صوتك المعدّل.	Mikrofon JesseMode jest gotowy. Wybierz zwykły mikrofon w Discordzie lub grze, a usłyszą zmieniony głos.
+تعذّر تجهيز مايك JesseMode: 	Nie udało się skonfigurować mikrofonu JesseMode: 
+إزالة مايك JesseMode؟	Usunąć mikrofon JesseMode?
+سيرجع مايكك كما كان تمامًا، ولن يسمع أصحابك صوتك المعدّل حتى تجهّزه مرة أخرى. سيطلب Windows موافقتك.	Mikrofon wróci do poprzedniego stanu i znajomi nie usłyszą zmienionego głosu, dopóki nie skonfigurujesz go ponownie. Windows poprosi o zgodę.
+إزالة	Usuń
+أزلنا مايك JesseMode ورجع مايكك كما كان.	Mikrofon JesseMode usunięto, a twój jest jak dawniej.
+تعذّرت الإزالة: 	Nie udało się usunąć: 
+المايك يعمل	Mikrofon działa
+المخرج يعمل	Wyjście działa
+السماعات تعمل	Słuchawki działają
+لم تختر مخرجًا بعد، لذلك لن يسمعك الآخرون بصوتك المعدّل	Nie wybrano wyjścia, więc inni nie usłyszą zmienionego głosu
+تنبيه: المايك والمخرج كلاهما وهمي، وقد يحدث صفير. اختر مايكك الحقيقي.	Uwaga: mikrofon i wyjście są wirtualne i mogą piszczeć. Wybierz prawdziwy mikrofon.
+بدون مخرج	Brak wyjścia
+المايك الافتراضي في Windows	Domyślny mikrofon Windows
+السماعات الافتراضية في Windows	Domyślne głośniki Windows
+جهاز مفصول	Odłączone urządzenie
+تعذّر تغيير التشغيل التلقائي: 	Nie można zmienić autostartu: 
+تعذّر حفظ الإعدادات: 	Nie można zapisać ustawień: 
+لم أسمع صوتًا. تأكد من المايك المختار في الإعدادات.	Nic nie usłyszałem. Sprawdź mikrofon wybrany w ustawieniach.
+حفظ	Zapisz
+إلغاء	Anuluj
+ابدأ	Rozpocznij
+أهلًا بك في JesseMode	Witaj w JesseMode
+اختر أجهزتك للبدء. يمكنك تغييرها لاحقًا من الإعدادات.	Wybierz urządzenia. Możesz je później zmienić w ustawieniach.
+المخرج (لمن يسمعونك)	Wyjście (dla słuchaczy)
+سماعاتك	Twoje słuchawki
+هل تلبس سماعة رأس؟	Czy masz słuchawki?
+ألبس سماعة رأس	Mam słuchawki
+الصوت يخرج الآن من سماعات خارجية. إذا شغّلت «اسمع نفسي» فسيلتقطه المايك مرة أخرى، ويظهر صدى مشوّش بعد كل كلمة.\n\nلتسمع صوتك بلا صدى، البس سماعة رأس أو استخدم زر «جرّب صوتك».	Dźwięk idzie z głośników. Przy „Słysz siebie” mikrofon znów go łapie i po każdym słowie jest echo.\n\nBy słyszeć się bez echa, załóż słuchawki lub użyj „Wypróbuj głos”.
+«اسمع نفسي» يحتاج سماعة رأس. افتح البرنامج لتفعيله.	„Słysz siebie” wymaga słuchawek. Otwórz JesseMode, aby włączyć.
+أوقفت «اسمع نفسي» حتى لا يحدث صدى مع السماعات الخارجية.	„Słysz siebie” wyłączono, by uniknąć echa z głośników.
+أوقفت «اسمع نفسي» لأن الصوت صار يخرج من سماعات خارجية.	„Słysz siebie” wyłączono, bo dźwięk idzie teraz z głośników.
+أوقفت «اسمع نفسي» لأن صوت السماعات يرجع إلى المايك ويسبب صدى.	„Słysz siebie” wyłączono, bo głośniki robią echo.
+فتح JesseMode	Otwórz JesseMode
+تبديل الصوت	Zmień głos
+خروج	Zakończ
+Windows يمنع الوصول للمايك. فعّله من: الإعدادات ← الخصوصية ← الميكروفون	Windows blokuje mikrofon. Zezwól w Ustawienia > Prywatność > Mikrofon
+الجهاز غير موجود أو مفصول	Urządzenia brak lub jest odłączone
+الجهاز مستخدم حصريًا من برنامج آخر	Inny program używa tego urządzenia na wyłączność
+تم فصل الجهاز	Urządzenie odłączono
+صيغة الجهاز غير مدعومة	Format urządzenia nie jest obsługiwany
+خدمة الصوت في Windows متوقفة	Usługa audio Windows jest zatrzymana
+خطأ في جهاز الصوت (0x	Błąd urządzenia audio (0x
+خطأ صوتي: 	Błąd dźwięku: 
+تسجيل الدخول	Zaloguj
+حساب Google	Konto Google
+تسجيل الدخول بحساب Google	Zaloguj przez Google
+تسجيل الخروج	Wyloguj
+أكمل تسجيل الدخول في المتصفح ثم ارجع إلى هنا.	Dokończ logowanie w przeglądarce i wróć tutaj.
+أنت مسجّل الدخول على هذا الجهاز، ولن تحتاج إلى الدخول مرة أخرى. تُحفظ إعداداتك ورياكشناتك في حسابك تلقائيًا.	Zalogowano na tym komputerze i nie trzeba tego powtarzać. Ustawienia i reakcje zapisują się same na koncie.
+سجّل الدخول مرة واحدة فقط، وتُحفظ إعداداتك وأصواتك ورياكشناتك في حسابك لتسترجعها على أي جهاز. البرنامج يعمل كاملًا بدون تسجيل أيضًا.	Zaloguj się raz. Ustawienia, głosy i reakcje zapiszą się na koncie, by przywrócić je na dowolnym komputerze. Wszystko działa też bez logowania.
+خطوة لمرة واحدة لصاحب البرنامج	Jednorazowy krok dla właściciela programu
+يطلب Google أن يكون لكل برنامج ملف تعريف خاص به:\n1. افتح Google Cloud Console وأنشئ مشروعًا باسم JesseMode.\n2. من APIs & Services ← Library فعّل Google Drive API.\n3. من OAuth consent screen اختر External، وأكمل الاسم والبريد، ثم اضغط Publish app حتى لا ينتهي الدخول كل 7 أيام.\n4. من Credentials اختر Create credentials ← OAuth client ID ← Desktop app.\n5. اضغط Download JSON، ثم اختر الملف من الزر بالأسفل.	Google wymaga od każdego programu własnego pliku identyfikacyjnego:\n1. Otwórz Google Cloud Console i utwórz projekt o nazwie JesseMode.\n2. W Interfejsy API i usługi > Biblioteka włącz Google Drive API.\n3. Na ekranie zgody OAuth wybierz Zewnętrzny, podaj nazwę i e-mail i kliknij Opublikuj aplikację, by logowanie nie wygasało co 7 dni.\n4. W Dane logowania wybierz Utwórz dane logowania > Identyfikator klienta OAuth > Aplikacja komputerowa.\n5. Kliknij Pobierz JSON i wybierz ten plik przyciskiem poniżej.
+افتح Google Cloud	Otwórz Google Cloud
+اختر ملف JSON	Wybierz plik JSON
+هذا ليس ملف OAuth من نوع Desktop app.	To nie jest plik OAuth aplikacji komputerowej.
+تعذّر فتح المتصفح	Nie można otworzyć przeglądarki
+تعذّر الاتصال. تأكد من الإنترنت.	Nie można połączyć. Sprawdź internet.
+سجّل الدخول للبدء	Zaloguj się, aby zacząć
+المتابعة عبر Google	Kontynuuj z Google
+المتابعة عبر Discord	Kontynuuj z Discordem
+Google يحفظ إعداداتك في حسابك. Microsoft وDiscord يُظهران اسمك وصورتك فقط.	Google zapisuje ustawienia na twoim koncie. Microsoft i Discord pokazują tylko nazwę i zdjęcie.
+المتابعة بدون حساب	Kontynuuj bez konta
+الدخول عبر Discord غير مجهّز بعد في هذه النسخة.	Logowanie przez Discord nie jest jeszcze skonfigurowane w tej wersji.
+جارٍ تسجيل الدخول	Logowanie
+نجلب إعداداتك…	Pobieranie ustawień…
+جارٍ تجهيز JesseMode	Przygotowywanie JesseMode
+نجهّز المايك والأصوات…	Przygotowywanie mikrofonu i głosów…
+برنامج آخر يمنع تسجيل الدخول. أغلقه وحاول مرة أخرى.	Inny program blokuje logowanie. Zamknij go i spróbuj ponownie.
+رفض Discord تسجيل الدخول. تأكد أن Public Client مفعّل في تطبيق Discord.	Discord odrzucił logowanie. Sprawdź, czy „Public Client” jest włączony w aplikacji Discord.
+أنت مسجّل الدخول عبر {0}. إعداداتك محفوظة على هذا الجهاز. لنقلها إلى جهاز آخر، سجّل الدخول بحساب Google.	Zalogowano przez {0}. Ustawienia są na tym komputerze. By przenieść je na inny, zaloguj się przez Google.
+نسخة احتياطية	Kopia zapasowa
+تحفظ إعداداتك وأصواتك ورياكشناتك في ملف واحد، وتسترجعها على أي جهاز. لا تحتاج إلى حساب.	Zapisuje ustawienia, głosy i reakcje w pliku, który można przywrócić na dowolnym komputerze. Bez konta.
+احفظ نسخة	Zapisz kopię
+استرجع من ملف	Przywróć z pliku
+تراجع عن آخر استرجاع	Cofnij ostatnie przywracanie
+حُفظت النسخة الاحتياطية	Kopia zapisana
+تعذّر حفظ النسخة: 	Nie można zapisać kopii: 
+استرجاع هذه النسخة؟	Przywrócić tę kopię?
+تستبدل إعدادات هذا الجهاز بما في الملف، ثم يُعاد تشغيل البرنامج.	Ustawienia tego komputera zastąpią te z pliku, a program uruchomi się ponownie.
+أوقف التسجيل وانتظر حفظ اللقطة أولًا.	Najpierw zatrzymaj nagrywanie i poczekaj na zapis klipu.
+هذا ليس ملف نسخة احتياطية صحيحًا.	To nie jest prawidłowy plik kopii.
+تعذّر الاسترجاع: 	Nie można przywrócić: 
+1. افتح صفحة مطوّري Discord وأنشئ تطبيقًا باسم JesseMode.\n2. من OAuth2 فعّل Public Client.\n3. أضف هذا العنوان في Redirects ثم احفظ:	1. Otwórz stronę dla deweloperów Discorda i utwórz aplikację JesseMode.\n2. W OAuth2 włącz Public Client.\n3. Dodaj ten adres w Redirects i zapisz:
+4. انسخ Client ID (رقم طويل) والصقه هنا. لا تضع Client Secret.	4. Skopiuj Client ID (długą liczbę) i wklej tutaj. Nie wklejaj Client Secret.
+هذا ليس Client ID صحيحًا.	Nieprawidłowy Client ID.
+افتح صفحة مطوّري Discord	Otwórz stronę deweloperów Discorda
+أهلًا 	Witaj 
+جارٍ المزامنة…	Synchronizacja…
+في حسابك نسخة أحدث من جهاز آخر.	Na koncie jest nowsza kopia z innego komputera.
+آخر مزامنة: 	Ostatnia synchronizacja: 
+استرجاع الإعدادات من حسابك؟	Przywrócić ustawienia z konta?
+«استرجع» يستبدل إعدادات هذا الجهاز بالنسخة المحفوظة في حسابك، ثم يعيد تشغيل البرنامج.\n«احتفظ بهذا الجهاز» يحفظ إعدادات هذا الجهاز في حسابك بدلًا منها.	„Przywróć” zastępuje ustawienia tego komputera kopią z konta i uruchamia JesseMode ponownie.\n„Zachowaj ten komputer” zapisuje na koncie ustawienia tego komputera.
+استرجع	Przywróć
+احتفظ بهذا الجهاز	Zachowaj ten komputer
+جارٍ الاسترجاع…	Przywracanie…
+لا توجد نسخة محفوظة في حسابك بعد.	Na koncie nie ma jeszcze kopii.
+ملف Google غير موجود	Brak pliku identyfikacyjnego Google
+انتهى وقت تسجيل الدخول. حاول مرة أخرى.	Upłynął czas logowania. Spróbuj ponownie.
+انتهت صلاحية الدخول. سجّل الخروج ثم ادخل مرة أخرى.	Sesja wygasła. Wyloguj się i zaloguj ponownie.
+لم يُكمل Google تسجيل الدخول. حاول مرة أخرى.	Google nie dokończył logowania. Spróbuj ponownie.
+يجب السماح بحفظ الإعدادات في Drive. أعد المحاولة وضع علامة على الخيار.	Trzeba zezwolić na zapis na Dysku. Spróbuj ponownie i zaznacz to pole.
+أصوات الألعاب	Dźwięki gry
+برامج المحادثة مثل Discord	Komunikatory, np. Discord
+الموسيقى والمتصفح	Muzyka i przeglądarka
+أي برامج أخرى	Pozostałe aplikacje
+السماعة	Głośnik
+برامج هذه القناة	Aplikacje w tym kanale
+لا توجد برامج هنا الآن. اضغط على برنامج من القائمة التالية لإضافته.	Brak aplikacji. Kliknij aplikację na liście poniżej, aby ją dodać.
+برامج أخرى تعمل الآن	Inne otwarte aplikacje
+اضغط على البرنامج لنقله إلى هذه القناة. يظهر هنا كل برنامج يفتح صوتًا.	Kliknij aplikację, aby przenieść ją do tego kanału. Każda aplikacja z dźwiękiem pojawi się tutaj.
+إزالة من القناة	Usuń z kanału
+أضف إلى القناة	Dodaj do kanału
+الآن في 	Teraz w 
+معدّل	Zmieniony
+من حفظك	Zapisany przez ciebie
+إعداد جاهز	Gotowy preset
+المفضلة ممتلئة (9). أزل واحدًا أولًا.	Ulubione pełne (9). Najpierw usuń jeden.
+احفظ كإعداد جديد	Zapisz jako nowy preset
+اسم الإعداد	Nazwa presetu
+تم حفظ الإعداد	Preset zapisany
+احفظ التعديلات	Zapisz zmiany
+تغيير الاسم	Zmień nazwę
+حذف الإعداد «	Usunąć preset „
+إلغاء التعديلات	Odrzuć zmiany
+إعدادات المايك الجاهزة	Presety mikrofonu
+ابحث عن إعداد	Szukaj presetów
+إزالة من المفضلة	Usuń z ulubionych
+أضف إلى المفضلة	Dodaj do ulubionych
+إعادة إلى الوضع الأصلي	Przywróć domyślne
+الإعداد الحالي	Bieżący preset
+كل الإعدادات الجاهزة	Wszystkie presety
+المفضلة	Ulubione
+المستوى	Poziom
+سجّل صوتك حتى 10 ثوانٍ، ثم اسمعه قبل التنقية وبعدها. غيّر أي إعداد واضغط «بعد» لتسمع الفرق. لا يسمعها غيرك.	Nagraj do 10 sekund i posłuchaj przed i po oczyszczeniu. Zmień ustawienie i naciśnij „Po”, by usłyszeć różnicę. Słyszysz to tylko ty.
+قبل	Przed
+بعد	Po
+اسحب أي نقطة لأعلى لتقوية ذلك الجزء من صوتك أو لأسفل لتخفيفه. عجلة الفأرة تغيّر العرض، ونقرتان ترجعان النقطة.	Przeciągnij punkt w górę, by wzmocnić tę część głosu, w dół, by osłabić. Kółko zmienia szerokość, podwójny klik zeruje.
+إلغاء الضوضاء الذكي	Usuwanie szumu AI
+ذكاء اصطناعي يعمل داخل جهازك: يترك صوت الكلام ويحذف المروحة ولوحة المفاتيح وضوضاء الغرفة. يضيف تأخيرًا 10 أجزاء من الألف من الثانية.	SI na twoim komputerze: zostawia mowę, usuwa wentylator, klawiaturę i szum pokoju. Dodaje 10 ms opóźnienia.
+القوة	Siła
+تخفيف الضوضاء	Redukcja szumu
+«الخلفية» للمروحة والمكيف، وتعمل أيضًا مع إلغاء الضوضاء الذكي لإزالة ما يبقى منهما. «الطرقات» للوحة المفاتيح.	„Tło” jest na wentylatory i klimatyzację i razem z SI usuwa resztki. „Stuki” są na klawiatury.
+الخلفية	Tło
+الطرقات	Stuki
+الطرقات متوقفة لأن إلغاء الضوضاء الذكي يعمل	„Stuki” są wyłączone, gdy działa usuwanie AI
+بوابة الصوت	Bramka szumów
+تسكت المايك تمامًا حين لا تتكلم. كل صوت أضعف من الحد لا يمر.	Wycisza mikrofon, gdy nie mówisz. Wszystko poniżej progu jest blokowane.
+حساب الحد تلقائيًا	Ustaw próg automatycznie
+الحد	Próg
+الضاغط	Kompresor
+يقرّب بين الصوت العالي والمنخفض ليبقى صوتك ثابتًا. «الحد» متى يبدأ، و«النسبة» كم يضغط، و«التعويض» يرفع الصوت بعدها.	Zbliża głośne i ciche dźwięki dla stabilnego głosu. Próg: kiedy działa. Stopień: jak mocno. Wzmocnienie: podnosi potem poziom.
+النسبة	Stopień
+التعويض	Wzmocnienie
+سجّل	Nagraj
+يسمع كلامًا الآن	Wykryto mowę
+لا يوجد كلام	Brak mowy
+مغلقة	Zamknięta
+مفتوحة	Otwarta
+يخفض الآن: 	Teraz tłumi: 
+نص رخصة RNNoise	Treść licencji RNNoise
+الموقع الرئيسي	Strona
+حمّل آخر إصدار من البرنامج، أو أرسل الرابط لأصحابك ليحمّلوه.	Pobierz najnowszą wersję lub wyślij link znajomym.
+افتح الموقع الرئيسي	Otwórz stronę
+تعديل الاسم	Edytuj nazwę
+اكتب الاسم الذي يظهر في البرنامج	Nazwa widoczna w programie
+تم تغيير الاسم	Nazwa zmieniona
+لاعب في الفريق	Gracz drużynowy
+غرفة مزعجة	Głośny pokój
+لوحة مفاتيح صاخبة	Głośna klawiatura
+تخفيف حرف السين	Łagodniejsze S
+بدون أي معالجة	Bez przetwarzania
+اضغط لفتح الأزرار السريعة. اسحب لتحريكها. الزر الأيمن يفتح البرنامج.	Klik: szybkie przyciski. Przeciągnij, by przesunąć. Prawy klik otwiera program.
+توقف التسجيل: 	Nagrywanie zatrzymane: 
+بدأ التسجيل	Nagrywanie rozpoczęte
+آخر كلمة	Ostatnie zdanie
+يبقي البرنامج آخر الثواني مما تسمعه: كلام أصحابك في الديسكورد أو في اللعبة. عندما يقول أحدهم شيئًا، اضغط الاختصار فيُحفظ هنا، وأعده متى شئت فيسمعه الجميع.	Jesse Mode trzyma ostatnie sekundy tego, co słyszysz: znajomych na Discordzie lub w grze. Gdy ktoś coś powie, naciśnij skrót, a zapisze się tutaj. Odtwarzaj kiedy chcesz, wszyscy to usłyszą.
+مستوى ما تسمعه	Poziom tego, co słyszysz
+ماذا يسمع البرنامج	Czego słucha
+المصدر	Źródło
+مدة المقطع	Długość klipu
+ث	s
+لا يسمع البرنامج صوتك أنت ولا أصواته هو. ما يسمعه يبقى في الذاكرة فقط، ولا يُحفظ في ملف إلا عندما تضغط «احفظ».	Nigdy nie słyszy twojego głosu ani własnych dźwięków. To, co słyszy, zostaje w pamięci i trafia do pliku tylko po naciśnięciu Zapisz.
+الأصوات المحفوظة	Zapisane głosy
+حذف الكل	Usuń wszystko
+حذف كل الأصوات المحفوظة؟	Usunąć wszystkie zapisane głosy?
+كل ما تسمعه	Wszystko, co słyszysz
+اختر Discord مثلًا ليُحفظ كلام أصحابك فقط بدون صوت اللعبة.	Wybierz np. Discord, by zapisać tylko znajomych bez dźwięku gry.
+آخر كلمة: احفظ آخر الثواني	Ostatnie zdanie: zapisz ostatnie sekundy
+آخر كلمة: أعد آخر صوت محفوظ	Ostatnie zdanie: odtwórz najnowsze
+لا توجد أصوات محفوظة بعد.	Brak zapisanych głosów.
+بدأ الاستماع. من الآن يمكنك حفظ آخر الثواني.	Słucha. Od teraz możesz zapisać ostatnie sekundy.
+آخر كلمة متوقف: شغّله من صفحته أولًا.	„Ostatnie zdanie” jest wyłączone: włącz je najpierw na jego stronie.
+صوت	Głos
+تعذّر حفظ الصوت: 	Nie można zapisać głosu: 
+لم يُسمع أي صوت في آخر {0} ثوانٍ.	W ostatnich {0} sekundach nic nie słyszano.
+حُفظ الصوت في آخر كلمة	Zapisano w „Ostatnim zdaniu”
+لإعادته اضغط	Aby odtworzyć, naciśnij
+أظهر الملف	Pokaż plik
+لا توجد أصوات محفوظة بعد. شغّل الاستماع، وعندما يقول أحدهم شيئًا اضغط «احفظ».	Brak zapisanych głosów. Włącz słuchanie i gdy ktoś coś powie, naciśnij Zapisz.
+إيقاف الاستماع	Przestań słuchać
+تشغيل الاستماع	Zacznij słuchać
+احفظ آخر {0} ثوانٍ	Zapisz ostatnie {0} sekund
+شغّل الاستماع ليبقى البرنامج جاهزًا لحفظ آخر الثواني.	Włącz słuchanie, by ostatnie sekundy były zawsze gotowe.
+اضغط «احفظ» بعد أن يقول أحدهم شيئًا.	Naciśnij Zapisz, gdy ktoś coś powie.
+اضغط {0} في أي وقت، حتى داخل اللعبة، ليُحفظ آخر {1} ثوانٍ.	Naciśnij {0} kiedykolwiek, także w grze, by zapisać ostatnie {1} sekund.
+متوقف الآن	Wyłączone
+ينتظر أن تفتح {0}	Czekam na otwarcie {0}
+تعذّر الاستماع: 	Nie można słuchać: 
+يستمع لما تسمعه الآن	Słucha tego, co słyszysz
+يستمع إلى {0} الآن	Słucha {0}
+يبدأ التسجيل بعد 	Nagrywanie zacznie się za 
+أُلغي التسجيل	Nagrywanie anulowane
+إلغاء العد	Anuluj odliczanie
+للإلغاء اضغط	Aby anulować, naciśnij
+تعذّر التسجيل: 	Nie można nagrać: 
+تعذّر حفظ التسجيل: 	Nie można zapisać nagrania: 
+التسجيل متوقف مؤقتًا	Nagrywanie wstrzymane
+استمر التسجيل	Nagrywanie trwa
+توقفت المقتطفات: 	Momenty zatrzymane: 
+تعذّر تشغيل المقتطفات: 	Nie można włączyć Momentów: 
+شغّل المقتطفات أولًا من صفحتها.	Najpierw włącz Momenty na ich stronie.
+لقطة سابقة تُحفظ الآن.	Poprzedni klip jeszcze się zapisuje.
+تعذّر حفظ اللقطة: 	Nie można zapisać klipu: 
+لم يُسجّل شيء بعد	Nic jeszcze nie nagrano
+تعذّر حفظ الصورة: 	Nie można zapisać zrzutu: 
+إخفاء التصويب	Ukryj celownik
+إظهار التصويب	Pokaż celownik
+إنهاء التسجيل	Zatrzymaj nagrywanie
+تسجيل الشاشة	Nagrywanie ekranu
+متابعة التسجيل	Wznów
+إيقاف مؤقت	Pauza
+تشغيل المايك	Włącz mikrofon
+إيقاف المايك	Wyłącz mikrofon
+إيقاف معدل الصوت	Wyłącz zmieniacz głosu
+تشغيل معدل الصوت	Włącz zmieniacz głosu
+لحظة…	Chwileczkę…
+ابدأ التسجيل	Rozpocznij nagrywanie
+تشغيل المقتطفات	Włącz Momenty
+جاهز للتسجيل	Gotowe do nagrywania
+يسجل الآن	Nagrywanie
+متوقفة الآن	Wyłączone
+تُحفظ اللقطة…	Zapisywanie klipu…
+الاختصار جاهز. المراقبة متوقفة.	Skrót gotowy. Czuwanie wyłączone.
+تراقب لعبك الآن	Obserwuję twoją grę
+تنتظر أن تفتح لعبة بملء الشاشة	Czekam na grę na pełnym ekranie
+تغيير	Zmień
+فتح المجلد	Otwórz folder
+اختر مكان الحفظ	Wybierz, gdzie zapisać
+مكان الحفظ	Zapisuj w
+مثل الشاشة	Jak ekran
+دقة الفيديو	Rozdzielczość
+جودة الفيديو	Jakość wideo
+منخفضة (حجم صغير)	Niska (małe pliki)
+متوسطة	Średnia
+عالية	Wysoka
+ممتازة (حجم كبير)	Najwyższa (duże pliki)
+تسجيل صوت الجهاز واللعبة	Nagrywaj dźwięk komputera i gry
+تسجيل المايك	Nagrywaj mikrofon
+إظهار مؤشر الفأرة	Pokazuj wskaźnik myszy
+تحفظ آخر الدقائق من لعبك عندما تحدث لقطة رائعة، أو عندما تضغط الاختصار.	Zapisuje ostatnie minuty gry, gdy dzieje się coś dużego lub po naciśnięciu skrótu.
+احفظ اللقطة الآن	Zapisz klip teraz
+صوّر الشاشة	Zrób zrzut ekranu
+المراقبة والمدة	Czuwanie i długość
+الحساسية	Czułość
+المدة قبل اللقطة	Czas przed momentem
+دقيقة	1 minuta
+دقيقتان	2 minuty
+5 دقائق	5 minut
+مدة أخرى	Własne
+الفيديو	Wideo
+تغيير جودة الفيديو أو المدة يبدأ حفظ الدقائق الأخيرة من جديد.	Zmiana wideo lub długości zaczyna zapisane minuty od nowa.
+صور الشاشة	Zrzuty ekranu
+جودة الصورة	Jakość obrazu
+كاملة (PNG)	Pełna (PNG)
+عالية (JPG)	Wysoka (JPG)
+صغيرة (JPG)	Mała (JPG)
+يسجل الشاشة وصوت الجهاز ومايكك في ملف MP4.	Nagrywa ekran, dźwięk komputera i mikrofon do pliku MP4.
+الفيديو والصوت	Wideo i dźwięk
+التغييرات تعمل من التسجيل التالي. المايك يُسجَّل كما يسمعه أصحابك.	Zmiany działają od następnego nagrania. Mikrofon brzmi tak, jak słyszą go znajomi.
+الأيقونة العائمة	Pływająca ikona
+حجم الأيقونة	Rozmiar ikony
+أصوات التنبيه	Dźwięki powiadomień
+تشغيل صوت عند فتح المايك وإغلاقه، وعند التسجيل واللقطات	Dźwięk przy włączaniu i wyciszaniu mikrofonu oraz przy nagraniach i klipach
+مستوى أصوات التنبيه	Głośność powiadomień
+إنشاء اختصار	Utwórz skrót
+تغيير الاختصار	Zmień skrót
+الآن	Teraz
+قبل {0} د	{0} min temu
+قبل {0} س	{0} godz. temu
+الزر الأيمن يعرضه في المجلد.	Prawy klik pokazuje w folderze.
+حماس اللعب في آخر دقيقة	Emocje z ostatniej minuty
+عند الخط المتقطع تُحفظ اللقطة	Na przerywanej linii klip się zapisuje
+احفظ اللقطات الرائعة تلقائيًا	Zapisuj ważne momenty automatycznie
+تخمّن من صوت اللعبة وصوتك وضغطات الفأرة وحركة الشاشة. قد تخطئ أحيانًا.	Zgaduje po dźwięku gry, głosie, kliknięciach i ruchu. Może się mylić.
+آخر اللقطات والصور	Ostatnie klipy i obrazy
+لا توجد لقطات بعد. شغّل المقتطفات، ثم العب أو اضغط «احفظ اللقطة الآن».	Brak klipów. Włącz Momenty i graj albo naciśnij „Zapisz klip teraz”.
+الصوت والحفظ	Dźwięk i zapis
+الملفات	Pliki
+آخر التسجيلات	Ostatnie nagrania
+لا توجد تسجيلات بعد. اضغط «ابدأ التسجيل».	Brak nagrań. Naciśnij „Rozpocznij nagrywanie”.
+زر الفأرة الأيمن يرجعه للوسط	Prawy klik przywraca
+أظهر نافذة الأغنية أعلى الشاشة عند تشغيل الموسيقى	Pokazuj okienko utworu u góry, gdy gra muzyka
+السابق	Poprzedni
+التالي	Następny
+تشغيل / إيقاف مؤقت	Odtwórz / pauza
+مستوى قناة AUX	Poziom kanału AUX
+قص الصوت	Przytnij dźwięk
+قص الصوت «	Przytnij „
+اسحب الحافتين لتحدد الجزء الذي يعمل، ثم جرّبه واحفظه. التجربة تسمعها أنت فقط.	Przeciągnij obie krawędzie, wybierz fragment, posłuchaj i zapisz. Podgląd słyszysz tylko ty.
+جارٍ تحميل الصوت…	Wczytywanie dźwięku…
+الصوت كاملًا	Cały dźwięk
+ ث	 s
+البداية 	Początek 
+النهاية 	Koniec 
+المدة 	Długość 
+الاسم الأصلي: 	Pierwotna nazwa: 
+اسحبه إلى مكانه الجديد	Przeciągnij w nowe miejsce
+حفظ الترتيب	Zapisz kolejność
+تعديل	Edytuj
+تم حفظ الترتيب	Kolejność zapisana
+اسحب أي صوت وأفلته في مكانه الجديد	Przeciągnij dźwięk i upuść w nowym miejscu
+⇅  تعديل	⇅  Edytuj
+رتّب الرياكشنات بالسحب	Układaj reakcje przeciąganiem
+جاهزة للاستخدام	Gotowe do użycia
+شكل جاهز {0}	Gotowy kształt {0}
+إضافة اختصار	Dodaj skrót
+النوع	Typ
+الوظيفة	Funkcja
+الاختصار	Skrót
+اختصاراتك	Twoje skróty
+لم تضف اختصارات بعد.	Nie masz jeszcze skrótów.
+اضغط هنا لاختيار المفاتيح	Kliknij, aby wybrać klawisze
+مستخدم الآن في: 	Już używany przez: 
+إذا حفظته، سيُنقل إلى هذه الوظيفة.	Po zapisaniu przejdzie do tej funkcji.
+اختر المفاتيح أولًا.	Najpierw wybierz klawisze.
+الإشعارات	Powiadomienia
+أظهر إشعارًا كبيرًا عند التسجيل وتصوير اللقطات والشاشة	Pokazuj duże powiadomienie o nagraniach, klipach i zrzutach
+الإشعارات تعمل	Powiadomienia włączone
+ستظهر هنا.	Pojawią się tutaj.
+إظهار الأيقونة الصغيرة وإخفاؤها	Pokaż lub ukryj małą ikonę
+إخفاء	Ukryj
+لإعادتها اضغط	Aby przywrócić, naciśnij
+لإعادتها افتح الإعدادات	Aby przywrócić, otwórz Ustawienia
+لإنهائه اضغط	Aby zakończyć, naciśnij
+للمتابعة اضغط	Aby kontynuować, naciśnij
+انتهى التسجيل وحُفظ	Nagranie zakończone i zapisane
+لقطة رائعة!	Wielki moment!
+صُوّرت اللقطة	Klip uchwycony
+تُحفظ بعد 10 ثوانٍ.	Zapisze się za 10 sekund.
+حُفظت اللقطة	Klip zapisany
+صُوّرت الشاشة	Zrzut zrobiony
+أظهر أيقونة صغيرة يسار الشاشة عندما يكون البرنامج مصغّرًا	Pokazuj małą ikonę z lewej strony ekranu przy zminimalizowanym programie
+علامة تصويب في منتصف اللعبة. تظهر فوق الشاشة ولا تلمس اللعبة.	Znacznik celowania na środku gry. Rysowany nad ekranem, nie dotyka gry.
+استرجاع الافتراضي	Resetuj
+إذا لم تظهر داخل اللعبة، اختر «نافذة بلا حدود» من إعدادات اللعبة. بعض الألعاب تمنع هذه العلامات.	Jeśli nie widać go w grze, wybierz w niej okno bez ramek. Niektóre gry nie pozwalają na takie znaczniki.
+الشكل واللون	Kształt i kolor
+علامة +	Krzyż
+نقطة	Kropka
+حرف T	Kształt T
+علامة ×	Kształt X
+دائرة	Okrąg
+الشكل	Kształt
+اللون	Kolor
+لون آخر	Inny kolor
+الوضوح	Krycie
+الحجم والأبعاد	Rozmiar
+الطول	Długość
+السماكة	Grubość
+الفراغ في الوسط	Przerwa
+الدوران	Obrót
+نقطة في الوسط	Kropka na środku
+حجم النقطة	Rozmiar kropki
+الحد الأسود	Czarny obrys
+المكان	Pozycja
+وسط نافذة اللعبة	Środek okna gry
+وسط الشاشة	Środek ekranu
+يسار / يمين	Lewo / prawo
+أعلى / أسفل	Góra / dół
+المقتطفات: احفظ اللقطة	Momenty: zapisz klip
+بدء التسجيل وإنهاؤه	Start / stop nagrywania
+إيقاف التسجيل مؤقتًا	Wstrzymaj nagrywanie
+إظهار التصويب وإخفاؤه	Pokaż / ukryj celownik
+التطبيقات	Aplikacje
+الكاميرا	Kamera
+جارٍ عرض البرامج المفتوحة…	Szukanie otwartych aplikacji…
+لا توجد برامج مفتوحة يمكن تسجيلها.	Brak otwartych aplikacji do nagrania.
+مكان الكاميرا	Położenie kamery
+أضف الكاميرا فوق التسجيل	Dodaj kamerę na wierzch
+لا توجد كاميرا متصلة لإضافتها فوق التسجيل.	Nie podłączono kamery.
+تظهر صورتك من الكاميرا في زاوية الفيديو. تختار مكانها وحجمها، ويمكنك تحريكها حتى أثناء التسجيل.	Kamera pojawia się w rogu wideo. Miejsce i rozmiar wybierasz, także w trakcie nagrywania.
+لا توجد كاميرا متصلة.	Nie podłączono kamery.
+يسجّل الكاميرا وحدها مع الصوت. لتظهر الكاميرا فوق الشاشة، اختر «الشاشة كاملة» أو «التطبيقات» وفعّل «أضف الكاميرا فوق التسجيل».	Nagrywa tylko kamerę z dźwiękiem. Aby pokazać ją na ekranie, wybierz „Cały ekran” lub „Aplikacje” i włącz „Dodaj kamerę na wierzch”.
+تعذّر تشغيل الكاميرا: 	Nie można włączyć kamery: 
+تعذّر التسجيل: لا توجد كاميرا متصلة.	Nie można nagrać: brak kamery.
+الكاميرا مستخدمة الآن بإعداد آخر.	Kamera działa z innym ustawieniem.
+تعذّر فتح الكاميرا	Nie można otworzyć kamery
+الكاميرا لا تدعم الألوان المطلوبة	Kamera nie obsługuje potrzebnych kolorów
+الكاميرا لم تعطِ صورة	Kamera nie dała obrazu
+انقطعت الكاميرا	Kamera się odłączyła
+اسحب صورة الكاميرا إلى المكان الذي تريده في الفيديو، واسحب الدائرة لتكبيرها أو تصغيرها.	Przeciągnij kamerę w wybrane miejsce wideo, a okręgiem zmień jej rozmiar.
+اسمح بتشغيل أكثر من رياكشن في نفس الوقت	Pozwól na kilka reakcji naraz
+استرجع الرياكشنات المحذوفة	Przywróć usunięte reakcje
+رجعت الرياكشنات المحذوفة	Usunięte reakcje wróciły
+الزر الأيسر: تشغيل الرياكشن الآن	Lewy klik: odtwórz teraz
+الزر الأيمن: تشغيله بعد {0} ث	Prawy klik: odtwórz za {0} s
+زر العجلة: إيقافه	Klik kółkiem: zatrzymaj
+زر النقاط: المستوى والقص والاسم	Przycisk z kropkami: głośność, przycięcie i nazwa
+تعديل: الترتيب والحذف	Edycja: kolejność i usuwanie
+أضف رياكشن، أو اسحب ملفات الصوت إلى هنا	Dodaj reakcję lub przeciągnij tu dźwięki
+مكان نافذة AUX	Położenie okna AUX
+يمين الشاشة	Po prawej stronie ekranu
+يسار الشاشة	Po lewej stronie ekranu
+جهّز مايك JesseMode من الزر في الأسفل	Skonfiguruj mikrofon JesseMode przyciskiem poniżej
+ثابت: صوتك المعدّل يذهب دائمًا إلى مايك JesseMode	Na stałe: zmieniony głos zawsze trafia do mikrofonu JesseMode
+تغيير الصورة	Zmień zdjęcie
+تم تغيير الصورة	Zdjęcie zmienione
+المايكات بالترتيب الذي تفضّله	Mikrofony w wybranej kolejności
+السماعات بالترتيب الذي تفضّله	Głośniki w wybranej kolejności
+قيد الاستخدام	W użyciu
+اسحبه لتغيير ترتيبه	Przeciągnij, by zmienić miejsce
+لا توجد أجهزة متصلة.	Brak podłączonych urządzeń.
+اضغط لإيقافها	Kliknij, aby wyłączyć
+رتّب الرياكشنات بالسحب أو احذفها	Układaj reakcje przeciąganiem lub usuwaj
+اسحب أي برنامج إلى قناة، أو اضغط عليه لاختيار القناة. يظهر البرنامج في لوحة التحكم عندما يفتح صوتًا. زر «إعداد» فوق كل قناة يفتح إعداداتها. MASTER هو صوت Windows نفسه: يتحرك مع أزرار الصوت وشريط المهام ويحركهما. والقنوات المربوطة به تتحرك معه بالمقدار نفسه: عند 0 تصير 0، وعند 100 تصير 100. زر الربط فوق كل قناة يفكها أو يربطها، والمايك مفكوك حتى تربطه.	Przeciągnij aplikację na kanał lub kliknij ją, by wybrać. Pojawia się, gdy odtwarza dźwięk. Przycisk „Skonfiguruj” nad kanałem otwiera jego ustawienia. MASTER to głośność Windows: idzie za klawiszami głośności i paskiem zadań i je przesuwa. Połączone kanały ruszają się z nim o tyle samo: przy 0 są na 0, przy 100 na 100. Przycisk łącza nad kanałem łączy go lub rozłącza; mikrofon jest rozłączony, dopóki go nie połączysz.
+مكتبة المجتمع	Biblioteka społeczności
+تحديث	Odśwież
+ابحث في المكتبة	Szukaj w bibliotece
+ابحث في المكتبة…	Szukaj w bibliotece…
+جارٍ التحميل…	Wczytywanie…
+تعذّر فتح المكتبة: 	Nie można otworzyć biblioteki: 
+تعذّر فتح المكتبة. تأكد من اتصالك بالإنترنت ثم اضغط تحديث.	Nie można otworzyć biblioteki. Sprawdź połączenie i odśwież.
+المكتبة غير مفعّلة في هذه النسخة بعد.	Biblioteka nie jest jeszcze skonfigurowana w tej wersji.
+ صوت في المكتبة	 dźwięków w bibliotece
+ نتيجة	 wyników
+المكتبة فارغة حتى الآن. كن أول من يشارك صوتًا!	Biblioteka jest pusta. Udostępnij pierwszy dźwięk!
+لا توجد أصوات بهذا الاسم.	Brak dźwięków o tej nazwie.
+استمع	Posłuchaj
+＋ أضف	＋ Dodaj
+أضفه إلى الرياكشنات	Dodaj do swoich reakcji
+تعذّر تحميل الصوت: 	Nie można pobrać dźwięku: 
+جارٍ…	Pracuję…
+أُضيف إلى الرياكشنات: 	Dodano do reakcji: 
+تعذّر الحفظ: 	Nie można zapisać: 
+هذا الملف ليس صوتًا	Ten plik to nie dźwięk
+الملف كبير جدًا	Plik jest za duży
+لا يوجد اتصال بالإنترنت	Brak internetu
+رفض الخادم الطلب	Serwer odrzucił żądanie
+هذا الصوت لم يعد موجودًا	Ten dźwięk już nie istnieje
+السرعات المعروضة تناسب شاشتك ({0} Hz): لا يمكن تسجيل صور أكثر مما تعرضه الشاشة.	To liczby klatek twojego ekranu ({0} Hz): nie nagrasz więcej, niż on pokazuje.
+تغيير المكان	Zmień miejsce
+＋ أضف صوتًا	＋ Dodaj dźwięk
+أضفت كل أصوات المكتبة إلى رياكشناتك.	Dodano już wszystkie dźwięki z biblioteki.
+اضغط لتسمعه (أنت فقط)	Kliknij, by posłuchać (tylko ty)
+أضف	Dodaj
+أصوات شاركها مستخدمو JesseMode وراجعناها قبل نشرها. اضغط على الصوت لتسمعه وحدك، و＋ لتضيفه إلى رياكشناتك.	Dźwięki udostępnione przez użytkowników JesseMode, sprawdzone przed publikacją. Kliknij, by posłuchać, ＋ dodaje do reakcji.
+لا توجد رياكشنات بعد	Brak reakcji
+اختر الأصوات التي تريدها من مكتبة المجتمع، أو أضف ملفاتك الصوتية.	Wybierz dźwięki z biblioteki społeczności lub dodaj własne pliki.
+أضف ملفاتك الصوتية لتصير رياكشنات.	Dodaj własne pliki dźwiękowe jako reakcje.
+اذهب إلى المكتبة	Przejdź do biblioteki
+تصل التحديثات من Microsoft Store، ويمكنك البحث عنها الآن.	Aktualizacje przychodzą z Microsoft Store; możesz sprawdzić teraz.
+تعذّر سؤال المتجر. افتح صفحة التنزيلات في Microsoft Store.	Nie można zapytać Store. Otwórz stronę Pobrane w Microsoft Store.
+يوجد تحديث في Microsoft Store.	W Microsoft Store jest aktualizacja.
+ينزّله Microsoft Store ويثبّته، ثم يفتح البرنامج من جديد. إعداداتك وأصواتك تبقى كما هي.	Microsoft Store pobierze ją, zainstaluje i otworzy program ponownie. Ustawienia i dźwięki zostają.
+أكمل التحديث من صفحة التنزيلات في Microsoft Store.	Dokończ aktualizację na stronie Pobrane w Microsoft Store.
+اضغط لاستخدامه الآن، أو اسحبه لتغيير ترتيبه. يبدأ البرنامج بأول جهاز متصل في القائمة.	Kliknij, by użyć teraz, lub przeciągnij w inne miejsce. Program startuje z pierwszym podłączonym urządzeniem z listy.
+نجهّز مايك JesseMode	Konfigurowanie mikrofonu JesseMode
+حتى يسمعك أصحابك في Discord والألعاب بصوتك المعدّل. سيطلب Windows موافقتك مرة واحدة، وقد ينقطع الصوت لثانية.	Aby znajomi na Discordzie i w grach słyszeli zmieniony głos. Windows poprosi raz o zgodę, dźwięk może na sekundę zniknąć.
+لم يُجهَّز مايك JesseMode	Mikrofon JesseMode nie jest skonfigurowany
+بدونه لن يسمعك أصحابك بصوتك المعدّل. يمكنك تجهيزه لاحقًا من الإعدادات.	Bez niego znajomi nie usłyszą zmienionego głosu. Możesz to zrobić później w ustawieniach.
+تخطَّ	Pomiń
+خطوة أخيرة في Discord	Ostatni krok w Discordzie
+في Discord افتح الإعدادات ← الصوت والفيديو، واختر مايكك المعتاد، ثم اجعل «Input Profile» على «Studio» حتى لا يغيّر Discord صوتك المعدّل.	W Discordzie otwórz Ustawienia → Głos i wideo, wybierz zwykły mikrofon i ustaw „Profil wejściowy” na „Studio”, by Discord nie ruszał zmienionego głosu.
+يجهّز JesseMode مايكه بنفسه عند أول تشغيل، بموافقة واحدة من Windows. لا حاجة لتثبيت أي برنامج آخر.\nيبقى مايكك المعتاد في Discord والألعاب كما هو، ويسمعون منه صوتك المعدّل ما دام JesseMode يعمل. حين تغلق JesseMode يرجع صوتك الطبيعي، وحين تزيل JesseMode يرجع مايكك كما كان.	JesseMode sam konfiguruje swój mikrofon przy pierwszym uruchomieniu, z jednym pytaniem Windows. Nic więcej nie trzeba instalować.\nZostaw zwykły mikrofon w Discordzie i grach: słyszą przez niego zmieniony głos, gdy JesseMode działa. Po zamknięciu wraca naturalny, po odinstalowaniu mikrofon jest jak dawniej.
+Pro {0}. يتجدد تلقائيًا في {1}.	Pro {0}. Odnawia się automatycznie {1}.
+Pro {0}. ينتهي في {1} ولن يتجدد.	Pro {0}. Kończy się {1} bez odnowienia.
+{0} أيام مجانًا	{0} dni za darmo
+«{0}» من مزايا Pro.	„{0}” to funkcja Pro.
+أسرع من 60 FPS	Ponad 60 FPS
+أكثر من {0} رياكشنات من المكتبة	Ponad {0} reakcji z biblioteki
+أكمل الدفع في المتصفح	Dokończ płatność w przeglądarce
+أنت على الباقة المجانية.	Masz plan darmowy.
+هذا الكود لباقة أخرى.	Ten kod jest do innego planu.
+أنت مشترك في Pro بالفعل.	Masz już Pro.
+أنت مشترك في Pro. كل المزايا مفتوحة.	Masz Pro. Wszystkie funkcje są odblokowane.
+أهلًا بك في JesseMode Pro	Witaj w JesseMode Pro
+أُلغي الاشتراك	Subskrypcja anulowana
+أُوقف التجديد التلقائي	Automatyczne odnawianie wyłączone
+إلغاء الاشتراك	Anuluj subskrypcję
+إلغاء الاشتراك؟	Anulować subskrypcję?
+إيقاف التجديد التلقائي	Wyłącz odnawianie
+احصل على Pro	Kup Pro
+اختر باقتك	Wybierz plan
+اشترك في Pro	Zdobądź JesseMode Pro
+افتح صفحة الدفع مرة أخرى	Otwórz ponownie stronę płatności
+الإلغاء مع استرداد المبلغ متاح خلال {0} أيام فقط من الدفع أو التجديد، وقد مرّت هذه المدة.	Anulowanie ze zwrotem jest możliwe tylko w ciągu {0} dni od płatności lub odnowienia, a ten termin minął.
+الاشتراك غير مجهّز بعد في هذه النسخة.	Subskrypcje nie są jeszcze skonfigurowane w tej kopii.
+الدعم	Pomoc
+انتهت مدة الإلغاء مع الاسترداد.	Termin zwrotu minął.
+بعد الدفع تُفعَّل الباقة هنا وحدها خلال ثوانٍ. لا تغلق JesseMode.	Po zapłaceniu Pro włączy się samo w kilka sekund. Zostaw JesseMode otwarte.
+تجربة مجانية {0} أيام، مرة واحدة لكل حساب. تحتاج إلى إضافة طريقة دفع، ويُخصم المبلغ تلقائيًا بعد {0} أيام إن لم تلغِ قبلها. إن لم يتم الدفع تُلغى الباقة.	Darmowy okres {0} dni, raz na konto. Dodajesz metodę płatności i płacisz po {0} dniach, jeśli wcześniej nie anulujesz. Nieudana płatność anuluje plan.
+تجربة مجانية حتى {0}، ثم يُخصم الاشتراك تلقائيًا.	Darmowo do {0}, potem subskrypcja pobiera się automatycznie.
+تراجع	Wstecz
+تعذّر الاتصال بخدمة الدفع. حاول بعد قليل.	Usługa płatności niedostępna. Spróbuj za chwilę.
+تعذّر المتابعة	Nie można kontynuować
+تنتهي التجربة المجانية الآن وترجع إلى الباقة المجانية. لم يُخصم منك أي مبلغ.	Okres próbny kończy się teraz i wracasz do planu darmowego. Nic nie pobrano.
+حسنًا	OK
+دفعة واحدة، وPro لك للأبد.	Płacisz raz i Pro jest twoje na zawsze.
+دقة أعلى من 720p	Ponad 720p
+صوت واحد	Jeden dźwięk
+مربوط بـ MASTER: اضغط لفكه	Połączony z MASTER: kliknij, by rozłączyć
+غير مربوط بـ MASTER: اضغط لربطه	Niepołączony z MASTER: kliknij, by połączyć
+عدّل أصواتك وادمجها في صوت واحد جديد.	Edytuj dźwięki i połącz je w nowy.
+الخط الذي تعدّله	Edytowana linia
+أعلى	Góra
+أسفل	Dół
+يمين	Prawo
+يسار	Lewo
+إظهار هذا الخط	Pokaż tę linię
+اجعله مثل البقية	Jak pozostałe
+أكثر من 5 رياكشنات من المكتبة	Ponad 5 reakcji z biblioteki
+صوت واحد: تحرير الصوت ودمج المقاطع	Jeden dźwięk: edycja i łączenie klipów
+نشر المقاطع وتعديلها	Publikowanie i edycja filmów
+أكثر من 4 رياكشنات في العجلة	Ponad 4 reakcje w kole
+ما سبب الإلغاء؟	Dlaczego rezygnujesz?
+تفاصيل (اختياري)	Szczegóły (opcjonalnie)
+اختر سبب الإلغاء أولًا.	Najpierw wybierz powód.
+إرسال وإلغاء الاشتراك	Wyślij i anuluj
+السعر مرتفع	Za drogo
+لا أستخدم البرنامج كثيرًا	Rzadko używam
+تنقصني ميزة أحتاجها	Brakuje potrzebnej funkcji
+واجهت أعطالًا أو مشاكل	Miałem awarie lub problemy
+وجدت برنامجًا آخر	Znalazłem inną aplikację
+سبب آخر	Inny powód
+عجلة الرياكشنات: وأنت في اللعبة اضغط {0} مع الاستمرار، حرّك الماوس على الصوت ثم أفلت.	Koło reakcji: w grze przytrzymaj {0}, najedź myszą na dźwięk i puść.
+فهمت	Rozumiem
+اختصار العجلة (من الإعدادات)	skrót koła (patrz Ustawienia)
+الأفضل أن تضبط وضع الشاشة في اللعبة على Windowed Fullscreen حتى تظهر العجلة فوق اللعبة:	Aby koło było widać nad grą, najlepiej ustaw w grze tryb „Okno na pełnym ekranie”:
+تعديل «	Edytuj „
+اختر لقطة للتعديل	Wybierz moment do edycji
+اختر تسجيلًا للتعديل	Wybierz nagranie do edycji
+احذف الجزء المحدد	Usuń zaznaczoną część
+اسحب الحافتين لتحدد جزءًا ثم احذفه. يُحفظ الفيديو المعدّل كملف جديد ويبقى الأصلي كما هو.	Przeciągnij obie krawędzie, zaznacz fragment i usuń go. Zmieniony film zapisze się jako nowy plik, oryginał zostaje.
+جارٍ حفظ الفيديو المعدّل…	Zapisywanie zmienionego filmu…
+حُفظ الفيديو المعدّل	Zmieniony film zapisany
+تعذّر حفظ الفيديو: 	Nie można zapisać filmu: 
+تعذّر فتح الفيديو: 	Nie można otworzyć filmu: 
+الفيديو أقصر من ثانية	Film jest krótszy niż sekunda
+اختر تسجيلًا للمقطع	Wybierz nagranie na klip
+اختر لقطة للمقطع	Wybierz moment na klip
+اختر لقطة واصنع منها مقطعًا طوليًا جاهزًا لتيك توك وريلز وشورتس.	Wybierz moment i zrób z niego pionowy klip na TikTok, Reels i Shorts.
+لا توجد لقطات فيديو بعد. شغّل المقتطفات، ثم العب أو اضغط «احفظ اللقطة الآن».	Brak momentów wideo. Włącz Momenty i graj albo naciśnij „Zapisz moment teraz”.
+مقطع للنشر	Klip do publikacji
+احفظ المقطع	Zapisz klip
+المقطع جاهز	Klip gotowy
+جارٍ صنع المقطع…	Tworzenie klipu…
+تعذّر صنع المقطع: 	Nie można utworzyć klipu: 
+المدة القصوى 3 دقائق	najwyżej 3 minuty
+هذا الملف قيد التسجيل الآن	Ten plik jest teraz nagrywany
+المقطع أقصر من 3 ثوانٍ	Film jest krótszy niż 3 sekundy
+أبلغ عن مشكلة	Zgłoś problem
+مشكلة؟	Problem?
+اكتب ما حدث، وما كنت تفعله وقتها:	Napisz, co się stało i co wtedy robiłeś:
+إيميلك للرد (اختياري)	Twój e-mail do odpowiedzi (opcjonalnie)
+أرفق سجل البرنامج ليساعدنا	Dołącz dziennik aplikacji, aby pomóc
+إرسال	Wyślij
+جارٍ الإرسال…	Wysyłanie…
+اكتب المشكلة أولًا.	Najpierw opisz problem.
+وصلنا عدد كبير من بلاغاتك اليوم، حاول غدًا.	Dziś dostaliśmy od ciebie dużo zgłoszeń. Spróbuj jutro.
+تعذّر الإرسال، حاول مرة أخرى.	Nie udało się wysłać. Spróbuj ponownie.
+وصل بلاغك، شكرًا	Zgłoszenie odebrane, dziękujemy
+إعلان	Ogłoszenie
+اضغط هنا لتعديل صوتك	Kliknij tutaj, by zmienić głos
+اختر صوت «العملاق»	Wybierz głos „Olbrzym”
+اضغط «اسمع نفسك» لتسمع صوتك الجديد (البس سماعة)	Kliknij „Słysz siebie”, by usłyszeć nowy głos (załóż słuchawki)
+شغّل JesseMode من هنا	Włącz JesseMode tutaj
+الآن نجعل صوتك نقيًا: افتح لوحة التحكم	Teraz oczyścimy głos: otwórz panel Sterowanie
+اضغط «إعداد» تحت المايك	Kliknij „Ustawienia” pod mikrofonem
+اضغط هنا وتكلم بضع ثوانٍ ليُسجَّل صوتك	Kliknij tutaj i mów kilka sekund, by nagrać głos
+اختر إعدادًا جاهزًا يناسبك، مثل «وضوح» أو «غرفة مزعجة»	Wybierz pasujące ustawienie, np. „Wyrazistość” lub „Głośny pokój”
+اضغط «بعد» لتسمع صوتك نقيًا، و«قبل» للمقارنة	Kliknij „Po”, by usłyszeć czysty głos, i „Przed”, by porównać
+الرياكشنات: أصوات تشغّلها لأصحابك بزر	Reakcje: dźwięki dla znajomych jednym kliknięciem
+آخر كلمة: اسمع آخر ما قاله أصحابك	Ostatnie zdanie: posłuchaj, co przed chwilą mówili znajomi
+صوت واحد: حرّر الصوت وادمج المقاطع	Jeden dźwięk: edycja i łączenie klipów
+المقتطفات: يحفظ أجمل لقطاتك تلقائيًا	Momenty: sam zapisuje najlepsze akcje
+تسجيل الشاشة: سجّل لعبك بصوتك	Nagrywanie ekranu: nagrywaj gry ze swoim głosem
+مكتبة المجتمع: أصوات من الناس	Biblioteka społeczności: dźwięki od ludzi
+الإعدادات: كل شيء آخر. اضغطها لتنهي الجولة	Ustawienia: cała reszta. Kliknij, by zakończyć
+تخطي	Pomiń
+ من 	 z 
+انتهت الجولة. استمتع!	Koniec przewodnika. Miłej zabawy!
+تحويل إلى MP3	Konwertuj na MP3
+اختر مقطع فيديو أو صوت وحوّله إلى ملف MP3	Wybierz film lub dźwięk i zamień na MP3
+اختر مقطعًا لتحويله إلى MP3	Wybierz klip do zamiany na MP3
+مقاطع الفيديو والصوت	Filmy i dźwięki
+كل الملفات	Wszystkie pliki
+احفظ ملف MP3	Zapisz MP3
+اختر اسمًا غير اسم الملف الأصلي.	Wybierz inną nazwę niż pliku źródłowego.
+جارٍ التحويل…	Konwertowanie…
+اضغط لإيقاف التحويل	Kliknij, by przerwać
+تعذّر تحويل هذا المقطع. قد لا يحتوي على صوت، أو صيغته غير مدعومة.	Nie można przekonwertować klipu. Może nie ma dźwięku lub format nie jest obsługiwany.
+تم إيقاف التحويل.	Konwersję przerwano.
+لم يتم التحويل: 	Nie przekonwertowano: 
+تم التحويل: 	Przekonwertowano: 
+مخصص	Własne
+تم تحديد الكل: {0} قطع	Zaznaczono wszystko: {0} części
+على: {0} قطع محددة	Na: {0} zaznaczonych części
+اضغط لتحدد هذا المسار	Kliknij, by wybrać tę ścieżkę
+حدد مسارًا في لوحة التحكم أولًا.	Najpierw wybierz ścieżkę w panelu.
+اسحب المقبض لتحدد طول الظهور التدريجي	Przeciągnij uchwyt, by ustawić wyciszenie na początku
+اسحب المقبض لتحدد طول الاختفاء التدريجي	Przeciągnij uchwyt, by ustawić wyciszenie na końcu
+اسحب القطعة لتحدد أين تبدأ	Przeciągnij część tam, gdzie ma się zacząć
+حدد مسارًا في لوحة التحكم لتستخدم الأدوات.	Wybierz ścieżkę w panelu, by użyć narzędzi.
+على: {0} · القطعة {1}	Na: {0} · część {1}
+على:	Na:
+{0} قطع	części: {0}
+الوقت	Czas
+يبدأ عند	Zaczyna się w
+اسحب المقبض على مسار القطعة المحددة لتحدد طول الظهور التدريجي.	Przeciągnij uchwyt na ścieżce wybranej części, by ustawić płynne wejście.
+اسحب المقبض على مسار القطعة المحددة لتحدد طول الاختفاء التدريجي.	Przeciągnij uchwyt na ścieżce wybranej części, by ustawić płynne wyjście.
+اسحب القطعة المحددة على مسارها لتحدد أين تبدأ.	Przeciągnij wybraną część po ścieżce w miejsce startu.
+اختر صوتًا أولًا: اضغط على مساره أو على قرصه.	Najpierw wybierz dźwięk: kliknij jego ścieżkę lub krążek.
+ضع المؤشر على الصوت في مساره، ثم اضغط المقص.	Ustaw znacznik na dźwięku w ścieżce i naciśnij nożyczki.
+تم القص. كل قطعة تُختار وتُعدَّل وحدها.	Przecięto. Każdą część wybierasz i edytujesz osobno.
+قُصّت القطعة. الصقها بـ Ctrl+V عند المؤشر.	Część wycięta. Wklej przy znaczniku: Ctrl+V.
+نُسخت القطعة. الصقها بـ Ctrl+V عند المؤشر.	Część skopiowana. Wklej przy znaczniku: Ctrl+V.
+انسخ قطعة أولًا (Ctrl+C).	Najpierw skopiuj część (Ctrl+C).
+أُلصقت عند المؤشر	Wklejono przy znaczniku
+لا توجد رياكشنات.	Nie ma reakcji.
+رياكشن	Reakcja
+أضف رياكشن عند المؤشر	Dodaj reakcję przy znaczniku
+اسحب المقبض على المسار	Przeciągnij uchwyt na ścieżce
+تحريك	Przesuń
+اسحب القطعة على مسارها لتحدد أين تبدأ	Przeciągnij część po ścieżce w miejsce startu
+يقص مسار الصوت المحدد عند المؤشر إلى قطعتين	Dzieli ścieżkę wybranego dźwięku przy znaczniku
+لا يوجد ما تعيده.	Nie ma czego ponowić.
+تمت الإعادة	Ponowiono
+أدوات	Narzędzia
+تشغيل من البداية	Odtwórz od początku
+اضغط لتعمل عليه الأدوات	Kliknij, by użyć na nim narzędzi
+انتظر حتى ينتهي تطبيق التعديلات.	Poczekaj na zastosowanie zmian.
+لا يوجد ما تتراجع عنه.	Nie ma czego cofnąć.
+تم التراجع	Cofnięto
+هل أنت متأكد من الخروج دون الحفظ؟	Na pewno wyjść bez zapisu?
+لم تحفظ الصوت الذي عملته في «صوت واحد». إذا خرجت الآن لن يُحفظ في ملف، ويبقى المشروع في قائمة المشاريع.	Nie zapisano dźwięku z „Jednego dźwięku”. Po wyjściu nie trafi do pliku; projekt zostaje na liście.
+عدم الحفظ	Nie zapisuj
+على	Na
+الصوت الذي تعمل عليه الأدوات	Dźwięk, na którym działają narzędzia
+مستخدَم	w użyciu
+أضف صوتًا لتستخدم الأدوات.	Dodaj dźwięk, by użyć narzędzi.
+تأثير صوت	Efekt głosowy
+الحدّة	Wysokość
+الجهير	Basy
+الحاد	Soprany
+عكس	Odwróć
+أعلى مستوى	Normalizuj
+فصل الكلام	Oddziel głos
+الأصل	Oryginał
+إعادة	Resetuj
+المشاريع	Projekty
+مشروع جديد	Nowy projekt
+الملفات الأخيرة	Ostatnie pliki
+يُحفظ عندما تضيف صوتًا	Zapisuje się po dodaniu dźwięku
+المشروع المفتوح الآن	Otwarty projekt
+{0} أصوات	dźwięki: {0}
+افتح هذا المشروع	Otwórz ten projekt
+إعادة التسمية	Zmień nazwę
+تعذّر حفظ المشروع.	Nie można zapisać projektu.
+مشروع	Projekt
+تعذّر فتح هذا المشروع.	Nie można otworzyć projektu.
+جارٍ فتح المشروع…	Otwieranie projektu…
+فُتح المشروع، لكن تعذّر فتح {0} من أصواته.	Projekt otwarty, ale nie udało się otworzyć dźwięków: {0}.
+تم فتح المشروع: 	Otwarto projekt: 
+اسم المشروع	Nazwa projektu
+حذف المشروع «	Usunąć projekt „
+»؟ يذهب إلى سلة المحذوفات.	”? Trafi do Kosza.
+تعذّر حذف المشروع.	Nie można usunąć projektu.
+تظهر هنا ملفات الصوت التي تضيفها، لتضيفها مرة أخرى بضغطة.	Dodane pliki dźwiękowe pojawiają się tu, by dodać je jednym kliknięciem.
+الملف غير موجود	Nie znaleziono pliku
+أضفه إلى المشروع	Dodaj do projektu
+إزالة من القائمة	Usuń z listy
+مشاركة مع المجتمع	Udostępnij społeczności
+يُرسَل الصوت لفريق JesseMode، وقد يُنشر في مكتبة المجتمع بعد مراجعته. لا تشارك أصواتًا فيها معلومات شخصية.	Dźwięk trafi do zespołu JesseMode i po sprawdzeniu może zostać opublikowany. Nie udostępniaj dźwięków z danymi osobowymi.
+عدّل أصواتك وادمجها في صوت واحد جديد، وافصل الكلام عن الموسيقى.	Edytuj dźwięki, miksuj w nowy i oddzielaj głos od muzyki.
+جارٍ تطبيق التعديلات…	Stosowanie zmian…
+أدوات التعديل	Narzędzia edycji
+احفظ الصوت في ملف	Zapisz dźwięk do pliku
+لا يوجد صوت لحفظه. أضف صوتًا أولًا.	Nie ma czego zapisać. Dodaj dźwięk.
+احفظ الصوت	Zapisz dźwięk
+أضف صوتًا للبدء. يظهر هنا مسار لكل صوت.	Dodaj dźwięk, by zacząć. Każdy ma tu swoją ścieżkę.
+أوقف الاستماع المنفرد	Przestań słuchać tylko tej
+استمع لهذا المسار وحده	Słuchaj tylko tej ścieżki
+تعذّر تطبيق التعديلات على هذا الصوت.	Nie można zastosować zmian do tego dźwięku.
+بدون تأثير	Bez efektu
+تأثير من تعديل الأصوات	Efekt zmieniacza głosu
+بعد الفصل، التأثير يغيّر الكلام فقط وتبقى الموسيقى كما هي.	Po rozdzieleniu efekt zmienia tylko głos; muzyka zostaje.
+السرعة	Tempo
+المعادل والمكان	Korektor i przestrzeń
+الصدى	Echo
+البداية والنهاية	Początek i koniec
+ظهور تدريجي	Płynne wejście
+اختفاء تدريجي	Płynne wyjście
+يبدأ في الدمج عند	Zaczyna się w miksie w
+عكس الصوت (من النهاية إلى البداية)	Odwróć (od tyłu)
+رفع الصوت لأعلى مستوى بدون تشويه	Najgłośniej bez zniekształceń
+إرجاع الصوت الأصلي	Wróć do oryginału
+تطبيق	Zastosuj
+تم تطبيق التعديلات	Zmiany zastosowane
+إظهار المشغل	Pokaż odtwarzacz
+جارٍ فصل الكلام عن الموسيقى…	Rozdzielanie głosu i muzyki…
+كلام + موسيقى	Głos + muzyka
+جارٍ الفصل…	Rozdzielanie…
+الكلام والموسيقى منفصلان	Głos i muzyka rozdzielone
+سجّل الدخول بحسابك أولًا، ثم حاول.	Zaloguj się i spróbuj ponownie.
+تعذّر فصل هذا الصوت. جرّب صوتًا آخر.	Nie udało się rozdzielić tego dźwięku. Spróbuj innego.
+استغرق الفصل وقتًا طويلًا. حاول مرة أخرى.	Rozdzielanie trwało zbyt długo. Spróbuj ponownie.
+تعذّر الاتصال بالخادم. تأكد من الإنترنت ثم حاول.	Nie można połączyć z serwerem. Sprawdź internet.
+تم فصل الكلام عن الموسيقى.	Głos i muzyka rozdzielone.
+الفصل متاح لمشتركي Pro فقط.	Rozdzielanie jest tylko dla Pro.
+وصلت للحد اليومي لفصل الأصوات. جرّب غدًا.	Osiągnięto dzisiejszy limit rozdzieleń. Wróć jutro.
+انتهت جلستك. سجّل الدخول من جديد ثم حاول.	Sesja się skończyła. Zaloguj się ponownie.
+الصوت كبير جدًا للفصل. قصّه أولًا.	Dźwięk jest za duży do rozdzielenia. Przytnij go.
+تعذّر تجهيز الصوت للفصل.	Nie można przygotować dźwięku.
+طلبات كثيرة في وقت قصير. انتظر دقيقة ثم حاول.	Za dużo żądań. Poczekaj minutę.
+خدمة الفصل غير متاحة الآن. حاول لاحقًا.	Rozdzielanie jest teraz niedostępne. Spróbuj później.
+ألغِ القص وارجع للصوت كاملًا	Cofnij cięcie i wróć do całego dźwięku
+إنهاء القص	Zakończ przycinanie
+قص: اسحب الحافتين لتختار الجزء الذي يبقى	Przycinanie: przeciągnij krawędzie na część, która zostaje
+كل المسارات مكتومة. لا يوجد صوت لحفظه.	Wszystkie ścieżki wyciszone. Nie ma czego zapisać.
+حفظ الصوت	Zapisz dźwięk
+المدة {0}. المسارات المكتومة لا تدخل في الملف.	Długość {0}. Wyciszone ścieżki nie trafią do pliku.
+الصيغة	Format
+الجودة	Jakość
+اختر مكان الحفظ…	Wybierz miejsce zapisu…
+16 بت (حجم أصغر)	16 bitów (mniejszy plik)
+24 بت	24 bity
+32 بت عشري (أعلى دقة)	32 bity float (największa dokładność)
+جارٍ الحفظ…	Zapisywanie…
+لا توجد صلاحية للحفظ في هذا المكان. اختر مجلدًا آخر.	Nie można tu zapisać. Wybierz inny folder.
+تعذّر إنشاء الملف بهذه الصيغة. جرّب WAV.	Nie można utworzyć pliku w tym formacie. Spróbuj WAV.
+لم يتم الحفظ: 	Nie zapisano: 
+تم الحفظ: 	Zapisano: 
+كل المسارات مكتومة.	Wszystkie ścieżki wyciszone.
+أضف صوتًا أولًا	Najpierw dodaj dźwięk
+أضف صوتًا من ملف	Dodaj dźwięk z pliku
+الكلام	Głos
+الموسيقى	Muzyka
+أعد صوت هذا المسار	Włącz tę ścieżkę
+اكتم هذا المسار	Wycisz tę ścieżkę
+تشغيل	Odtwórz
+إضافة صوت جديد	Dodaj nowy dźwięk
+قص	Przytnij
+أضف صوتًا	Dodaj dźwięk
+فصل الكلام عن الموسيقى	Oddziel głos od muzyki
+الكلام فقط	Tylko głos
+يمكنك دمج {0} أصوات كحد أقصى.	Możesz zmiksować do {0} dźwięków.
+هذه الصيغة غير مدعومة. استخدم MP3 أو WAV أو M4A أو FLAC أو OGG.	Nieobsługiwany format. Użyj MP3, WAV, M4A, FLAC lub OGG.
+هذا الملف فارغ أو تالف.	Plik jest pusty lub uszkodzony.
+الملف كبير جدًا.	Plik jest za duży.
+الملف غير موجود.	Brak pliku.
+تعذّر فتح هذا الملف. قد يكون تالفًا أو بصيغة غير مدعومة.	Nie można otworzyć pliku. Może być uszkodzony lub w nieobsługiwanym formacie.
+لم يصل تأكيد الدفع بعد. إن كنت دفعت فلا تدفع مرة أخرى: راسلنا على	Płatność nie jest jeszcze potwierdzona. Jeśli zapłacono, nie płać ponownie: napisz na
+تعيين كإشعار	Użyj jako powiadomienia
+تعيين «	Ustaw „
+» كصوت إشعار	” jako dźwięk powiadomień
+أين تريد أن تسمع هذا الرياكشن؟	Gdzie chcesz słyszeć tę reakcję?
+إشعارات البرنامج	Powiadomienia aplikacji
+كل إشعارات Windows	Wszystkie powiadomienia Windows
+تعذّر تغيير صوت إشعارات Windows: 	Nie można zmienić dźwięku powiadomień Windows: 
+صار «	„
+» صوت كل إشعارات Windows	” to teraz dźwięk wszystkich powiadomień Windows
+» صوت إشعارات البرنامج	” to teraz dźwięk powiadomień aplikacji
+رجع صوت الإشعارات كما كان	Dźwięki powiadomień są jak dawniej
+الإشعارات بأصواتها الأصلية.	Powiadomienia używają oryginalnych dźwięków.
+إشعارات البرنامج وإشعارات Windows برياكشن من اختيارك.	Powiadomienia aplikacji i Windows używają wybranej reakcji.
+إشعارات البرنامج برياكشن من اختيارك.	Powiadomienia aplikacji używają wybranej reakcji.
+إشعارات Windows برياكشن من اختيارك.	Powiadomienia Windows używają wybranej reakcji.
+صوت الإشعارات	Dźwięk powiadomień
+لتغييره: افتح قائمة ⋯ على أي رياكشن واختر «تعيين كإشعار».	Aby zmienić: otwórz menu ⋯ reakcji i wybierz „Użyj jako powiadomienia”.
+إعادة تعيين صوت الإشعارات	Przywróć dźwięki powiadomień
+التجديد التلقائي	Automatyczne odnawianie
+يتجدد ويُخصم تلقائيًا في {0}.	Odnowi się i pobierze automatycznie {0}.
+لن يتجدد. يبقى Pro حتى {0}.	Nie odnowi się. Pro działa do {0}.
+إيقاف التجديد التلقائي؟	Zatrzymać automatyczne odnawianie?
+يبقى Pro يعمل حتى {0} ثم يتوقف، ولن يُخصم منك شيء بعدها. تستطيع تشغيل التجديد مرة أخرى قبل ذلك التاريخ.	Pro działa do {0}, potem się kończy bez dalszych opłat. Przed tym terminem możesz włączyć odnawianie.
+إيقاف التجديد	Zatrzymaj odnawianie
+عاد التجديد التلقائي	Automatyczne odnawianie znów włączone
+سيتجدد Pro ويُخصم تلقائيًا في {0}.	Pro odnowi się i zostanie opłacone {0}.
+Google يحفظ إعداداتك في حسابك. Discord يُظهر اسمك وصورتك فقط.	Google zapisuje ustawienia na twoim koncie. Discord pokazuje tylko nazwę i zdjęcie.
+المتابعة عبر Microsoft	Kontynuuj z Microsoft
+الدخول عبر {0} غير مجهّز بعد في هذه النسخة.	Logowanie przez {0} nie jest jeszcze skonfigurowane w tej wersji.
+الدخول عبر Microsoft غير مجهّز بعد في هذه النسخة.	Logowanie przez Microsoft nie jest jeszcze skonfigurowane w tej wersji.
+رفض Microsoft تسجيل الدخول. حاول مرة أخرى.	Microsoft odrzucił logowanie. Spróbuj ponownie.
+افتح Microsoft Entra	Otwórz Microsoft Entra
+1. افتح Microsoft Entra ← App registrations ← New registration وسمّه JesseMode.\n2. في Supported account types اختر الحسابات الشخصية وحسابات العمل.\n3. في Redirect URI اختر Public client/native وضع هذا العنوان:	1. Otwórz Microsoft Entra › Rejestracje aplikacji › Nowa rejestracja i nazwij ją JesseMode.\n2. W typach kont wybierz konta osobiste i służbowe.\n3. W identyfikatorze URI przekierowania wybierz Klient publiczny/natywny i wpisz ten adres:
+4. انسخ Application (client) ID والصقه هنا. لا تضع Client Secret.	4. Skopiuj identyfikator aplikacji (klienta) i wklej tutaj. Nie używaj klucza tajnego.
+اختصارات هذه الصفحة	Skróty tej strony
+تغيّرها من الإعدادات ‹ الاختصارات.	Zmień je w Ustawienia › Skróty.
+Pro ينتهي: للأبد.	Koniec Pro: nigdy.
+Pro ينتهي في {0}.	Pro kończy się {0}.
+لنقلها إلى جهاز آخر، سجّل الدخول بحساب Google.	By przenieść je na inny komputer, zaloguj się przez Google.
+بطاقة أو PayPal أو Apple Pay أو Google Pay. الدفع آمن عبر Paddle، واسترداد كامل خلال {0} أيام.	Karta, PayPal, Apple Pay lub Google Pay. Bezpieczna płatność przez Paddle, pełny zwrot w ciągu {0} dni.
+راسل الدعم	Pomoc przez e-mail
+رجعت إلى الباقة المجانية. إن كان قد خُصم مبلغ فسيعود إليك كاملًا خلال أيام.	Wróciłeś do planu darmowego. Jeśli pobrano opłatę, cała kwota wróci w kilka dni.
+رجوع	Wstecz
+رقم Pro الخاص بك: 	Twój identyfikator Pro: 
+رقم Pro الخاص بك:	Twój identyfikator Pro:
+سنوي	roczny
+شهري	miesięczny
+آخر كلمة من مزايا Pro	„Ostatnie zdanie” to funkcja Pro
+عندك سؤال أو مشكلة، أو تحتاج مساعدة في اشتراك Pro؟ راسلنا وسنرد عليك.	Masz pytanie, problem lub potrzebujesz pomocy z Pro? Napisz, odpowiemy.
+فيديو ولقطات بدقة أعلى من 720p وأسرع من 60 FPS	Wideo i Momenty powyżej 720p i 60 FPS
+كل المزايا مفتوحة الآن. شكرًا لدعمك!	Wszystkie funkcje odblokowane. Dziękujemy za wsparcie!
+كل المزايا مفتوحة الآن.	Wszystkie funkcje odblokowane.
+كل سنة	rocznie
+كل شهر	miesięcznie
+لا يوجد اشتراك لإلغائه.	Nie ma subskrypcji do anulowania.
+لقد تجاوزت المدة المحددة	Przekroczono dozwolony termin
+ليس الآن	Nie teraz
+متابعة إلى الدفع	Przejdź do płatności
+محاولات كثيرة. انتظر دقيقة ثم حاول مرة أخرى.	Za dużo prób. Poczekaj minutę.
+مدى الحياة	Dożywotnio
+مرة واحدة	raz
+من مزايا Pro. افتح JesseMode للاشتراك.	Funkcja Pro. Otwórz JesseMode, by subskrybować.
+ميزة Pro	Funkcja Pro
+ميزة Pro. اضغط للاشتراك.	Funkcja Pro. Kliknij, by subskrybować.
+نجلب الأسعار…	Pobieranie cen…
+نسخ البريد	Kopiuj e-mail
+نسخ رقم Pro	Kopiuj identyfikator Pro
+نسخ	Kopiuj
+نفتح صفحة الدفع الآمنة…	Otwieranie bezpiecznej płatności…
+نُسخ البريد	E-mail skopiowany
+نُسخ رقم Pro	Identyfikator Pro skopiowany
+وفّر {0}%	Oszczędzasz {0}%
+يبقى Pro يعمل حتى نهاية المدة المدفوعة، ولن يُخصم منك شيء بعدها.	Pro działa do końca opłaconego okresu i nie będzie kolejnych opłat.
+يتجدد الاشتراك تلقائيًا حتى تلغيه من الإعدادات.	Subskrypcja odnawia się sama, dopóki nie anulujesz jej w ustawieniach.
+يمكنك إيقاف التجديد التلقائي: يبقى Pro يعمل حتى {0} ثم ترجع إلى الباقة المجانية، دون خصم جديد.	Możesz wyłączyć odnawianie: Pro działa do {0}, potem plan darmowy bez nowych opłat.
+يمكنك الإلغاء واسترداد المبلغ حتى {0}.	Anulowanie ze zwrotem możliwe do {0}.
+يمكنك الإلغاء واسترداد المبلغ كاملًا خلال {0} أيام من الدفع أو التجديد.	Możesz anulować z pełnym zwrotem w ciągu {0} dni od płatności lub odnowienia.
+ينتهي Pro الآن وترجع إلى الباقة المجانية، ويُعاد إليك المبلغ كاملًا إلى طريقة الدفع نفسها خلال أيام.	Pro kończy się teraz i wracasz do planu darmowego. Cała kwota wróci tą samą metodą płatności w kilka dni.
+استخدم الكود	Użyj kodu
+استخدمت هذا الكود من قبل.	Ten kod już wykorzystano.
+اكتب الكود الذي وصلك من JesseMode لتحصل على Pro بدون دفع.	Wpisz kod od JesseMode, by mieć Pro bez płacenia.
+الكود	Kod
+انتهى هذا الكود أو استُخدم كله.	Kod wygasł lub się wyczerpał.
+عندك كود خصم؟	Masz kod rabatowy?
+عندك كود هدية؟	Masz kod podarunkowy?
+كود هدية	Kod podarunkowy
+نتحقق من الكود…	Sprawdzanie kodu…
+هذا الكود غير صحيح. تأكد منه وحاول مرة أخرى.	Nieprawidłowy kod. Sprawdź i spróbuj ponownie.
+عجلة الرياكشنات	Koło reakcji
+عجلة الرياكشنات (اضغط مع الاستمرار)	Koło reakcji (przytrzymaj)
+شغّل عجلة الرياكشنات	Włącz koło reakcji
+عدد الرياكشنات	Reakcje w kole
+العد قبل التشغيل (ث)	Odliczanie przed odtworzeniem (s)
+فورًا	Od razu
+سرعة المؤشر	Szybkość wskaźnika
+حجم العجلة	Wielkość koła
+لا توجد رياكشنات في العجلة بعد. أضف رياكشنات من صفحة الرياكشنات.	Brak reakcji dla koła. Dodaj je na stronie Reakcje.
+اضغط الاختصار مع الاستمرار: تظهر العجلة وسط الشاشة، والماوس يحرّك المؤشر بدل السهم. أفلت الاختصار ليعمل الرياكشن الذي يشير إليه بعد العد، أو اضغط الزر الأيسر لاختياره، أو Esc للإلغاء. تأخذ العجلة أول الرياكشنات بترتيب صفحة الرياكشنات، من الأعلى مع عقارب الساعة. الدائرة السفلية × تلغي بلا تشغيل.	Przytrzymaj skrót: koło pojawi się na środku ekranu, a mysz porusza jego wskaźnikiem zamiast strzałki. Puść, by po odliczaniu odtworzyć wskazaną reakcję, kliknij lewym, by wybrać, lub naciśnij Esc, by anulować. Koło bierze pierwsze reakcje w kolejności strony, od góry zgodnie z zegarem. Kółko × na dole anuluje.
+تم تسجيل الدخول	Zalogowano
+أُلغي تسجيل الدخول	Logowanie anulowane
+سجّلت الدخول عبر {0}، ورجعناك إلى JesseMode.	Zalogowano przez {0} i wróciliśmy do JesseMode.
+لم يتغيّر شيء. ارجع إلى JesseMode وحاول مرة أخرى متى شئت.	Nic się nie zmieniło. Wróć do JesseMode i spróbuj, kiedy chcesz.
+أغلق هذه الصفحة من المتصفح، أو اضغط Ctrl+W.	Zamknij tę stronę w przeglądarce lub naciśnij Ctrl+W.
+يمكنك إغلاق هذه الصفحة الآن.	Możesz zamknąć tę stronę.
+إغلاق الصفحة	Zamknij stronę
+مغيّر صوت ومكسر ورياكشنات لـ Windows	Zmieniacz głosu, mikser i reakcje dla Windows
+تم تسجيل الدخول في المتصفح	Zalogowano w przeglądarce
+نكمل هنا…	Kończenie tutaj…
+الأنماط الجاهزة للمايك	Presety mikrofonu
+احفظ تعديلاتك على هذا النمط	Zapisz zmiany w tym presecie
+قياس حي لصوتك	Pomiar głosu na żywo
+أرقام تُقاس الآن من صوتك الحقيقي، لا تقديرات. «ضوضاء الغرفة» مستواها حين تسكت، و«حُذف منها» كم خفّضتها التنقية، و«نقاء الصوت» كم يعلو كلامك فوق الضوضاء قبل التنقية وبعدها. كلما زاد الرقم كان صوتك أوضح.	Liczby mierzone teraz na twoim prawdziwym głosie, nie szacunki. „Szum pokoju” to poziom w ciszy, „Usunięto” to ile zdjęło czyszczenie, „Wyrazistość” to o ile głos przebija szum przed i po. Więcej znaczy wyraźniej.
+المايك يقطع الصوت (Clipping): اخفض مستوى المايك في إعدادات Windows، فهذا لا يُصلَح بعد التسجيل.	Mikrofon przesterowuje: zmniejsz poziom w ustawieniach Windows. Przesteru nie da się potem naprawić.
+كل الإعدادات الجاهزة…	Wszystkie presety…
+تم حفظ التعديلات	Zmiany zapisane
+أدنى	Min
+أقصى	Maks
+الحماية من التشويش تعمل: 	Ochrona przed przesterem: 
+المايك لا يعمل الآن، فلا شيء يُقاس.	Mikrofon nie działa, nic nie jest mierzone.
+تكلّم قليلًا ثم اسكت لحظة، لنقيس الغرفة وصوتك…	Powiedz coś i zamilknij na chwilę, by zmierzyć pokój i głos…
+ضوضاء الغرفة: {0} dB   ·   حُذف منها: {1} dB	Szum pokoju: {0} dB   ·   Usunięto: {1} dB
+نقاء الصوت: {0} dB قبل التنقية ← {1} dB بعدها	Wyrazistość: {0} dB przed → {1} dB po
+متوازن	Zrównoważony
+بث إذاعي - صوت حاد	Radio: wysoki głos
+بث إذاعي - صوت غليظ	Radio: niski głos
+وضوح - صوت حاد	Wyrazistość: wysoki głos
+وضوح - صوت غليظ	Wyrazistość: niski głos
+أقل خنّة	Mniej nosowo
+يسمعه من معك	Inni to słyszą
+عند تشغيل صوت محفوظ يخرج مع المايك، فيسمعه من معك في الديسكورد أو اللعبة. أوقفه لتسمعه أنت فقط.	Zapisany głos idzie przez twój mikrofon i słychać go na Discordzie lub w grze. Wyłącz, by słyszeć go tylko ty.
+الأصوات المحفوظة تسمعها أنت فقط	Teraz tylko ty słyszysz zapisane głosy
+الأصوات المحفوظة تخرج مع المايك	Zapisane głosy idą teraz przez twój mikrofon
+تشغيل المقتطفات وإيقافها	Włącz lub wyłącz Momenty
+بدون اختصار	Brak skrótu
+المقتطفات: تشغيل وإيقاف	Momenty: włącz i wyłącz
+المقتطفات تعمل الآن	Momenty włączone
+توقفت المقتطفات	Momenty wyłączone
+المقتطفات	Momenty
+الاشتراك يحتاج حساب Google. أنت داخل الآن بحساب {0}، فادخل بحساب Google لتكمل.	Pro wymaga konta Google. Zalogowano przez {0}; zaloguj się przez Google, by kontynuować.
+سجّل الدخول بحساب Google أولًا: الاشتراك يُربط بحسابك، فيعمل على أجهزتك وتسترجعه متى شئت.	Najpierw zaloguj się przez Google: Pro jest przypisane do konta, działa na twoich komputerach i zawsze je odzyskasz.
+الدخول بحساب Google	Zaloguj przez Google
+أين الأيقونة الصغيرة؟	Gdzie jest mała ikona?
+الأيقونة الصغيرة مخفية	Mała ikona jest ukryta
+أخفيت الأيقونة الصغيرة التي تظهر يسار الشاشة. لإظهارها مرة أخرى اضغط «أظهرها الآن»، أو فعّلها من الإعدادات.	Ukryto małą ikonę z lewej strony ekranu. Naciśnij „Pokaż teraz” lub włącz ją w ustawieniach.
+أخفيت الأيقونة الصغيرة التي تظهر يسار الشاشة. لإظهارها مرة أخرى اضغط الاختصار:	Ukryto małą ikonę z lewej strony ekranu. Aby ją przywrócić, naciśnij ten skrót:
+أظهرها الآن	Pokaż teraz
+الاشتراك يحتاج حساب Google. سجّل الخروج ثم ادخل بحساب Google.	Pro wymaga konta Google. Wyloguj się i zaloguj przez Google.

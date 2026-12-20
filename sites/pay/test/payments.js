@@ -1,0 +1,75 @@
+// Payment scenarios: signed Paddle events go into the real server
+'use strict';
+const { core, data, calls, mails, ok, post, webhook, run, session } = require('./fakes.js'), cfg = require('../config.js'), { isPro } = core._test;
+const send = async (type, d) => { const r = await webhook(type, d); if (r.status !== 200) throw new Error(type + ' answered ' + r.status); };
+const iso = (days) => new Date(Date.now() + days * 86400000).toISOString();
+const txn = (id, uid, plan, total) => ({ id, customer_id: 'ctm_x', currency_code: 'USD', billed_at: iso(0), custom_data: { uid }, items: [{ price: { id: cfg.prices[plan] } }], details: { totals: { grand_total: String(total) } } });
+const sub = (id, uid, plan, status, days, extra) => Object.assign({ id, status, custom_data: { uid }, items: [{ price: { id: cfg.prices[plan] } }], current_billing_period: { ends_at: iso(days) }, updated_at: iso(0) }, extra);
+const user = (uid) => data['users/' + uid] || {};
+const pro = (uid) => isPro(user(uid), Date.now());
+const cancelled = (id) => calls.some((c) => c.method === 'POST' && c.path === '/subscriptions/' + id + '/cancel');
+
+run(async () => {
+  await send('transaction.completed', txn('t1', 'a', 'lifetime', 2499));
+  ok(pro('a') && user('a').plan === 'lifetime', 'lifetime bought: Pro');
+  await send('transaction.completed', txn('t2', 'b', 'lifetime', 0));
+  ok(pro('b') && !user('b').lastPaidAt, 'lifetime with a 100% code (total 0): Pro, nothing to refund');
+
+  await send('subscription.created', sub('sub_c', 'c', 'monthly', 'active', 30));
+  ok(pro('c') && user('c').plan === 'monthly', 'monthly subscription: Pro');
+  await send('subscription.created', sub('sub_y', 'y', 'yearly', 'active', 365));
+  ok(pro('y') && user('y').plan === 'yearly', 'yearly subscription: Pro');
+
+  await send('transaction.completed', txn('t3', 'c', 'lifetime', 2499));
+  ok(user('c').plan === 'lifetime' && cancelled('sub_c'), 'monthly then lifetime: the monthly one stops charging');
+  await send('subscription.canceled', sub('sub_c', 'c', 'monthly', 'canceled', 30));
+  ok(pro('c') && user('c').plan === 'lifetime', 'the stopped monthly does not take lifetime away');
+
+  await send('subscription.updated', sub('sub_old', 'd', 'monthly', 'past_due', 30));
+  ok(!pro('d'), 'renewal not paid: not Pro');
+  await send('subscription.created', sub('sub_new', 'd', 'yearly', 'active', 365));
+  ok(pro('d') && user('d').subId === 'sub_new' && cancelled('sub_old'), 'bought again while past due: the old one stops');
+  await send('subscription.canceled', sub('sub_old', 'd', 'monthly', 'canceled', 30));
+  ok(pro('d') && user('d').subId === 'sub_new', 'a late event of the old subscription does not lock the new one');
+
+  await send('subscription.created', sub('sub_e', 'e', 'monthly', 'active', -0.02));
+  ok(pro('e'), 'renewal due, Paddle not answered yet: still Pro');
+  user('e').periodEnd = Date.now() - 2 * 86400000;
+  ok(!pro('e'), 'two days past the end with no renewal: not Pro');
+  await send('subscription.updated', sub('sub_f', 'f', 'monthly', 'active', -0.02, { scheduled_change: { action: 'cancel' } }));
+  ok(!pro('f'), 'cancelled at period end: ends on time');
+
+  await send('adjustment.updated', { action: 'refund', status: 'approved', transaction_id: 't1' });
+  ok(!pro('a'), 'refunded: not Pro');
+
+  // cancelling with a reason: the developer is emailed under that title
+  await send('transaction.completed', txn('tr', 'g_r', 'monthly', 500)); await send('subscription.created', sub('sub_r', 'g_r', 'monthly', 'active', 30));
+  const c = await post('/cancel', { session: session('g_r'), mode: 'refund', reason: 'السعر مرتفع' });
+  const m = mails.find((x) => x.body.subject === 'طلب إلغاء اشتراك');
+  ok(c.status === 200 && !pro('g_r') && m && m.body.text.includes('السعر مرتفع'), 'cancel with a reason: cancelled, and the reason is emailed');
+
+  // the webhook door
+  ok((await webhook('transaction.completed', txn('tw', 'w', 'lifetime', 2499), { secret: 'wrong' })).status === 401 && !pro('w'), 'a webhook with a wrong signature is refused');
+  ok((await webhook('transaction.completed', txn('tw', 'w', 'lifetime', 2499), { ip: '8.8.8.8' })).status === 403 && !pro('w'), 'a webhook from another address is refused');
+  ok((await webhook('transaction.completed', txn('tw', 'w', 'lifetime', 2499), { age: 900 })).status === 401 && !pro('w'), 'an old webhook sent again is refused');
+  for (let i = 0; i < 2; i++) await webhook('transaction.completed', txn('tt', 'tw', 'yearly', 1499), { id: 'same' });
+  ok(user('tw').paidTotal === 1499, 'the same webhook twice is counted once');
+
+  // the Paddle account is shared with another program: its customers are not ours
+  const other = (d) => Object.assign(d, { items: [{ price: { id: 'pri_other' } }] });
+  await send('subscription.created', other(sub('sub_o', 'g_o', 'monthly', 'active', 30))); await send('transaction.completed', other(txn('to', 'g_o', 'lifetime', 900)));
+  ok(!data['users/g_o'], 'a payment for another product of the same seller changes nothing here');
+  await send('transaction.completed', txn('tp', 'g_p', 'lifetime', 2499)); await send('subscription.created', other(sub('sub_o2', 'g_p', 'monthly', 'canceled', 30)));
+  ok(pro('g_p') && user('g_p').plan === 'lifetime', 'and cannot take Pro away from a customer of both');
+  const late = other(sub('sub_mark', 'g_q', 'monthly', 'active', 30)); late.custom_data.app = 'jessemode'; await send('subscription.created', late);
+  ok(pro('g_q'), 'a checkout made here counts by its mark, even at a price that is no longer listed');
+
+  // the checkout: the price and the account are the server's
+  const device = 'a'.repeat(64), buy = (u, x) => post('/checkout', Object.assign({ session: session(u), plan: 'yearly', device }, x));
+  const r = await buy('g_new'), made = calls.filter((x) => x.path === '/transactions' && x.body).pop().body;
+  ok(r.status === 200 && r.body.url.startsWith('https://pay.example.com/checkout/?_ptxn=txn_') && made.items[0].price_id === 'pri_y' && made.custom_data.uid === 'g_new' && made.custom_data.app === 'jessemode', 'checkout: our page, our price, the signed-in account');
+  ok((await buy('d_1')).body.error === 'google_only', 'paying needs a Google account');
+  ok((await buy('g_p')).body.error === 'already_pro', 'a lifetime customer cannot pay again');
+  ok((await buy('g_new', { session: session('g_new') + 'x' })).status === 401 && (await buy('g_new', { plan: 'free' })).body.error === 'plan', 'a changed session or an unknown plan is refused');
+  const p = await post('/prices'); ok(p.body.prices.yearly.amount === 1499 && !JSON.stringify(p.body).includes('pro_us'), 'the public prices are those in Paddle');
+});

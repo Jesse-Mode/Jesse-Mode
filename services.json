@@ -1,0 +1,16 @@
+{
+  "about": "كل الروابط والأرقام العامة لـ Jesse Mode في مكان واحد. لا يوجد هنا أي سر: الأسرار في مجلد keys وفي Netlify فقط. بعد أي تعديل شغّل: node tools/links.js",
+  "maker": "Amaljefri",
+  "support": "jessestudioapp@gmail.com",
+  "github": "Jesse-Mode/Jesse-Mode",
+  "sites": { "home": "", "pay": "", "control": "" },
+  "firebase": { "apiKey": "", "projectId": "", "database": "(default)" },
+  "signIn": { "googleClientId": "", "discordId": "", "microsoftId": "" },
+  "paddle": {
+    "env": "sandbox",
+    "sandbox": { "clientToken": "", "monthly": "", "yearly": "", "lifetime": "" },
+    "production": { "clientToken": "", "monthly": "", "yearly": "", "lifetime": "" }
+  },
+  "shownPrices": { "monthly": "4.99", "yearly": "14.99", "lifetime": "24.99" },
+  "microsoftStore": { "name": "Amaljefri.JesseMode", "publisher": "CN=0D99FAC3-9AC7-4A62-AD4D-1690003F5D28", "publisherName": "Amaljefri" }
+}

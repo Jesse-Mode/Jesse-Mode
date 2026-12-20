@@ -1,0 +1,12 @@
+{
+  "name": "jesse-mode-pay",
+  "version": "1.0.0",
+  "description": "Jesse Mode: the payment site and the server behind it (a Netlify function)",
+  "private": true,
+  "main": "core.js",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node test/run.js" },
+  "dependencies": {
+    "firebase-admin": "^12.7.0"
+  }
+}

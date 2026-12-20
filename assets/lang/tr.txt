@@ -1,0 +1,1173 @@
+لوحة التحكم	Kontrol
+تعديل الأصوات	Ses Değiştirici
+الأصوات	Sesler
+الرياكشنات	Tepkiler
+الإعدادات	Ayarlar
+الاختصارات	Kısayollar
+الحساب	Hesap
+عام	Genel
+الصوت	Ses
+＋ أضف رياكشن	＋ Tepki ekle
+تصغير	Küçült
+تكبير	Büyüt
+إغلاق	Kapat
+نقرتان للرجوع إلى الوسط	Ortalamak için çift tıkla
+نقرتان للرجوع إلى 100%	%100 için çift tıkla
+الجهاز	aygıt
+المايك الذي تتكلم فيه	Konuştuğun mikrofon
+كتم الصوت	Sessize al
+برامج بلا قناة	Kanalı olmayan uygulamalar
+برامج تستخدم المايك	Mikrofonu kullanan uygulamalar
+البرامج	Uygulamalar
+الافتراضي	Varsayılan
+تعذّر نقل أحد البرامج إلى هذه السماعة. غيّرها من إعدادات Windows.	Bir uygulama bu aygıta taşınamadı. Windows ayarlarından değiştir.
+بلا قناة	Kanal yok
+الكل	Tümü
+بشري	İnsanlar
+مخلوقات	Yaratıklar
+أجهزة	Cihazlar
+أماكن	Mekânlar
+مؤثرات	Efektler
+أصواتي	Seslerim
+صوتي	Benim sesim
+صوت عميق	Kalın ses
+الراوي	Anlatıcı
+صوت نسائي	Kadın sesi
+صوت رجالي	Erkek sesi
+طفل	Çocuk
+عجوز	Yaşlı adam
+العملاق	Dev
+السنجاب	Sincap
+الشيطان	Şeytan
+الوحش	Canavar
+فضائي	Uzaylı
+شبح	Hayalet
+زومبي	Zombi
+روبوت	Robot
+جهاز لاسلكي	Telsiz
+هاتف قديم	Eski telefon
+مكبر صوت	Megafon
+ألعاب 8-بت	8 bit oyun
+قاعة ضخمة	Dev salon
+كهف	Mağara
+ملعب	Stadyum
+تحت الماء	Su altında
+حمّام	Banyo
+همس	Fısıltı
+جوقة	Koro
+دوخة	Sersem
+مجهول الهوية	Anonim
+ستوديو	Stüdyo
+غضب	Öfke
+الأساسي	Temel
+حدّة الصوت	Perde
+حجم الحنجرة	Boğaz boyutu
+النمط	Mod
+مستوى الصوت	Ses düzeyi
+المعادل	Ekolayzer
+الجهير (Bass)	Bas
+الوسط (Mid)	Orta
+الحاد (Treble)	Tiz
+قطع المنخفض	Alt kesme
+قطع المرتفع	Üst kesme
+تشويه	Bozulma
+صوت رقمي	Dijital
+تردد معدني	Metalik frekans
+قوة المعدني	Metalik güç
+حركة	Hareket
+سرعة الاهتزاز	Vibrato hızı
+قوة الاهتزاز	Vibrato gücü
+سرعة الرجفة	Tremolo hızı
+قوة الرجفة	Tremolo gücü
+مكان	Alan
+زمن الصدى	Yankı süresi
+تكرار الصدى	Yankı tekrarı
+قوة الصدى	Yankı gücü
+اتساع المكان	Oda boyutu
+تشويش راديو	Radyo cızırtısı
+عادي	Normal
+متوقف	Kapalı
+جرّب صوتك	Sesini dene
+تكلّم الآن… 	Şimdi konuş… 
+هكذا يسمعك أصحابك	Sesin böyle duyuluyor
+قوة التغيير	Yoğunluk
+ابحث عن صوت	Ses ara
+ابحث عن صوت…	Ses ara…
+حرّك الأشرطة وسيتغير صوتك فورًا	Kaydırıcıları oynat, sesin anında değişsin
+احفظ كصوت جديد	Yeni ses olarak kaydet
+اسم الصوت	Ses adı
+ (خاص بي)	 (benim)
+استرجاع	Sıfırla
+تم حفظ الصوت في «أصواتي»	Seslerim'e kaydedildi
+لا توجد أصوات خاصة بك بعد. عدّل أي صوت ثم اضغط «احفظ كصوت جديد».	Henüz kendi sesin yok. Bir sesi düzenleyip “Yeni ses olarak kaydet”e bas.
+لا توجد نتائج.	Sonuç yok.
+تكلّم وشاهد صوتك يتحرك هنا	Konuş ve sesinin burada hareket ettiğini gör
+اختر صوتًا من القائمة ليتغير صوتك	Listeden bir ses seç
+المايك	Mikrofon
+المخرج	Çıkış
+اسمع نفسي	Kendimi duy
+كتم المايك	Mikrofonu kapat
+إلغاء الكتم	Sesi aç
+أوقف الرياكشنات	Tepkileri durdur
+المايك مكتوم	Mikrofon sessizde
+المايك مكتوم. ألغِ الكتم أولًا.	Mikrofon sessizde. Önce aç.
+تغيير الصوت يعمل	Ses değiştirici açık
+تغيير الصوت متوقف	Ses değiştirici kapalı
+تبديل بين الصوت العادي والمعدّل	Doğal ve değiştirilmiş ses arasında geç
+يسمعها الآخرون	Başkaları duyar
+أسمعها أنا	Ben duyarım
+مستوى الرياكشنات	Tepki sesi düzeyi
+إضافة رياكشن	Tepki ekle
+تعديل الرياكشن	Tepkiyi düzenle
+ملف الصوت	Ses dosyası
+اختر ملف صوت (MP3، WAV، M4A، FLAC، WMA…)	Bir ses dosyası seç (MP3, WAV, M4A, FLAC, WMA…)
+اختر ملف صوت	Ses dosyası seç
+ملفات صوتية	Ses dosyaları
+الاسم	Ad
+الصورة (اختيارية)	Resim (isteğe bağlı)
+اختر صورة	Resim seç
+بدون صورة	Resim yok
+صور	Resimler
+تعذّر فتح هذه الصورة. جرّب PNG أو JPG.	Resim açılamadı. PNG veya JPG dene.
+اختر ملف الصوت أولًا.	Önce ses dosyasını seç.
+اكتب اسم الرياكشن.	Tepkiye bir ad ver.
+تم الحفظ	Kaydedildi
+تمت إضافة الرياكشن	Tepki eklendi
+جارٍ إضافة الأصوات…	Ekleniyor…
+تمت إضافة 	Eklendi: 
+ صوت	 ses
+تعذّر قراءة: 	Okunamadı: 
+، 	, 
+تعديل الاسم والصورة	Adı ve resmi düzenle
+خيارات 	Seçenekler: 
+إيقاف	Durdur
+حذف	Sil
+حذف الصوت «	“
+»؟	” silinsin mi?
+» من رياكشناتك؟	” tepkilerinden silinsin mi?
+مستوى «	Ses düzeyi: “
+»	”
+تم	Tamam
+تجربة	Dene
+ملف الصوت غير موجود	Ses dosyası kayıp
+الملف لا يحتوي على صوت	Dosyada ses yok
+تعذّر قراءة الملف الصوتي (صيغة غير مدعومة أو ملف تالف)	Ses dosyası okunamadı (desteklenmiyor veya bozuk)
+إزالة الاختصار	Kısayolu kaldır
+التحكم	Denetimler
+مستخدم في برنامج آخر	Başka program kullanıyor
+اختصار: 	Kısayol: 
+اضغط المفاتيح الآن…	Tuşlara şimdi bas…
+مثال: Ctrl + Alt + 1 أو F9 أو مفاتيح الأرقام الجانبية. مفتاح Esc للإلغاء.	Örnek: Ctrl + Alt + 1, F9 veya sayı tuşları. Esc iptal eder.
+هذا الاختصار محجوز لبرنامج آخر، اختر غيره	Bu kısayolu başka bir program kullanıyor. Başkasını seç.
+نُقل الاختصار من استخدامه السابق	Kısayol eski kullanımından taşındı
+تم حفظ الاختصار: ‎	Kısayol kaydedildi: 
+أضف Ctrl أو Alt حتى لا يتعطل هذا المفتاح أثناء الكتابة	Tuş yazı yazmaya devam etsin diye Ctrl veya Alt ekle
+تبديل: صوت عادي / معدّل	Geçiş: doğal / değiştirilmiş ses
+الصوت التالي	Sonraki ses
+الصوت السابق	Önceki ses
+إيقاف كل الرياكشنات	Tüm tepkileri durdur
+تعمل الاختصارات حتى داخل الألعاب وعندما يكون البرنامج مصغّرًا.	Kısayollar oyunlarda ve JesseMode küçültülmüşken çalışır.
+بعض الاختصارات يستخدمها برنامج آخر. راجع الاختصارات في الإعدادات.	Bazı kısayolları başka program kullanıyor. Ayarlar'da Kısayollar'a bak.
+اللغة	Dil
+المظهر	Görünüm
+فاتح	Açık
+داكن	Koyu
+حسب Windows	Windows ile aynı
+الشاشة كاملة	Tüm ekran
+تعذّر التسجيل: التطبيق الذي اخترته ليس مفتوحًا. افتحه أو اختر غيره.	Kayıt yapılamadı: seçilen uygulama açık değil. Aç veya başkasını seç.
+أُغلق التطبيق الذي تسجله، فانتهى التسجيل.	Kaydettiğin uygulama kapandı, kayıt bitti.
+تحديد	Seç
+اختر ملفات لحذفها	Silinecek dosyaları seç
+تحديد الكل	Tümünü seç
+إلغاء تحديد الكل	Seçimi temizle
+حذف ({0})	Sil ({0})
+حذف هذا الملف؟	Bu dosya silinsin mi?
+حذف {0} ملفات؟	{0} dosya silinsin mi?
+تُنقل إلى سلة المحذوفات، ويمكنك استرجاعها منها.	Geri Dönüşüm Kutusu'na gider, oradan geri alabilirsin.
+التسجيل الحالي لا يُحذف قبل أن ينتهي.	Süren kayıt ancak bitince silinebilir.
+تعذّر حذف بعض الملفات: 	Bazı dosyalar silinemedi: 
+نُقل الملف إلى سلة المحذوفات	Dosya Geri Dönüşüm Kutusu'na taşındı
+نُقلت {0} ملفات إلى سلة المحذوفات	{0} dosya Geri Dönüşüm Kutusu'na taşındı
+اضغط للتحديد.	Seçmek için tıkla.
+إعداد	Kur
+إعداد المايك	Mikrofon kurulumu
+الرجوع إلى لوحة التحكم	Kontrol'e dön
+شرح	Yardım
+الضوضاء البيضاء	Beyaz gürültü
+مستوى الضوضاء البيضاء	Beyaz gürültü düzeyi
+إيقاف الضوضاء البيضاء	Beyaz gürültüyü kapat
+تشغيل الضوضاء البيضاء	Beyaz gürültüyü aç
+الضوضاء البيضاء: تشغيل وإيقاف	Beyaz gürültü aç/kapat
+مايك JesseMode لأصحابك	Arkadaşların için JesseMode mikrofonu
+معلومة	Bilgi
+يوازن بين صوت الألعاب وصوت المحادثة: حرّكه نحو Game ليعلو صوت اللعبة، أو نحو Chat ليعلو صوت أصحابك.	Oyun ve sohbeti dengeler: Oyun'a doğru oyun sesi artar, Sohbet'e doğru arkadaşların daha iyi duyulur.
+بعض أجهزة اللابتوب تقطع الكلام وتكتم الصوت بمعالجتها الخاصة. شغّل معه إلغاء الضوضاء بالذكاء الاصطناعي. إلغاء الضوضاء والمعادل في صفحة لوحة التحكم: زر «إعداد» فوق المايك.	Bazı dizüstüler kendi işlemleriyle sözcükleri keser ve sesi boğar. Yapay zekâ gürültü giderme ile kullan. Gürültü giderme ve ekolayzer Kontrol'de: mikrofonun üstündeki “Kur” düğmesi.
+صوت النقر	Tıklama sesi
+تشغيل صوت عند الضغط على الأزرار	Düğmelere basınca ses çal
+مستوى صوت النقر	Tıklama ses düzeyi
+التشغيل	Başlangıç
+عند الإغلاق يبقى البرنامج يعمل بجانب الساعة	Pencereyi kapatınca saatin yanında çalışmaya devam et
+رسم الواجهة بكرت الشاشة: حركة أنعم، وذاكرة أكثر	Pencereyi ekran kartıyla çiz: daha akıcı, daha çok bellek
+يتغيّر بعد إعادة تشغيل JesseMode	JesseMode yeniden başlayınca geçerli olur
+تأخير الزر الأيمن	Sağ tık gecikmesi
+ماذا تريد أن تسجّل؟	Neyi kaydetmek istiyorsun?
+لون مخصص	Özel renk
+أفتح / أغمق	Daha açık / daha koyu
+الحالي	Şimdi
+الأصلي	Önce
+ارجع إلى اللون الأصلي	Önceki renge dön
+{0} ث	{0} sn
+اضغط الرياكشن بالزر الأيسر ليعمل الآن، وبالزر الأيمن ليعمل بعد هذه الثواني.	Sol tık hemen çalar, sağ tık bu saniyeler sonra çalar.
+اضغط على الصوت لتشغيله الآن، أو بالزر الأيمن ليعمل بعد ثوانٍ، وبزر العجلة لإيقافه. اضغط ⋯ لتعديل الصوت أو قصّه. ويمكنك سحب ملفاتك إلى هنا.	Çalmak için sese tıkla, birkaç saniye sonra çalmak için sağ tıkla, durdurmak için orta tıkla. ⋯ ile düzenle veya kırp. Dosyalarını buraya da sürükleyebilirsin.
+تشغيل JesseMode مع بدء Windows	JesseMode'yu Windows ile başlat
+كل تغيير يُحفظ تلقائيًا ويبقى بعد إغلاق الجهاز.	Her değişiklik kendiliğinden kaydedilir ve yeniden başlatınca kalır.
+لا يتصل بالإنترنت إلا للبحث عن تحديثات، ولحفظ إعداداتك إذا سجّلت الدخول، ولمكتبة المجتمع واشتراك Pro، ولإعلانات JesseMode وبلاغات المشاكل التي ترسلها. الأيقونات: Fluent Emoji من Microsoft (رخصة MIT). إلغاء الضوضاء: RNNoise من Mozilla وXiph.Org (رخصة BSD).	İnternete yalnızca güncelleme aramak, giriş yaparsan ayarları kaydetmek, topluluk kütüphanesi ve Pro, JesseMode duyuruları ve gönderdiğin sorun bildirimleri için bağlanır. Simgeler: Microsoft Fluent Emoji (MIT lisansı). Gürültü giderme: Mozilla ve Xiph.Org'dan RNNoise (BSD lisansı).
+التحديثات	Güncellemeler
+التشغيل مع Windows: من إعدادات بدء التشغيل في Windows	Windows ile başlama: Windows başlangıç ayarlarında
+يبحث JesseMode عن تحديث عند كل تشغيل، ويسألك قبل أن يثبّته.	JesseMode her açılışta güncelleme arar ve kurmadan önce sorar.
+ابحث عن تحديث الآن	Güncellemeleri şimdi ara
+نبحث عن تحديث…	Güncelleme aranıyor…
+تعذّر الوصول إلى خادم التحديثات. تأكد من الإنترنت.	Güncelleme sunucusuna ulaşılamadı. Bağlantını kontrol et.
+لديك أحدث إصدار	En yeni sürümdesin
+يوجد إصدار جديد:	Yeni bir sürüm var:
+يوجد تحديث جديد. افتح البرنامج لتثبيته.	Güncelleme var. Kurmak için JesseMode'yu aç.
+يوجد تحديث جديد	Bir güncelleme hazır
+الإصدار	Sürüm
+جاهز، وأنت تستخدم	hazır, sen şunu kullanıyorsun:
+هل تريد تثبيته الآن؟ إعداداتك وأصواتك تبقى كما هي.	Şimdi kurulsun mu? Ayarların ve seslerin aynen kalır.
+ثبّت التحديث	Güncellemeyi kur
+لاحقًا	Sonra
+جارٍ تنزيل التحديث	Güncelleme indiriliyor
+تعذّر التحديث	Güncellenemedi
+تعذّر تنزيل التحديث. تأكد من الإنترنت وحاول مرة أخرى.	Güncelleme indirilemedi. Bağlantını kontrol edip tekrar dene.
+حاول مرة أخرى	Tekrar dene
+تعذّر تشغيل المثبّت.	Kurulum programı başlatılamadı.
+وصل ملف التحديث ناقصًا. حاول مرة أخرى.	Güncelleme dosyası eksik geldi. Tekrar dene.
+ملف التحديث لا يطابق ما نشره JesseMode، فلم يُثبَّت.	Dosya JesseMode'nun yayımladığıyla eşleşmiyor, kurulmadı.
+توقيع التحديث غير صحيح، فلم يُثبَّت.	Güncellemenin imzası geçersiz, kurulmadı.
+قوة المايك	Mikrofon gücü
+رفع الصوت الضعيف تلقائيًا	Kısık sesi otomatik yükselt
+الصوت الخام من المايك (تجاوز معالجة Windows)	Ham mikrofon sesi (Windows işlemesi olmadan)
+بعض أجهزة اللابتوب تقطع الكلام وتكتم الصوت بمعالجتها الخاصة. شغّل معه إلغاء الضوضاء بالذكاء الاصطناعي.	Bazı dizüstüler kendi işlemleriyle sözcükleri keser ve sesi boğar. Yapay zekâ gürültü giderme ile kullan.
+المخرج (يذهب إليه صوتك المعدّل)	Çıkış (değiştirilmiş sesin gittiği yer)
+جهّز مايك JesseMode	JesseMode mikrofonunu kur
+السماعات (تسمع منها نفسك والرياكشنات)	Kulaklık (kendini ve tepkileri burada duyarsın)
+مستوى السماعات	Kulaklık ses düzeyi
+مايك JesseMode يحتاج الصوت الخام دائمًا، وإلا سمع JesseMode صوته المعدّل يرجع إليه.	JesseMode mikrofonu her zaman ham sese ihtiyaç duyar; yoksa JesseMode kendi değiştirilmiş sesini duyar.
+إزالة مايك JesseMode	JesseMode mikrofonunu kaldır
+مايك JesseMode	JesseMode mikrofonu
+غير مجهّز بعد: لن يسمعك أصحابك بصوتك المعدّل.	Henüz kurulmadı: arkadaşların değiştirilmiş sesini duymaz.
+تستخدم الآن VB-CABLE. جهّز مايك JesseMode لتستغني عنه.	Şu an VB-CABLE kullanıyorsun. Ona gerek kalmaması için JesseMode mikrofonunu kur.
+تعذّر فصل صوتك الحقيقي عن صوت JesseMode في هذا المايك، لذلك أوقفناه حتى لا يتكرر صوتك.	Bu mikrofonda gerçek sesin JesseMode'nunkinden ayırt edilemedi, sesin tekrarlanmasın diye duraklatıldı.
+يعمل: Discord والألعاب تسمع صوتك المعدّل من مايكك.	Çalışıyor: Discord ve oyunlar değiştirilmiş sesini mikrofonundan duyar.
+المايك الذي اخترته جديد: أزل مايك JesseMode ثم جهّزه مرة أخرى ليشمله.	Seçilen mikrofon yeni: JesseMode mikrofonunu kaldırıp yeniden kur.
+جاهز: اختر مايكك المعتاد في Discord أو اللعبة.	Hazır: Discord'da veya oyunda her zamanki mikrofonunu seç.
+مايك JesseMode جاهز. اختر مايكك المعتاد في Discord أو اللعبة، وسيسمعون صوتك المعدّل.	JesseMode mikrofonu hazır. Discord'da veya oyunda her zamanki mikrofonunu seç, değiştirilmiş sesini duyarlar.
+تعذّر تجهيز مايك JesseMode: 	JesseMode mikrofonu kurulamadı: 
+إزالة مايك JesseMode؟	JesseMode mikrofonu kaldırılsın mı?
+سيرجع مايكك كما كان تمامًا، ولن يسمع أصحابك صوتك المعدّل حتى تجهّزه مرة أخرى. سيطلب Windows موافقتك.	Mikrofonun eski hâline döner; yeniden kurana kadar arkadaşların değiştirilmiş sesini duymaz. Windows onay ister.
+إزالة	Kaldır
+أزلنا مايك JesseMode ورجع مايكك كما كان.	JesseMode mikrofonu kaldırıldı, mikrofonun eskisi gibi.
+تعذّرت الإزالة: 	Kaldırılamadı: 
+المايك يعمل	Mikrofon çalışıyor
+المخرج يعمل	Çıkış çalışıyor
+السماعات تعمل	Kulaklık çalışıyor
+لم تختر مخرجًا بعد، لذلك لن يسمعك الآخرون بصوتك المعدّل	Çıkış seçmedin, başkaları değiştirilmiş sesini duymaz
+تنبيه: المايك والمخرج كلاهما وهمي، وقد يحدث صفير. اختر مايكك الحقيقي.	Dikkat: mikrofon ve çıkış sanal, ıslık yapabilir. Gerçek mikrofonunu seç.
+بدون مخرج	Çıkış yok
+المايك الافتراضي في Windows	Windows varsayılan mikrofonu
+السماعات الافتراضية في Windows	Windows varsayılan hoparlörü
+جهاز مفصول	Bağlantısı kesik aygıt
+تعذّر تغيير التشغيل التلقائي: 	Başlangıç ayarı değiştirilemedi: 
+تعذّر حفظ الإعدادات: 	Ayarlar kaydedilemedi: 
+لم أسمع صوتًا. تأكد من المايك المختار في الإعدادات.	Hiçbir şey duymadım. Ayarlar'da seçili mikrofonu kontrol et.
+حفظ	Kaydet
+إلغاء	İptal
+ابدأ	Başla
+أهلًا بك في JesseMode	JesseMode'ya hoş geldin
+اختر أجهزتك للبدء. يمكنك تغييرها لاحقًا من الإعدادات.	Aygıtlarını seç. Sonra Ayarlar'dan değiştirebilirsin.
+المخرج (لمن يسمعونك)	Çıkış (seni dinleyenler için)
+سماعاتك	Kulaklığın
+هل تلبس سماعة رأس؟	Kulaklık takıyor musun?
+ألبس سماعة رأس	Kulaklık takıyorum
+الصوت يخرج الآن من سماعات خارجية. إذا شغّلت «اسمع نفسي» فسيلتقطه المايك مرة أخرى، ويظهر صدى مشوّش بعد كل كلمة.\n\nلتسمع صوتك بلا صدى، البس سماعة رأس أو استخدم زر «جرّب صوتك».	Ses hoparlörden geliyor. “Kendimi duy” açıkken mikrofon onu tekrar alır ve her sözden sonra yankı olur.\n\nYankısız duymak için kulaklık tak veya “Sesini dene”yi kullan.
+«اسمع نفسي» يحتاج سماعة رأس. افتح البرنامج لتفعيله.	“Kendimi duy” kulaklık ister. Açmak için JesseMode'yu aç.
+أوقفت «اسمع نفسي» حتى لا يحدث صدى مع السماعات الخارجية.	Hoparlör yankısını önlemek için “Kendimi duy” kapatıldı.
+أوقفت «اسمع نفسي» لأن الصوت صار يخرج من سماعات خارجية.	Ses artık hoparlörden geldiği için “Kendimi duy” kapatıldı.
+أوقفت «اسمع نفسي» لأن صوت السماعات يرجع إلى المايك ويسبب صدى.	Hoparlör yankı yaptığı için “Kendimi duy” kapatıldı.
+فتح JesseMode	JesseMode'yu aç
+تبديل الصوت	Sesi değiştir
+خروج	Çık
+Windows يمنع الوصول للمايك. فعّله من: الإعدادات ← الخصوصية ← الميكروفون	Windows mikrofonu engelliyor. Ayarlar > Gizlilik > Mikrofon'dan izin ver
+الجهاز غير موجود أو مفصول	Aygıt yok veya çıkarılmış
+الجهاز مستخدم حصريًا من برنامج آخر	Bu aygıtı başka bir program tek başına kullanıyor
+تم فصل الجهاز	Aygıt çıkarıldı
+صيغة الجهاز غير مدعومة	Aygıt biçimi desteklenmiyor
+خدمة الصوت في Windows متوقفة	Windows ses hizmeti durmuş
+خطأ في جهاز الصوت (0x	Ses aygıtı hatası (0x
+خطأ صوتي: 	Ses hatası: 
+تسجيل الدخول	Giriş yap
+حساب Google	Google hesabı
+تسجيل الدخول بحساب Google	Google ile giriş yap
+تسجيل الخروج	Çıkış yap
+أكمل تسجيل الدخول في المتصفح ثم ارجع إلى هنا.	Tarayıcıda girişi bitirip buraya dön.
+أنت مسجّل الدخول على هذا الجهاز، ولن تحتاج إلى الدخول مرة أخرى. تُحفظ إعداداتك ورياكشناتك في حسابك تلقائيًا.	Bu bilgisayarda giriş yaptın, tekrarlaman gerekmez. Ayarların ve tepkilerin hesabına kendiliğinden kaydedilir.
+سجّل الدخول مرة واحدة فقط، وتُحفظ إعداداتك وأصواتك ورياكشناتك في حسابك لتسترجعها على أي جهاز. البرنامج يعمل كاملًا بدون تسجيل أيضًا.	Bir kez giriş yap. Ayarların, seslerin ve tepkilerin hesabına kaydedilir, her bilgisayarda geri yüklenir. Girişsiz de her şey çalışır.
+خطوة لمرة واحدة لصاحب البرنامج	Program sahibi için tek seferlik adım
+يطلب Google أن يكون لكل برنامج ملف تعريف خاص به:\n1. افتح Google Cloud Console وأنشئ مشروعًا باسم JesseMode.\n2. من APIs & Services ← Library فعّل Google Drive API.\n3. من OAuth consent screen اختر External، وأكمل الاسم والبريد، ثم اضغط Publish app حتى لا ينتهي الدخول كل 7 أيام.\n4. من Credentials اختر Create credentials ← OAuth client ID ← Desktop app.\n5. اضغط Download JSON، ثم اختر الملف من الزر بالأسفل.	Google her programdan kendi kimlik dosyasını ister:\n1. Google Cloud Console'u aç ve JesseMode adlı bir proje oluştur.\n2. API'ler ve Hizmetler > Kitaplık'tan Google Drive API'yi etkinleştir.\n3. OAuth izin ekranında Harici'yi seç, ad ve e-posta gir ve giriş 7 günde bir sona ermesin diye Uygulamayı yayınla'ya bas.\n4. Kimlik Bilgileri'nde Kimlik bilgisi oluştur > OAuth istemci kimliği > Masaüstü uygulaması'nı seç.\n5. JSON'u indir'e basıp dosyayı aşağıdaki düğmeyle seç.
+افتح Google Cloud	Google Cloud'u aç
+اختر ملف JSON	JSON dosyası seç
+هذا ليس ملف OAuth من نوع Desktop app.	Bu bir masaüstü uygulaması OAuth dosyası değil.
+تعذّر فتح المتصفح	Tarayıcı açılamadı
+تعذّر الاتصال. تأكد من الإنترنت.	Bağlanılamadı. İnternetini kontrol et.
+سجّل الدخول للبدء	Başlamak için giriş yap
+المتابعة عبر Google	Google ile devam et
+المتابعة عبر Discord	Discord ile devam et
+Google يحفظ إعداداتك في حسابك. Microsoft وDiscord يُظهران اسمك وصورتك فقط.	Google ayarlarını hesabına kaydeder. Microsoft ve Discord yalnızca adını ve fotoğrafını gösterir.
+المتابعة بدون حساب	Hesapsız devam et
+الدخول عبر Discord غير مجهّز بعد في هذه النسخة.	Bu sürümde Discord girişi henüz kurulu değil.
+جارٍ تسجيل الدخول	Giriş yapılıyor
+نجلب إعداداتك…	Ayarların alınıyor…
+جارٍ تجهيز JesseMode	JesseMode hazırlanıyor
+نجهّز المايك والأصوات…	Mikrofon ve sesler hazırlanıyor…
+برنامج آخر يمنع تسجيل الدخول. أغلقه وحاول مرة أخرى.	Başka bir program girişi engelliyor. Onu kapatıp tekrar dene.
+رفض Discord تسجيل الدخول. تأكد أن Public Client مفعّل في تطبيق Discord.	Discord girişi reddetti. Discord uygulamasında “Public Client” açık mı kontrol et.
+أنت مسجّل الدخول عبر {0}. إعداداتك محفوظة على هذا الجهاز. لنقلها إلى جهاز آخر، سجّل الدخول بحساب Google.	{0} ile giriş yaptın. Ayarların bu bilgisayarda. Başka bilgisayara taşımak için Google ile giriş yap.
+نسخة احتياطية	Yedek
+تحفظ إعداداتك وأصواتك ورياكشناتك في ملف واحد، وتسترجعها على أي جهاز. لا تحتاج إلى حساب.	Ayarlarını, seslerini ve tepkilerini her bilgisayarda geri yüklenebilen bir dosyaya kaydeder. Hesap gerekmez.
+احفظ نسخة	Yedek kaydet
+استرجع من ملف	Dosyadan geri yükle
+تراجع عن آخر استرجاع	Son geri yüklemeyi geri al
+حُفظت النسخة الاحتياطية	Yedek kaydedildi
+تعذّر حفظ النسخة: 	Yedek kaydedilemedi: 
+استرجاع هذه النسخة؟	Bu yedek geri yüklensin mi?
+تستبدل إعدادات هذا الجهاز بما في الملف، ثم يُعاد تشغيل البرنامج.	Bu bilgisayarın ayarları dosyadakilerle değiştirilir ve program yeniden başlar.
+أوقف التسجيل وانتظر حفظ اللقطة أولًا.	Önce kaydı durdur ve klibin kaydedilmesini bekle.
+هذا ليس ملف نسخة احتياطية صحيحًا.	Bu geçerli bir yedek dosyası değil.
+تعذّر الاسترجاع: 	Geri yüklenemedi: 
+1. افتح صفحة مطوّري Discord وأنشئ تطبيقًا باسم JesseMode.\n2. من OAuth2 فعّل Public Client.\n3. أضف هذا العنوان في Redirects ثم احفظ:	1. Discord geliştirici sayfasını aç ve JesseMode adlı bir uygulama oluştur.\n2. OAuth2'de Public Client'ı aç.\n3. Redirects'e bu adresi ekleyip kaydet:
+4. انسخ Client ID (رقم طويل) والصقه هنا. لا تضع Client Secret.	4. Client ID'yi (uzun sayı) kopyalayıp buraya yapıştır. Client Secret'ı yapıştırma.
+هذا ليس Client ID صحيحًا.	Geçersiz Client ID.
+افتح صفحة مطوّري Discord	Discord geliştirici sayfasını aç
+أهلًا 	Merhaba 
+جارٍ المزامنة…	Eşitleniyor…
+في حسابك نسخة أحدث من جهاز آخر.	Hesabında başka bir bilgisayardan daha yeni bir kopya var.
+آخر مزامنة: 	Son eşitleme: 
+استرجاع الإعدادات من حسابك؟	Ayarlar hesabından geri yüklensin mi?
+«استرجع» يستبدل إعدادات هذا الجهاز بالنسخة المحفوظة في حسابك، ثم يعيد تشغيل البرنامج.\n«احتفظ بهذا الجهاز» يحفظ إعدادات هذا الجهاز في حسابك بدلًا منها.	“Geri yükle” bu bilgisayarın ayarlarını hesaptaki kopyayla değiştirir ve JesseMode'yu yeniden başlatır.\n“Bu bilgisayarı koru” ise bu bilgisayarın ayarlarını hesabına kaydeder.
+استرجع	Geri yükle
+احتفظ بهذا الجهاز	Bu bilgisayarı koru
+جارٍ الاسترجاع…	Geri yükleniyor…
+لا توجد نسخة محفوظة في حسابك بعد.	Hesabında henüz kopya yok.
+ملف Google غير موجود	Google kimlik dosyası kayıp
+انتهى وقت تسجيل الدخول. حاول مرة أخرى.	Giriş süresi doldu. Tekrar dene.
+انتهت صلاحية الدخول. سجّل الخروج ثم ادخل مرة أخرى.	Oturumun sona erdi. Çıkış yapıp yeniden giriş yap.
+لم يُكمل Google تسجيل الدخول. حاول مرة أخرى.	Google girişi tamamlamadı. Tekrar dene.
+يجب السماح بحفظ الإعدادات في Drive. أعد المحاولة وضع علامة على الخيار.	Drive'a kaydetme izni gerekiyor. Tekrar dene ve o kutuyu işaretle.
+أصوات الألعاب	Oyun sesleri
+برامج المحادثة مثل Discord	Discord gibi sohbet uygulamaları
+الموسيقى والمتصفح	Müzik ve tarayıcı
+أي برامج أخرى	Diğer tüm uygulamalar
+السماعة	Hoparlör
+برامج هذه القناة	Bu kanaldaki uygulamalar
+لا توجد برامج هنا الآن. اضغط على برنامج من القائمة التالية لإضافته.	Burada uygulama yok. Eklemek için alttaki listeden bir uygulamaya tıkla.
+برامج أخرى تعمل الآن	Açık diğer uygulamalar
+اضغط على البرنامج لنقله إلى هذه القناة. يظهر هنا كل برنامج يفتح صوتًا.	Bu kanala taşımak için bir uygulamaya tıkla. Ses açan her uygulama burada görünür.
+إزالة من القناة	Kanaldan çıkar
+أضف إلى القناة	Kanala ekle
+الآن في 	Şu an: 
+معدّل	Düzenlendi
+من حفظك	Senin kaydettiğin
+إعداد جاهز	Hazır ön ayar
+المفضلة ممتلئة (9). أزل واحدًا أولًا.	Favoriler dolu (9). Önce birini çıkar.
+احفظ كإعداد جديد	Yeni ön ayar olarak kaydet
+اسم الإعداد	Ön ayar adı
+تم حفظ الإعداد	Ön ayar kaydedildi
+احفظ التعديلات	Değişiklikleri kaydet
+تغيير الاسم	Yeniden adlandır
+حذف الإعداد «	Ön ayar silinsin mi: “
+إلغاء التعديلات	Değişiklikleri at
+إعدادات المايك الجاهزة	Mikrofon ön ayarları
+ابحث عن إعداد	Ön ayar ara
+إزالة من المفضلة	Favorilerden çıkar
+أضف إلى المفضلة	Favorilere ekle
+إعادة إلى الوضع الأصلي	Varsayılana döndür
+الإعداد الحالي	Geçerli ön ayar
+كل الإعدادات الجاهزة	Tüm ön ayarlar
+المفضلة	Favoriler
+المستوى	Düzey
+سجّل صوتك حتى 10 ثوانٍ، ثم اسمعه قبل التنقية وبعدها. غيّر أي إعداد واضغط «بعد» لتسمع الفرق. لا يسمعها غيرك.	10 saniyeye kadar kayıt yap, temizlemeden önce ve sonra dinle. Bir ayarı değiştirip farkı duymak için “Sonra”ya bas. Yalnızca sen duyarsın.
+قبل	Önce
+بعد	Sonra
+اسحب أي نقطة لأعلى لتقوية ذلك الجزء من صوتك أو لأسفل لتخفيفه. عجلة الفأرة تغيّر العرض، ونقرتان ترجعان النقطة.	Sesin o kısmını güçlendirmek için noktayı yukarı, azaltmak için aşağı sürükle. Tekerlek genişliği değiştirir, çift tık sıfırlar.
+إلغاء الضوضاء الذكي	Yapay zekâ gürültü giderme
+ذكاء اصطناعي يعمل داخل جهازك: يترك صوت الكلام ويحذف المروحة ولوحة المفاتيح وضوضاء الغرفة. يضيف تأخيرًا 10 أجزاء من الألف من الثانية.	Bilgisayarında çalışan yapay zekâ: konuşmayı korur, fan, klavye ve oda sesini giderir. 10 ms gecikme ekler.
+القوة	Güç
+تخفيف الضوضاء	Gürültü azaltma
+«الخلفية» للمروحة والمكيف، وتعمل أيضًا مع إلغاء الضوضاء الذكي لإزالة ما يبقى منهما. «الطرقات» للوحة المفاتيح.	“Arka plan” fan ve klima içindir, kalanları temizlemek için yapay zekâyla da çalışır. “Vuruşlar” klavye içindir.
+الخلفية	Arka plan
+الطرقات	Vuruşlar
+الطرقات متوقفة لأن إلغاء الضوضاء الذكي يعمل	Yapay zekâ açıkken “Vuruşlar” kapalıdır
+بوابة الصوت	Gürültü kapısı
+تسكت المايك تمامًا حين لا تتكلم. كل صوت أضعف من الحد لا يمر.	Konuşmadığında mikrofonu susturur. Eşiğin altındaki her şey engellenir.
+حساب الحد تلقائيًا	Eşiği otomatik ayarla
+الحد	Eşik
+الضاغط	Kompresör
+يقرّب بين الصوت العالي والمنخفض ليبقى صوتك ثابتًا. «الحد» متى يبدأ، و«النسبة» كم يضغط، و«التعويض» يرفع الصوت بعدها.	Yüksek ve alçak sesleri yaklaştırıp sesini dengeler. Eşik: ne zaman. Oran: ne kadar. Telafi: sonra düzeyi yükseltir.
+النسبة	Oran
+التعويض	Telafi
+سجّل	Kaydet
+يسمع كلامًا الآن	Konuşma var
+لا يوجد كلام	Konuşma yok
+مغلقة	Kapalı
+مفتوحة	Açık
+يخفض الآن: 	Şu an azaltıyor: 
+نص رخصة RNNoise	RNNoise lisans metni
+الموقع الرئيسي	Web sitesi
+حمّل آخر إصدار من البرنامج، أو أرسل الرابط لأصحابك ليحمّلوه.	En yeni sürümü indir veya bağlantıyı arkadaşlarına gönder.
+افتح الموقع الرئيسي	Siteyi aç
+تعديل الاسم	Adı düzenle
+اكتب الاسم الذي يظهر في البرنامج	Programda görünen ad
+تم تغيير الاسم	Ad değiştirildi
+لاعب في الفريق	Takım oyuncusu
+غرفة مزعجة	Gürültülü oda
+لوحة مفاتيح صاخبة	Gürültülü klavye
+تخفيف حرف السين	Yumuşak S sesleri
+بدون أي معالجة	İşlemesiz
+اضغط لفتح الأزرار السريعة. اسحب لتحريكها. الزر الأيمن يفتح البرنامج.	Hızlı düğmeler için tıkla. Taşımak için sürükle. Sağ tık programı açar.
+توقف التسجيل: 	Kayıt durduruldu: 
+بدأ التسجيل	Kayıt başladı
+آخر كلمة	Son söz
+يبقي البرنامج آخر الثواني مما تسمعه: كلام أصحابك في الديسكورد أو في اللعبة. عندما يقول أحدهم شيئًا، اضغط الاختصار فيُحفظ هنا، وأعده متى شئت فيسمعه الجميع.	Jesse Mode duyduklarının son saniyelerini tutar: Discord'da veya oyunda arkadaşların. Biri bir şey söyleyince kısayola bas, buraya kaydedilir. İstediğinde çal, herkes duyar.
+مستوى ما تسمعه	Duyduklarının düzeyi
+ماذا يسمع البرنامج	Neyi dinliyor
+المصدر	Kaynak
+مدة المقطع	Klip süresi
+ث	sn
+لا يسمع البرنامج صوتك أنت ولا أصواته هو. ما يسمعه يبقى في الذاكرة فقط، ولا يُحفظ في ملف إلا عندما تضغط «احفظ».	Kendi sesini ve kendi seslerini asla duymaz. Duyduğu bellekte kalır, yalnızca Kaydet'e basınca dosyaya yazılır.
+الأصوات المحفوظة	Kayıtlı sesler
+حذف الكل	Tümünü sil
+حذف كل الأصوات المحفوظة؟	Tüm kayıtlı sesler silinsin mi?
+كل ما تسمعه	Duyduğun her şey
+اختر Discord مثلًا ليُحفظ كلام أصحابك فقط بدون صوت اللعبة.	Örneğin oyun sesi olmadan yalnız arkadaşlarını kaydetmek için Discord'u seç.
+آخر كلمة: احفظ آخر الثواني	Son söz: son saniyeleri kaydet
+آخر كلمة: أعد آخر صوت محفوظ	Son söz: en yenisini çal
+لا توجد أصوات محفوظة بعد.	Henüz kayıtlı ses yok.
+بدأ الاستماع. من الآن يمكنك حفظ آخر الثواني.	Dinliyor. Artık son saniyeleri kaydedebilirsin.
+آخر كلمة متوقف: شغّله من صفحته أولًا.	“Son söz” kapalı: önce kendi sayfasında aç.
+صوت	Ses
+تعذّر حفظ الصوت: 	Ses kaydedilemedi: 
+لم يُسمع أي صوت في آخر {0} ثوانٍ.	Son {0} saniyede bir şey duyulmadı.
+حُفظ الصوت في آخر كلمة	“Son söz”e kaydedildi
+لإعادته اضغط	Çalmak için bas:
+أظهر الملف	Dosyayı göster
+لا توجد أصوات محفوظة بعد. شغّل الاستماع، وعندما يقول أحدهم شيئًا اضغط «احفظ».	Henüz kayıtlı ses yok. Dinlemeyi aç, biri konuşunca Kaydet'e bas.
+إيقاف الاستماع	Dinlemeyi durdur
+تشغيل الاستماع	Dinlemeye başla
+احفظ آخر {0} ثوانٍ	Son {0} saniyeyi kaydet
+شغّل الاستماع ليبقى البرنامج جاهزًا لحفظ آخر الثواني.	Son saniyeler hep hazır olsun diye dinlemeyi aç.
+اضغط «احفظ» بعد أن يقول أحدهم شيئًا.	Biri bir şey söyleyince Kaydet'e bas.
+اضغط {0} في أي وقت، حتى داخل اللعبة، ليُحفظ آخر {1} ثوانٍ.	Oyunda bile istediğin an {0} tuşuna basıp son {1} saniyeyi kaydet.
+متوقف الآن	Şu an kapalı
+ينتظر أن تفتح {0}	{0} açılması bekleniyor
+تعذّر الاستماع: 	Dinlenemiyor: 
+يستمع لما تسمعه الآن	Duyduklarını dinliyor
+يستمع إلى {0} الآن	{0} dinleniyor
+يبدأ التسجيل بعد 	Kayıt başlıyor: 
+أُلغي التسجيل	Kayıt iptal edildi
+إلغاء العد	Geri sayımı iptal et
+للإلغاء اضغط	İptal için bas:
+تعذّر التسجيل: 	Kayıt yapılamadı: 
+تعذّر حفظ التسجيل: 	Kayıt saklanamadı: 
+التسجيل متوقف مؤقتًا	Kayıt duraklatıldı
+استمر التسجيل	Kayıt sürüyor
+توقفت المقتطفات: 	Anlar durduruldu: 
+تعذّر تشغيل المقتطفات: 	Anlar başlatılamadı: 
+شغّل المقتطفات أولًا من صفحتها.	Önce kendi sayfasında Anlar'ı aç.
+لقطة سابقة تُحفظ الآن.	Önceki klip hâlâ kaydediliyor.
+تعذّر حفظ اللقطة: 	Klip kaydedilemedi: 
+لم يُسجّل شيء بعد	Henüz bir şey kaydedilmedi
+تعذّر حفظ الصورة: 	Ekran görüntüsü kaydedilemedi: 
+إخفاء التصويب	Nişangâhı gizle
+إظهار التصويب	Nişangâhı göster
+إنهاء التسجيل	Kaydı durdur
+تسجيل الشاشة	Ekran kaydı
+متابعة التسجيل	Sürdür
+إيقاف مؤقت	Duraklat
+تشغيل المايك	Mikrofonu aç
+إيقاف المايك	Mikrofonu kapat
+إيقاف معدل الصوت	Ses değiştiriciyi kapat
+تشغيل معدل الصوت	Ses değiştiriciyi aç
+لحظة…	Bir saniye…
+ابدأ التسجيل	Kaydı başlat
+تشغيل المقتطفات	Anlar'ı aç
+جاهز للتسجيل	Kayda hazır
+يسجل الآن	Kaydediliyor
+متوقفة الآن	Kapalı
+تُحفظ اللقطة…	Klip kaydediliyor…
+الاختصار جاهز. المراقبة متوقفة.	Kısayol hazır. İzleme kapalı.
+تراقب لعبك الآن	Oyunun izleniyor
+تنتظر أن تفتح لعبة بملء الشاشة	Tam ekran oyun bekleniyor
+تغيير	Değiştir
+فتح المجلد	Klasörü aç
+اختر مكان الحفظ	Nereye kaydedileceğini seç
+مكان الحفظ	Kaydetme yeri
+مثل الشاشة	Ekranla aynı
+دقة الفيديو	Çözünürlük
+جودة الفيديو	Video kalitesi
+منخفضة (حجم صغير)	Düşük (küçük dosya)
+متوسطة	Orta
+عالية	Yüksek
+ممتازة (حجم كبير)	En yüksek (büyük dosya)
+تسجيل صوت الجهاز واللعبة	Bilgisayar ve oyun sesini kaydet
+تسجيل المايك	Mikrofonu kaydet
+إظهار مؤشر الفأرة	Fare imlecini göster
+تحفظ آخر الدقائق من لعبك عندما تحدث لقطة رائعة، أو عندما تضغط الاختصار.	Büyük bir şey olunca veya kısayolla oyunun son dakikalarını kaydeder.
+احفظ اللقطة الآن	Klibi şimdi kaydet
+صوّر الشاشة	Ekran görüntüsü al
+المراقبة والمدة	İzleme ve süre
+الحساسية	Hassasiyet
+المدة قبل اللقطة	Andan önceki süre
+دقيقة	1 dakika
+دقيقتان	2 dakika
+5 دقائق	5 dakika
+مدة أخرى	Özel
+الفيديو	Video
+تغيير جودة الفيديو أو المدة يبدأ حفظ الدقائق الأخيرة من جديد.	Video veya süre değişince saklanan dakikalar baştan başlar.
+صور الشاشة	Ekran görüntüleri
+جودة الصورة	Görüntü kalitesi
+كاملة (PNG)	Tam (PNG)
+عالية (JPG)	Yüksek (JPG)
+صغيرة (JPG)	Küçük (JPG)
+يسجل الشاشة وصوت الجهاز ومايكك في ملف MP4.	Ekranı, bilgisayar sesini ve mikrofonunu MP4 dosyasına kaydeder.
+الفيديو والصوت	Video ve ses
+التغييرات تعمل من التسجيل التالي. المايك يُسجَّل كما يسمعه أصحابك.	Değişiklikler sonraki kayıtta geçerli. Mikrofon arkadaşlarının duyduğu gibi kaydedilir.
+الأيقونة العائمة	Yüzen simge
+حجم الأيقونة	Simge boyutu
+أصوات التنبيه	Uyarı sesleri
+تشغيل صوت عند فتح المايك وإغلاقه، وعند التسجيل واللقطات	Mikrofon açılıp kapanınca, kayıt ve kliplerde ses çal
+مستوى أصوات التنبيه	Uyarı ses düzeyi
+إنشاء اختصار	Kısayol oluştur
+تغيير الاختصار	Kısayolu değiştir
+الآن	Şimdi
+قبل {0} د	{0} dk önce
+قبل {0} س	{0} sa önce
+الزر الأيمن يعرضه في المجلد.	Sağ tık klasörde gösterir.
+حماس اللعب في آخر دقيقة	Son dakikanın heyecanı
+عند الخط المتقطع تُحفظ اللقطة	Kesik çizgide klip kaydedilir
+احفظ اللقطات الرائعة تلقائيًا	Büyük anları otomatik kaydet
+تخمّن من صوت اللعبة وصوتك وضغطات الفأرة وحركة الشاشة. قد تخطئ أحيانًا.	Oyun sesi, sesin, tıklamalar ve ekran hareketinden tahmin eder. Yanılabilir.
+آخر اللقطات والصور	Son klipler ve görüntüler
+لا توجد لقطات بعد. شغّل المقتطفات، ثم العب أو اضغط «احفظ اللقطة الآن».	Henüz klip yok. Anlar'ı açıp oyna veya “Klibi şimdi kaydet”e bas.
+الصوت والحفظ	Ses ve kaydetme
+الملفات	Dosyalar
+آخر التسجيلات	Son kayıtlar
+لا توجد تسجيلات بعد. اضغط «ابدأ التسجيل».	Henüz kayıt yok. “Kaydı başlat”a bas.
+زر الفأرة الأيمن يرجعه للوسط	Sıfırlamak için sağ tıkla
+أظهر نافذة الأغنية أعلى الشاشة عند تشغيل الموسيقى	Müzik çalarken üstte şarkı penceresini göster
+السابق	Önceki
+التالي	Sonraki
+تشغيل / إيقاف مؤقت	Çal / duraklat
+مستوى قناة AUX	AUX kanal düzeyi
+قص الصوت	Sesi kırp
+قص الصوت «	Kırp: “
+اسحب الحافتين لتحدد الجزء الذي يعمل، ثم جرّبه واحفظه. التجربة تسمعها أنت فقط.	İki kenarı sürükleyip çalacak kısmı seç, dene ve kaydet. Önizlemeyi yalnız sen duyarsın.
+جارٍ تحميل الصوت…	Ses yükleniyor…
+الصوت كاملًا	Sesin tamamı
+ ث	 sn
+البداية 	Başlangıç 
+النهاية 	Bitiş 
+المدة 	Süre 
+الاسم الأصلي: 	Özgün ad: 
+اسحبه إلى مكانه الجديد	Yeni yerine sürükle
+حفظ الترتيب	Sırayı kaydet
+تعديل	Düzenle
+تم حفظ الترتيب	Sıra kaydedildi
+اسحب أي صوت وأفلته في مكانه الجديد	Bir sesi sürükleyip yeni yerine bırak
+⇅  تعديل	⇅  Düzenle
+رتّب الرياكشنات بالسحب	Tepkileri sürükleyerek sırala
+جاهزة للاستخدام	Hazır olanlar
+شكل جاهز {0}	Hazır şekil {0}
+إضافة اختصار	Kısayol ekle
+النوع	Tür
+الوظيفة	İşlev
+الاختصار	Kısayol
+اختصاراتك	Kısayolların
+لم تضف اختصارات بعد.	Henüz kısayolun yok.
+اضغط هنا لاختيار المفاتيح	Tuşları seçmek için tıkla
+مستخدم الآن في: 	Zaten şunda kullanılıyor: 
+إذا حفظته، سيُنقل إلى هذه الوظيفة.	Kaydedersen bu işleve geçer.
+اختر المفاتيح أولًا.	Önce tuşları seç.
+الإشعارات	Bildirimler
+أظهر إشعارًا كبيرًا عند التسجيل وتصوير اللقطات والشاشة	Kayıt, klip ve ekran görüntüsü için büyük bildirim göster
+الإشعارات تعمل	Bildirimler açık
+ستظهر هنا.	Burada görünecekler.
+إظهار الأيقونة الصغيرة وإخفاؤها	Küçük simgeyi göster veya gizle
+إخفاء	Gizle
+لإعادتها اضغط	Geri getirmek için bas:
+لإعادتها افتح الإعدادات	Geri getirmek için Ayarlar'ı aç
+لإنهائه اضغط	Bitirmek için bas:
+للمتابعة اضغط	Sürdürmek için bas:
+انتهى التسجيل وحُفظ	Kayıt bitti ve saklandı
+لقطة رائعة!	Büyük an!
+صُوّرت اللقطة	Klip yakalandı
+تُحفظ بعد 10 ثوانٍ.	10 saniye içinde kaydedilecek.
+حُفظت اللقطة	Klip kaydedildi
+صُوّرت الشاشة	Ekran görüntüsü alındı
+أظهر أيقونة صغيرة يسار الشاشة عندما يكون البرنامج مصغّرًا	Program küçültülmüşken ekranın solunda küçük simge göster
+علامة تصويب في منتصف اللعبة. تظهر فوق الشاشة ولا تلمس اللعبة.	Oyunun ortasında bir nişan işareti. Ekranın üstüne çizilir, oyuna dokunmaz.
+استرجاع الافتراضي	Sıfırla
+إذا لم تظهر داخل اللعبة، اختر «نافذة بلا حدود» من إعدادات اللعبة. بعض الألعاب تمنع هذه العلامات.	Oyunda görünmüyorsa oyun ayarlarından kenarlıksız pencereyi seç. Bazı oyunlar bu işaretlere izin vermez.
+الشكل واللون	Şekil ve renk
+علامة +	Artı
+نقطة	Nokta
+حرف T	T şekli
+علامة ×	X şekli
+دائرة	Daire
+الشكل	Şekil
+اللون	Renk
+لون آخر	Başka renk
+الوضوح	Opaklık
+الحجم والأبعاد	Boyut
+الطول	Uzunluk
+السماكة	Kalınlık
+الفراغ في الوسط	Boşluk
+الدوران	Dönüş
+نقطة في الوسط	Ortada nokta
+حجم النقطة	Nokta boyutu
+الحد الأسود	Siyah dış çizgi
+المكان	Konum
+وسط نافذة اللعبة	Oyun penceresinin ortası
+وسط الشاشة	Ekranın ortası
+يسار / يمين	Sol / sağ
+أعلى / أسفل	Yukarı / aşağı
+المقتطفات: احفظ اللقطة	Anlar: klibi kaydet
+بدء التسجيل وإنهاؤه	Kaydı başlat / durdur
+إيقاف التسجيل مؤقتًا	Kaydı duraklat
+إظهار التصويب وإخفاؤه	Nişangâhı göster / gizle
+التطبيقات	Uygulamalar
+الكاميرا	Kamera
+جارٍ عرض البرامج المفتوحة…	Açık uygulamalar aranıyor…
+لا توجد برامج مفتوحة يمكن تسجيلها.	Kaydedilecek açık uygulama yok.
+مكان الكاميرا	Kamera konumu
+أضف الكاميرا فوق التسجيل	Üste kamera ekle
+لا توجد كاميرا متصلة لإضافتها فوق التسجيل.	Eklenecek bağlı kamera yok.
+تظهر صورتك من الكاميرا في زاوية الفيديو. تختار مكانها وحجمها، ويمكنك تحريكها حتى أثناء التسجيل.	Kameran videonun bir köşesinde görünür. Yerini ve boyutunu sen seçersin, kayıt sırasında bile.
+لا توجد كاميرا متصلة.	Bağlı kamera yok.
+يسجّل الكاميرا وحدها مع الصوت. لتظهر الكاميرا فوق الشاشة، اختر «الشاشة كاملة» أو «التطبيقات» وفعّل «أضف الكاميرا فوق التسجيل».	Yalnız kamerayı sesle kaydeder. Ekranın üstünde göstermek için “Tüm ekran” veya “Uygulamalar”ı seçip “Üste kamera ekle”yi aç.
+تعذّر تشغيل الكاميرا: 	Kamera başlatılamadı: 
+تعذّر التسجيل: لا توجد كاميرا متصلة.	Kayıt yapılamadı: bağlı kamera yok.
+الكاميرا مستخدمة الآن بإعداد آخر.	Kamera başka bir ayarla kullanılıyor.
+تعذّر فتح الكاميرا	Kamera açılamadı
+الكاميرا لا تدعم الألوان المطلوبة	Kamera gereken renkleri desteklemiyor
+الكاميرا لم تعطِ صورة	Kamera görüntü vermedi
+انقطعت الكاميرا	Kamera bağlantısı kesildi
+اسحب صورة الكاميرا إلى المكان الذي تريده في الفيديو، واسحب الدائرة لتكبيرها أو تصغيرها.	Kamerayı videoda istediğin yere sürükle, boyutunu daireyle değiştir.
+اسمح بتشغيل أكثر من رياكشن في نفس الوقت	Aynı anda birden çok tepkiye izin ver
+استرجع الرياكشنات المحذوفة	Silinen tepkileri geri getir
+رجعت الرياكشنات المحذوفة	Silinen tepkiler geri geldi
+الزر الأيسر: تشغيل الرياكشن الآن	Sol tık: şimdi çal
+الزر الأيمن: تشغيله بعد {0} ث	Sağ tık: {0} sn sonra çal
+زر العجلة: إيقافه	Tekerlek tıkı: durdur
+زر النقاط: المستوى والقص والاسم	Nokta düğmesi: ses, kırpma ve ad
+تعديل: الترتيب والحذف	Düzenle: sırala ve sil
+أضف رياكشن، أو اسحب ملفات الصوت إلى هنا	Bir tepki ekle veya sesleri buraya sürükle
+مكان نافذة AUX	AUX penceresinin konumu
+يمين الشاشة	Ekranın sağında
+يسار الشاشة	Ekranın solunda
+جهّز مايك JesseMode من الزر في الأسفل	Aşağıdaki düğmeyle JesseMode mikrofonunu kur
+ثابت: صوتك المعدّل يذهب دائمًا إلى مايك JesseMode	Sabit: değiştirilmiş sesin hep JesseMode mikrofonuna gider
+تغيير الصورة	Fotoğrafı değiştir
+تم تغيير الصورة	Fotoğraf değiştirildi
+المايكات بالترتيب الذي تفضّله	Mikrofonlar istediğin sırada
+السماعات بالترتيب الذي تفضّله	Hoparlörler istediğin sırada
+قيد الاستخدام	Kullanımda
+اسحبه لتغيير ترتيبه	Yerini değiştirmek için sürükle
+لا توجد أجهزة متصلة.	Bağlı aygıt yok.
+اضغط لإيقافها	Kapatmak için tıkla
+رتّب الرياكشنات بالسحب أو احذفها	Tepkileri sürükleyerek sırala veya sil
+اسحب أي برنامج إلى قناة، أو اضغط عليه لاختيار القناة. يظهر البرنامج في لوحة التحكم عندما يفتح صوتًا. زر «إعداد» فوق كل قناة يفتح إعداداتها. MASTER هو صوت Windows نفسه: يتحرك مع أزرار الصوت وشريط المهام ويحركهما. والقنوات المربوطة به تتحرك معه بالمقدار نفسه: عند 0 تصير 0، وعند 100 تصير 100. زر الربط فوق كل قناة يفكها أو يربطها، والمايك مفكوك حتى تربطه.	Bir uygulamayı kanala sürükle veya tıklayıp seç. Ses çalınca burada görünür. Her kanalın üstündeki “Kur” düğmesi ayarlarını açar. MASTER Windows ses düzeyidir: ses tuşları ve görev çubuğuyla birlikte hareket eder, onları da hareket ettirir. Bağlı kanallar onunla aynı miktarda kayar: 0'da 0, 100'de 100 olurlar. Kanalın üstündeki bağlantı düğmesi bağlar veya ayırır; mikrofon sen bağlayana kadar ayrıdır.
+مكتبة المجتمع	Topluluk kütüphanesi
+تحديث	Yenile
+ابحث في المكتبة	Kütüphanede ara
+ابحث في المكتبة…	Kütüphanede ara…
+جارٍ التحميل…	Yükleniyor…
+تعذّر فتح المكتبة: 	Kütüphane açılamadı: 
+تعذّر فتح المكتبة. تأكد من اتصالك بالإنترنت ثم اضغط تحديث.	Kütüphane açılamadı. Bağlantını kontrol edip Yenile'ye bas.
+المكتبة غير مفعّلة في هذه النسخة بعد.	Bu sürümde kütüphane henüz kurulu değil.
+ صوت في المكتبة	 ses kütüphanede
+ نتيجة	 sonuç
+المكتبة فارغة حتى الآن. كن أول من يشارك صوتًا!	Kütüphane henüz boş. İlk sesi sen paylaş!
+لا توجد أصوات بهذا الاسم.	Bu adda ses yok.
+استمع	Dinle
+＋ أضف	＋ Ekle
+أضفه إلى الرياكشنات	Tepkilerine ekle
+تعذّر تحميل الصوت: 	Ses indirilemedi: 
+جارٍ…	Çalışıyor…
+أُضيف إلى الرياكشنات: 	Tepkilere eklendi: 
+تعذّر الحفظ: 	Kaydedilemedi: 
+هذا الملف ليس صوتًا	Bu dosya bir ses değil
+الملف كبير جدًا	Dosya çok büyük
+لا يوجد اتصال بالإنترنت	İnternet bağlantısı yok
+رفض الخادم الطلب	Sunucu isteği reddetti
+هذا الصوت لم يعد موجودًا	Bu ses artık yok
+السرعات المعروضة تناسب شاشتك ({0} Hz): لا يمكن تسجيل صور أكثر مما تعرضه الشاشة.	Bu hızlar ekranına göre ({0} Hz): ekranın gösterdiğinden çok kare kaydedilemez.
+تغيير المكان	Konumu değiştir
+＋ أضف صوتًا	＋ Ses ekle
+أضفت كل أصوات المكتبة إلى رياكشناتك.	Kütüphanedeki tüm sesleri tepkilerine ekledin.
+اضغط لتسمعه (أنت فقط)	Dinlemek için tıkla (yalnız sen)
+أضف	Ekle
+أصوات شاركها مستخدمو JesseMode وراجعناها قبل نشرها. اضغط على الصوت لتسمعه وحدك، و＋ لتضيفه إلى رياكشناتك.	JesseMode kullanıcılarının paylaştığı, yayımlanmadan incelenen sesler. Dinlemek için tıkla, ＋ ile tepkilerine ekle.
+لا توجد رياكشنات بعد	Henüz tepki yok
+اختر الأصوات التي تريدها من مكتبة المجتمع، أو أضف ملفاتك الصوتية.	Topluluk kütüphanesinden ses seç veya kendi dosyalarını ekle.
+أضف ملفاتك الصوتية لتصير رياكشنات.	Tepki oluşturmak için kendi ses dosyalarını ekle.
+اذهب إلى المكتبة	Kütüphaneye git
+تصل التحديثات من Microsoft Store، ويمكنك البحث عنها الآن.	Güncellemeler Microsoft Store'dan gelir; şimdi arayabilirsin.
+تعذّر سؤال المتجر. افتح صفحة التنزيلات في Microsoft Store.	Store sorgulanamadı. Microsoft Store'da İndirmeler sayfasını aç.
+يوجد تحديث في Microsoft Store.	Microsoft Store'da güncelleme var.
+ينزّله Microsoft Store ويثبّته، ثم يفتح البرنامج من جديد. إعداداتك وأصواتك تبقى كما هي.	Microsoft Store indirip kurar ve programı yeniden açar. Ayarların ve seslerin korunur.
+أكمل التحديث من صفحة التنزيلات في Microsoft Store.	Güncellemeyi Microsoft Store İndirmeler sayfasından tamamla.
+اضغط لاستخدامه الآن، أو اسحبه لتغيير ترتيبه. يبدأ البرنامج بأول جهاز متصل في القائمة.	Şimdi kullanmak için tıkla veya yerini değiştirmek için sürükle. Program listedeki ilk bağlı aygıtla başlar.
+نجهّز مايك JesseMode	JesseMode mikrofonu kuruluyor
+حتى يسمعك أصحابك في Discord والألعاب بصوتك المعدّل. سيطلب Windows موافقتك مرة واحدة، وقد ينقطع الصوت لثانية.	Discord ve oyunlardaki arkadaşların değiştirilmiş sesini duysun diye. Windows bir kez izin ister, ses bir saniye kesilebilir.
+لم يُجهَّز مايك JesseMode	JesseMode mikrofonu kurulu değil
+بدونه لن يسمعك أصحابك بصوتك المعدّل. يمكنك تجهيزه لاحقًا من الإعدادات.	O olmadan arkadaşların değiştirilmiş sesini duymaz. Sonra Ayarlar'dan kurabilirsin.
+تخطَّ	Atla
+خطوة أخيرة في Discord	Discord'da son bir adım
+في Discord افتح الإعدادات ← الصوت والفيديو، واختر مايكك المعتاد، ثم اجعل «Input Profile» على «Studio» حتى لا يغيّر Discord صوتك المعدّل.	Discord'da Ayarlar → Ses ve Video'yu aç, her zamanki mikrofonunu seç ve Discord sesine dokunmasın diye “Giriş profili”ni “Stüdyo” yap.
+يجهّز JesseMode مايكه بنفسه عند أول تشغيل، بموافقة واحدة من Windows. لا حاجة لتثبيت أي برنامج آخر.\nيبقى مايكك المعتاد في Discord والألعاب كما هو، ويسمعون منه صوتك المعدّل ما دام JesseMode يعمل. حين تغلق JesseMode يرجع صوتك الطبيعي، وحين تزيل JesseMode يرجع مايكك كما كان.	JesseMode ilk açılışta mikrofonunu tek bir Windows onayıyla kendisi kurar. Başka bir şey kurmana gerek yok.\nDiscord ve oyunlarda her zamanki mikrofonunu kullan: JesseMode açıkken değiştirilmiş sesini oradan duyarlar. Kapatınca doğal sesin döner, kaldırınca mikrofonun eskisi gibi olur.
+Pro {0}. يتجدد تلقائيًا في {1}.	Pro {0}. {1} tarihinde otomatik yenilenir.
+Pro {0}. ينتهي في {1} ولن يتجدد.	Pro {0}. {1} tarihinde biter, yenilenmez.
+{0} أيام مجانًا	{0} gün ücretsiz
+«{0}» من مزايا Pro.	“{0}” bir Pro özelliğidir.
+أسرع من 60 FPS	60 FPS üstü
+أكثر من {0} رياكشنات من المكتبة	Kütüphaneden {0} tepkiden fazlası
+أكمل الدفع في المتصفح	Ödemeyi tarayıcında tamamla
+أنت على الباقة المجانية.	Ücretsiz plandasın.
+هذا الكود لباقة أخرى.	Bu kod başka bir plan için.
+أنت مشترك في Pro بالفعل.	Zaten Pro'ya sahipsin.
+أنت مشترك في Pro. كل المزايا مفتوحة.	Pro'ya sahipsin. Tüm özellikler açık.
+أهلًا بك في JesseMode Pro	JesseMode Pro'ya hoş geldin
+أُلغي الاشتراك	Abonelik iptal edildi
+أُوقف التجديد التلقائي	Otomatik yenileme kapalı
+إلغاء الاشتراك	Aboneliği iptal et
+إلغاء الاشتراك؟	Aboneliğin iptal edilsin mi?
+إيقاف التجديد التلقائي	Otomatik yenilemeyi kapat
+احصل على Pro	Pro al
+اختر باقتك	Planını seç
+اشترك في Pro	JesseMode Pro al
+افتح صفحة الدفع مرة أخرى	Ödeme sayfasını yeniden aç
+الإلغاء مع استرداد المبلغ متاح خلال {0} أيام فقط من الدفع أو التجديد، وقد مرّت هذه المدة.	İadeli iptal yalnız ödeme veya yenilemeden sonraki {0} gün içinde mümkün; bu süre geçti.
+الاشتراك غير مجهّز بعد في هذه النسخة.	Bu kopyada abonelikler henüz kurulu değil.
+الدعم	Destek
+انتهت مدة الإلغاء مع الاسترداد.	İade süresi geçti.
+بعد الدفع تُفعَّل الباقة هنا وحدها خلال ثوانٍ. لا تغلق JesseMode.	Ödemeden sonra Pro birkaç saniyede kendiliğinden açılır. JesseMode'yu açık bırak.
+تجربة مجانية {0} أيام، مرة واحدة لكل حساب. تحتاج إلى إضافة طريقة دفع، ويُخصم المبلغ تلقائيًا بعد {0} أيام إن لم تلغِ قبلها. إن لم يتم الدفع تُلغى الباقة.	{0} gün ücretsiz deneme, hesap başına bir kez. Ödeme yöntemi eklersin; iptal etmezsen {0} gün sonra ücret alınır. Ödeme başarısız olursa plan iptal olur.
+تجربة مجانية حتى {0}، ثم يُخصم الاشتراك تلقائيًا.	{0} tarihine kadar ücretsiz, sonra abonelik otomatik tahsil edilir.
+تراجع	Geri
+تعذّر الاتصال بخدمة الدفع. حاول بعد قليل.	Ödeme hizmetine ulaşılamadı. Birazdan tekrar dene.
+تعذّر المتابعة	Devam edilemiyor
+تنتهي التجربة المجانية الآن وترجع إلى الباقة المجانية. لم يُخصم منك أي مبلغ.	Ücretsiz deneme şimdi biter ve ücretsiz plana dönersin. Hiçbir ücret alınmadı.
+حسنًا	Tamam
+دفعة واحدة، وPro لك للأبد.	Bir kez öde, Pro sonsuza dek senin.
+دقة أعلى من 720p	720p üstü
+صوت واحد	Tek Ses
+مربوط بـ MASTER: اضغط لفكه	MASTER'a bağlı: ayırmak için tıkla
+غير مربوط بـ MASTER: اضغط لربطه	MASTER'a bağlı değil: bağlamak için tıkla
+عدّل أصواتك وادمجها في صوت واحد جديد.	Seslerini düzenle ve yeni bir seste birleştir.
+الخط الذي تعدّله	Düzenlediğin çizgi
+أعلى	Üst
+أسفل	Alt
+يمين	Sağ
+يسار	Sol
+إظهار هذا الخط	Bu çizgiyi göster
+اجعله مثل البقية	Diğerleriyle aynı yap
+أكثر من 5 رياكشنات من المكتبة	Kütüphaneden 5 tepkiden fazlası
+صوت واحد: تحرير الصوت ودمج المقاطع	Tek Ses: ses düzenle, klipleri birleştir
+نشر المقاطع وتعديلها	Video yayımlama ve düzenleme
+أكثر من 4 رياكشنات في العجلة	Çarkta 4 tepkiden fazlası
+ما سبب الإلغاء؟	Neden iptal ediyorsun?
+تفاصيل (اختياري)	Ayrıntı (isteğe bağlı)
+اختر سبب الإلغاء أولًا.	Önce bir neden seç.
+إرسال وإلغاء الاشتراك	Gönder ve iptal et
+السعر مرتفع	Fiyatı çok yüksek
+لا أستخدم البرنامج كثيرًا	Az kullanıyorum
+تنقصني ميزة أحتاجها	İhtiyacım olan bir özellik yok
+واجهت أعطالًا أو مشاكل	Çökme veya sorun yaşadım
+وجدت برنامجًا آخر	Başka bir uygulama buldum
+سبب آخر	Başka neden
+عجلة الرياكشنات: وأنت في اللعبة اضغط {0} مع الاستمرار، حرّك الماوس على الصوت ثم أفلت.	Tepki çarkı: oyunda {0} tuşunu basılı tut, fareyi bir sese götür ve bırak.
+فهمت	Anladım
+اختصار العجلة (من الإعدادات)	çark kısayolu (Ayarlar'a bak)
+الأفضل أن تضبط وضع الشاشة في اللعبة على Windowed Fullscreen حتى تظهر العجلة فوق اللعبة:	Çark oyunun üstünde görünsün diye oyunun ekran modunu “Tam ekran pencere” yapmak en iyisi:
+تعديل «	Düzenle: “
+اختر لقطة للتعديل	Düzenlenecek anı seç
+اختر تسجيلًا للتعديل	Düzenlenecek kaydı seç
+احذف الجزء المحدد	Seçili kısmı sil
+اسحب الحافتين لتحدد جزءًا ثم احذفه. يُحفظ الفيديو المعدّل كملف جديد ويبقى الأصلي كما هو.	İki kenarı sürükleyip bir kısım seç ve sil. Düzenlenen video yeni dosya olarak kaydedilir, aslı değişmez.
+جارٍ حفظ الفيديو المعدّل…	Video kaydediliyor…
+حُفظ الفيديو المعدّل	Düzenlenen video kaydedildi
+تعذّر حفظ الفيديو: 	Video kaydedilemedi: 
+تعذّر فتح الفيديو: 	Video açılamadı: 
+الفيديو أقصر من ثانية	Video bir saniyeden kısa
+اختر تسجيلًا للمقطع	Klip için bir kayıt seç
+اختر لقطة للمقطع	Klip için bir an seç
+اختر لقطة واصنع منها مقطعًا طوليًا جاهزًا لتيك توك وريلز وشورتس.	Bir an seç ve TikTok, Reels, Shorts için hazır dikey klibe çevir.
+لا توجد لقطات فيديو بعد. شغّل المقتطفات، ثم العب أو اضغط «احفظ اللقطة الآن».	Henüz video an yok. Anlar'ı açıp oyna veya “Anı şimdi kaydet”e bas.
+مقطع للنشر	Paylaşılacak klip
+احفظ المقطع	Klibi kaydet
+المقطع جاهز	Klip hazır
+جارٍ صنع المقطع…	Klip oluşturuluyor…
+تعذّر صنع المقطع: 	Klip oluşturulamadı: 
+المدة القصوى 3 دقائق	en çok 3 dakika
+هذا الملف قيد التسجيل الآن	Bu dosya şu an kaydediliyor
+المقطع أقصر من 3 ثوانٍ	Video 3 saniyeden kısa
+أبلغ عن مشكلة	Sorun bildir
+مشكلة؟	Sorun mu var?
+اكتب ما حدث، وما كنت تفعله وقتها:	Ne olduğunu ve ne yaptığını yaz:
+إيميلك للرد (اختياري)	Yanıt için e-postan (isteğe bağlı)
+أرفق سجل البرنامج ليساعدنا	Yardım için uygulama günlüğünü ekle
+إرسال	Gönder
+جارٍ الإرسال…	Gönderiliyor…
+اكتب المشكلة أولًا.	Önce sorunu yaz.
+وصلنا عدد كبير من بلاغاتك اليوم، حاول غدًا.	Bugün senden çok bildirim geldi. Yarın dene.
+تعذّر الإرسال، حاول مرة أخرى.	Gönderilemedi. Tekrar dene.
+وصل بلاغك، شكرًا	Bildirim alındı, teşekkürler
+إعلان	Duyuru
+اضغط هنا لتعديل صوتك	Sesini değiştirmek için buraya tıkla
+اختر صوت «العملاق»	“Dev” sesini seç
+اضغط «اسمع نفسك» لتسمع صوتك الجديد (البس سماعة)	Yeni sesini duymak için “Kendimi duy”a tıkla (kulaklık tak)
+شغّل JesseMode من هنا	JesseMode'yu buradan aç
+الآن نجعل صوتك نقيًا: افتح لوحة التحكم	Şimdi sesini temizleyelim: Kontrol panelini aç
+اضغط «إعداد» تحت المايك	Mikrofonun altındaki “Ayarlar”a tıkla
+اضغط هنا وتكلم بضع ثوانٍ ليُسجَّل صوتك	Sesini kaydetmek için buraya tıklayıp birkaç saniye konuş
+اختر إعدادًا جاهزًا يناسبك، مثل «وضوح» أو «غرفة مزعجة»	“Netlik” veya “Gürültülü oda” gibi uygun bir ayar seç
+اضغط «بعد» لتسمع صوتك نقيًا، و«قبل» للمقارنة	Temiz sesi duymak için “Sonra”, karşılaştırmak için “Önce”ye tıkla
+الرياكشنات: أصوات تشغّلها لأصحابك بزر	Tepkiler: arkadaşlarına tek tıkla sesler
+آخر كلمة: اسمع آخر ما قاله أصحابك	Son söz: arkadaşlarının az önce dediğini duy
+صوت واحد: حرّر الصوت وادمج المقاطع	Tek Ses: ses düzenle, klipleri birleştir
+المقتطفات: يحفظ أجمل لقطاتك تلقائيًا	Anlar: en iyi hareketlerini kendi kaydeder
+تسجيل الشاشة: سجّل لعبك بصوتك	Ekran kaydı: oyunlarını sesinle kaydet
+مكتبة المجتمع: أصوات من الناس	Topluluk kütüphanesi: insanların yaptığı sesler
+الإعدادات: كل شيء آخر. اضغطها لتنهي الجولة	Ayarlar: geri kalan her şey. Turu bitirmek için tıkla
+تخطي	Atla
+ من 	 / 
+انتهت الجولة. استمتع!	Tur bitti. İyi eğlenceler!
+تحويل إلى MP3	MP3'e dönüştür
+اختر مقطع فيديو أو صوت وحوّله إلى ملف MP3	Bir video veya ses seçip MP3'e dönüştür
+اختر مقطعًا لتحويله إلى MP3	MP3'e dönüştürülecek klibi seç
+مقاطع الفيديو والصوت	Videolar ve sesler
+كل الملفات	Tüm dosyalar
+احفظ ملف MP3	MP3'ü kaydet
+اختر اسمًا غير اسم الملف الأصلي.	Özgün dosyadan farklı bir ad seç.
+جارٍ التحويل…	Dönüştürülüyor…
+اضغط لإيقاف التحويل	Durdurmak için tıkla
+تعذّر تحويل هذا المقطع. قد لا يحتوي على صوت، أو صيغته غير مدعومة.	Klip dönüştürülemedi. Sesi olmayabilir veya biçimi desteklenmiyor.
+تم إيقاف التحويل.	Dönüştürme durduruldu.
+لم يتم التحويل: 	Dönüştürülmedi: 
+تم التحويل: 	Dönüştürüldü: 
+مخصص	Özel
+تم تحديد الكل: {0} قطع	Tümü seçili: {0} parça
+على: {0} قطع محددة	Hedef: {0} seçili parça
+اضغط لتحدد هذا المسار	Bu parçayı seçmek için tıkla
+حدد مسارًا في لوحة التحكم أولًا.	Önce panelde bir parça seç.
+اسحب المقبض لتحدد طول الظهور التدريجي	Yumuşak giriş için tutamağı sürükle
+اسحب المقبض لتحدد طول الاختفاء التدريجي	Yumuşak çıkış için tutamağı sürükle
+اسحب القطعة لتحدد أين تبدأ	Parçayı başlayacağı yere sürükle
+حدد مسارًا في لوحة التحكم لتستخدم الأدوات.	Araçları kullanmak için panelde bir iz seç.
+على: {0} · القطعة {1}	Hedef: {0} · parça {1}
+على:	Hedef:
+{0} قطع	{0} parça
+الوقت	Zaman
+يبدأ عند	Başlangıç
+اسحب المقبض على مسار القطعة المحددة لتحدد طول الظهور التدريجي.	Yumuşak girişi ayarlamak için seçili parçanın izindeki tutamağı sürükle.
+اسحب المقبض على مسار القطعة المحددة لتحدد طول الاختفاء التدريجي.	Yumuşak çıkışı ayarlamak için seçili parçanın izindeki tutamağı sürükle.
+اسحب القطعة المحددة على مسارها لتحدد أين تبدأ.	Seçili parçayı izinde başlayacağı yere sürükle.
+اختر صوتًا أولًا: اضغط على مساره أو على قرصه.	Önce bir ses seç: izine veya diskine tıkla.
+ضع المؤشر على الصوت في مساره، ثم اضغط المقص.	İmleci izdeki sesin üstüne koyup makasa bas.
+تم القص. كل قطعة تُختار وتُعدَّل وحدها.	Kesildi. Her parça ayrı seçilip düzenlenir.
+قُصّت القطعة. الصقها بـ Ctrl+V عند المؤشر.	Parça kesildi. Ctrl+V ile imlece yapıştır.
+نُسخت القطعة. الصقها بـ Ctrl+V عند المؤشر.	Parça kopyalandı. Ctrl+V ile imlece yapıştır.
+انسخ قطعة أولًا (Ctrl+C).	Önce bir parça kopyala (Ctrl+C).
+أُلصقت عند المؤشر	İmlece yapıştırıldı
+لا توجد رياكشنات.	Hiç tepki yok.
+رياكشن	Tepki
+أضف رياكشن عند المؤشر	İmlece tepki ekle
+اسحب المقبض على المسار	İzdeki tutamağı sürükle
+تحريك	Taşı
+اسحب القطعة على مسارها لتحدد أين تبدأ	Parçayı izinde başlayacağı yere sürükle
+يقص مسار الصوت المحدد عند المؤشر إلى قطعتين	Seçili sesin izini imleçten böler
+لا يوجد ما تعيده.	Yinelenecek bir şey yok.
+تمت الإعادة	Yinelendi
+أدوات	Araçlar
+تشغيل من البداية	Baştan çal
+اضغط لتعمل عليه الأدوات	Araçları üzerinde kullanmak için tıkla
+انتظر حتى ينتهي تطبيق التعديلات.	Değişikliklerin uygulanmasını bekle.
+لا يوجد ما تتراجع عنه.	Geri alınacak bir şey yok.
+تم التراجع	Geri alındı
+هل أنت متأكد من الخروج دون الحفظ؟	Kaydetmeden çıkmak istediğine emin misin?
+لم تحفظ الصوت الذي عملته في «صوت واحد». إذا خرجت الآن لن يُحفظ في ملف، ويبقى المشروع في قائمة المشاريع.	“Tek Ses”te yaptığın sesi kaydetmedin. Şimdi çıkarsan dosyaya yazılmaz; proje listende kalır.
+عدم الحفظ	Kaydetme
+على	Hedef
+الصوت الذي تعمل عليه الأدوات	Araçların etki ettiği ses
+مستخدَم	kullanımda
+أضف صوتًا لتستخدم الأدوات.	Araçları kullanmak için bir ses ekle.
+تأثير صوت	Ses efekti
+الحدّة	Perde
+الجهير	Bas
+الحاد	Tiz
+عكس	Ters çevir
+أعلى مستوى	Normalleştir
+فصل الكلام	Sesi ayır
+الأصل	Özgün
+إعادة	Sıfırla
+المشاريع	Projeler
+مشروع جديد	Yeni proje
+الملفات الأخيرة	Son dosyalar
+يُحفظ عندما تضيف صوتًا	Ses ekleyince kaydedilir
+المشروع المفتوح الآن	Açık proje
+{0} أصوات	{0} ses
+افتح هذا المشروع	Bu projeyi aç
+إعادة التسمية	Yeniden adlandır
+تعذّر حفظ المشروع.	Proje kaydedilemedi.
+مشروع	Proje
+تعذّر فتح هذا المشروع.	Proje açılamadı.
+جارٍ فتح المشروع…	Proje açılıyor…
+فُتح المشروع، لكن تعذّر فتح {0} من أصواته.	Proje açıldı ama {0} sesi açılamadı.
+تم فتح المشروع: 	Proje açıldı: 
+اسم المشروع	Proje adı
+حذف المشروع «	Proje silinsin mi: “
+»؟ يذهب إلى سلة المحذوفات.	”? Geri Dönüşüm Kutusu'na gider.
+تعذّر حذف المشروع.	Proje silinemedi.
+تظهر هنا ملفات الصوت التي تضيفها، لتضيفها مرة أخرى بضغطة.	Eklediğin ses dosyaları tek tıkla yeniden eklemek için burada görünür.
+الملف غير موجود	Dosya bulunamadı
+أضفه إلى المشروع	Projeye ekle
+إزالة من القائمة	Listeden çıkar
+مشاركة مع المجتمع	Toplulukla paylaş
+يُرسَل الصوت لفريق JesseMode، وقد يُنشر في مكتبة المجتمع بعد مراجعته. لا تشارك أصواتًا فيها معلومات شخصية.	Ses JesseMode ekibine gider, incelendikten sonra kütüphanede yayımlanabilir. Kişisel bilgi içeren ses paylaşma.
+عدّل أصواتك وادمجها في صوت واحد جديد، وافصل الكلام عن الموسيقى.	Seslerini düzenle, yeni bir sese karıştır ve sesi müzikten ayır.
+جارٍ تطبيق التعديلات…	Değişiklikler uygulanıyor…
+أدوات التعديل	Düzenleme araçları
+احفظ الصوت في ملف	Sesi dosyaya kaydet
+لا يوجد صوت لحفظه. أضف صوتًا أولًا.	Kaydedilecek ses yok. Önce bir ses ekle.
+احفظ الصوت	Sesi kaydet
+أضف صوتًا للبدء. يظهر هنا مسار لكل صوت.	Başlamak için ses ekle. Her sesin burada bir izi olur.
+أوقف الاستماع المنفرد	Yalnız dinlemeyi bırak
+استمع لهذا المسار وحده	Yalnız bu izi dinle
+تعذّر تطبيق التعديلات على هذا الصوت.	Bu sese değişiklikler uygulanamadı.
+بدون تأثير	Efektsiz
+تأثير من تعديل الأصوات	Ses değiştirici efekti
+بعد الفصل، التأثير يغيّر الكلام فقط وتبقى الموسيقى كما هي.	Ayırdıktan sonra efekt yalnız sesi değiştirir; müzik aynı kalır.
+السرعة	Hız
+المعادل والمكان	Ekolayzer ve alan
+الصدى	Yankı
+البداية والنهاية	Başlangıç ve bitiş
+ظهور تدريجي	Yumuşak giriş
+اختفاء تدريجي	Yumuşak çıkış
+يبدأ في الدمج عند	Karışımda başlangıç
+عكس الصوت (من النهاية إلى البداية)	Ters çal
+رفع الصوت لأعلى مستوى بدون تشويه	Bozulma olmadan en yüksek ses
+إرجاع الصوت الأصلي	Özgün sese dön
+تطبيق	Uygula
+تم تطبيق التعديلات	Değişiklikler uygulandı
+إظهار المشغل	Oynatıcıyı göster
+جارٍ فصل الكلام عن الموسيقى…	Ses ve müzik ayrılıyor…
+كلام + موسيقى	Ses + müzik
+جارٍ الفصل…	Ayrılıyor…
+الكلام والموسيقى منفصلان	Ses ve müzik ayrıldı
+سجّل الدخول بحسابك أولًا، ثم حاول.	Hesabına giriş yapıp tekrar dene.
+تعذّر فصل هذا الصوت. جرّب صوتًا آخر.	Bu ses ayrılamadı. Başkasını dene.
+استغرق الفصل وقتًا طويلًا. حاول مرة أخرى.	Ayırma çok uzun sürdü. Tekrar dene.
+تعذّر الاتصال بالخادم. تأكد من الإنترنت ثم حاول.	Sunucuya ulaşılamadı. İnternetini kontrol et.
+تم فصل الكلام عن الموسيقى.	Ses ve müzik ayrıldı.
+الفصل متاح لمشتركي Pro فقط.	Ayırma yalnız Pro aboneleri içindir.
+وصلت للحد اليومي لفصل الأصوات. جرّب غدًا.	Bugünkü ayırma sınırına ulaştın. Yarın gel.
+انتهت جلستك. سجّل الدخول من جديد ثم حاول.	Oturumun sona erdi. Yeniden giriş yap.
+الصوت كبير جدًا للفصل. قصّه أولًا.	Ses ayırmak için çok büyük. Önce kırp.
+تعذّر تجهيز الصوت للفصل.	Ses ayırmaya hazırlanamadı.
+طلبات كثيرة في وقت قصير. انتظر دقيقة ثم حاول.	Çok fazla istek. Bir dakika bekle.
+خدمة الفصل غير متاحة الآن. حاول لاحقًا.	Ayırma şu an kullanılamıyor. Sonra dene.
+ألغِ القص وارجع للصوت كاملًا	Kesmeyi geri al, sesin tamamına dön
+إنهاء القص	Kırpmayı bitir
+قص: اسحب الحافتين لتختار الجزء الذي يبقى	Kırp: kalacak kısım için iki kenarı sürükle
+كل المسارات مكتومة. لا يوجد صوت لحفظه.	Tüm izler sessiz. Kaydedilecek ses yok.
+حفظ الصوت	Sesi kaydet
+المدة {0}. المسارات المكتومة لا تدخل في الملف.	Süre {0}. Sessiz izler dosyaya girmez.
+الصيغة	Biçim
+الجودة	Kalite
+اختر مكان الحفظ…	Nereye kaydedileceğini seç…
+16 بت (حجم أصغر)	16 bit (küçük dosya)
+24 بت	24 bit
+32 بت عشري (أعلى دقة)	32 bit float (en yüksek hassasiyet)
+جارٍ الحفظ…	Kaydediliyor…
+لا توجد صلاحية للحفظ في هذا المكان. اختر مجلدًا آخر.	Buraya kaydedilemiyor. Başka klasör seç.
+تعذّر إنشاء الملف بهذه الصيغة. جرّب WAV.	Bu biçimde dosya oluşturulamadı. WAV dene.
+لم يتم الحفظ: 	Kaydedilmedi: 
+تم الحفظ: 	Kaydedildi: 
+كل المسارات مكتومة.	Tüm izler sessiz.
+أضف صوتًا أولًا	Önce bir ses ekle
+أضف صوتًا من ملف	Dosyadan ses ekle
+الكلام	Ses
+الموسيقى	Müzik
+أعد صوت هذا المسار	Bu izin sesini aç
+اكتم هذا المسار	Bu izi sustur
+تشغيل	Çal
+إضافة صوت جديد	Yeni ses ekle
+قص	Kırp
+أضف صوتًا	Ses ekle
+فصل الكلام عن الموسيقى	Sesi müzikten ayır
+الكلام فقط	Yalnız ses
+يمكنك دمج {0} أصوات كحد أقصى.	En çok {0} ses karıştırabilirsin.
+هذه الصيغة غير مدعومة. استخدم MP3 أو WAV أو M4A أو FLAC أو OGG.	Desteklenmeyen biçim. MP3, WAV, M4A, FLAC veya OGG kullan.
+هذا الملف فارغ أو تالف.	Dosya boş veya bozuk.
+الملف كبير جدًا.	Dosya çok büyük.
+الملف غير موجود.	Dosya kayıp.
+تعذّر فتح هذا الملف. قد يكون تالفًا أو بصيغة غير مدعومة.	Dosya açılamadı. Bozuk veya desteklenmeyen biçimde olabilir.
+لم يصل تأكيد الدفع بعد. إن كنت دفعت فلا تدفع مرة أخرى: راسلنا على	Ödeme henüz onaylanmadı. Ödediysen tekrar ödeme; şu adrese yaz:
+تعيين كإشعار	Bildirim sesi yap
+تعيين «	“
+» كصوت إشعار	” bildirim sesi yapılsın
+أين تريد أن تسمع هذا الرياكشن؟	Bu tepkiyi nerede duymak istersin?
+إشعارات البرنامج	Uygulama bildirimleri
+كل إشعارات Windows	Tüm Windows bildirimleri
+تعذّر تغيير صوت إشعارات Windows: 	Windows bildirim sesi değiştirilemedi: 
+صار «	“
+» صوت كل إشعارات Windows	” artık tüm Windows bildirimlerinin sesi
+» صوت إشعارات البرنامج	” artık uygulamanın bildirim sesi
+رجع صوت الإشعارات كما كان	Bildirim sesleri eskisi gibi
+الإشعارات بأصواتها الأصلية.	Bildirimler özgün seslerini kullanıyor.
+إشعارات البرنامج وإشعارات Windows برياكشن من اختيارك.	Uygulama ve Windows bildirimleri seçtiğin tepkiyi kullanıyor.
+إشعارات البرنامج برياكشن من اختيارك.	Uygulama bildirimleri seçtiğin tepkiyi kullanıyor.
+إشعارات Windows برياكشن من اختيارك.	Windows bildirimleri seçtiğin tepkiyi kullanıyor.
+صوت الإشعارات	Bildirim sesi
+لتغييره: افتح قائمة ⋯ على أي رياكشن واختر «تعيين كإشعار».	Değiştirmek için bir tepkinin ⋯ menüsünü açıp “Bildirim sesi yap”ı seç.
+إعادة تعيين صوت الإشعارات	Bildirim seslerini sıfırla
+التجديد التلقائي	Otomatik yenileme
+يتجدد ويُخصم تلقائيًا في {0}.	{0} tarihinde otomatik yenilenip tahsil edilir.
+لن يتجدد. يبقى Pro حتى {0}.	Yenilenmeyecek. Pro {0} tarihine kadar sürer.
+إيقاف التجديد التلقائي؟	Otomatik yenileme durdurulsun mu?
+يبقى Pro يعمل حتى {0} ثم يتوقف، ولن يُخصم منك شيء بعدها. تستطيع تشغيل التجديد مرة أخرى قبل ذلك التاريخ.	Pro {0} tarihine kadar çalışır, sonra durur ve ücret alınmaz. O tarihten önce yenilemeyi yeniden açabilirsin.
+إيقاف التجديد	Yenilemeyi durdur
+عاد التجديد التلقائي	Otomatik yenileme yeniden açık
+سيتجدد Pro ويُخصم تلقائيًا في {0}.	Pro {0} tarihinde yenilenip tahsil edilecek.
+Google يحفظ إعداداتك في حسابك. Discord يُظهر اسمك وصورتك فقط.	Google ayarlarını hesabına kaydeder. Discord yalnız adını ve fotoğrafını gösterir.
+المتابعة عبر Microsoft	Microsoft ile devam et
+الدخول عبر {0} غير مجهّز بعد في هذه النسخة.	Bu sürümde {0} ile giriş henüz kurulu değil.
+الدخول عبر Microsoft غير مجهّز بعد في هذه النسخة.	Bu sürümde Microsoft ile giriş henüz kurulu değil.
+رفض Microsoft تسجيل الدخول. حاول مرة أخرى.	Microsoft girişi reddetti. Tekrar dene.
+افتح Microsoft Entra	Microsoft Entra'yı aç
+1. افتح Microsoft Entra ← App registrations ← New registration وسمّه JesseMode.\n2. في Supported account types اختر الحسابات الشخصية وحسابات العمل.\n3. في Redirect URI اختر Public client/native وضع هذا العنوان:	1. Microsoft Entra › Uygulama kayıtları › Yeni kayıt'ı açıp adını JesseMode koy.\n2. Hesap türlerinde kişisel ve iş hesaplarını seç.\n3. Yönlendirme URI'sinde Genel istemci/yerel'i seçip bu adresi gir:
+4. انسخ Application (client) ID والصقه هنا. لا تضع Client Secret.	4. Uygulama (istemci) kimliğini kopyalayıp buraya yapıştır. İstemci parolası kullanma.
+اختصارات هذه الصفحة	Bu sayfanın kısayolları
+تغيّرها من الإعدادات ‹ الاختصارات.	Ayarlar › Kısayollar'dan değiştir.
+Pro ينتهي: للأبد.	Pro biter: asla.
+Pro ينتهي في {0}.	Pro {0} tarihinde biter.
+لنقلها إلى جهاز آخر، سجّل الدخول بحساب Google.	Başka bilgisayara taşımak için Google ile giriş yap.
+بطاقة أو PayPal أو Apple Pay أو Google Pay. الدفع آمن عبر Paddle، واسترداد كامل خلال {0} أيام.	Kart, PayPal, Apple Pay veya Google Pay. Paddle ile güvenli ödeme, {0} gün içinde tam iade.
+راسل الدعم	E-posta desteği
+رجعت إلى الباقة المجانية. إن كان قد خُصم مبلغ فسيعود إليك كاملًا خلال أيام.	Ücretsiz plana döndün. Ücret alındıysa tamamı birkaç günde iade edilir.
+رجوع	Geri
+رقم Pro الخاص بك: 	Pro kimliğin: 
+رقم Pro الخاص بك:	Pro kimliğin:
+سنوي	yıllık
+شهري	aylık
+آخر كلمة من مزايا Pro	“Son söz” bir Pro özelliğidir
+عندك سؤال أو مشكلة، أو تحتاج مساعدة في اشتراك Pro؟ راسلنا وسنرد عليك.	Sorun, sorunun veya Pro için yardıma ihtiyacın mı var? Yaz, yanıtlayalım.
+فيديو ولقطات بدقة أعلى من 720p وأسرع من 60 FPS	720p ve 60 FPS üstü video ve Anlar
+كل المزايا مفتوحة الآن. شكرًا لدعمك!	Tüm özellikler açık. Desteğin için teşekkürler!
+كل المزايا مفتوحة الآن.	Tüm özellikler açık.
+كل سنة	yılda
+كل شهر	ayda
+لا يوجد اشتراك لإلغائه.	İptal edilecek abonelik yok.
+لقد تجاوزت المدة المحددة	İzin verilen süre geçti
+ليس الآن	Şimdi değil
+متابعة إلى الدفع	Ödemeye geç
+محاولات كثيرة. انتظر دقيقة ثم حاول مرة أخرى.	Çok fazla deneme. Bir dakika bekle.
+مدى الحياة	Ömür boyu
+مرة واحدة	bir kez
+من مزايا Pro. افتح JesseMode للاشتراك.	Pro özelliği. Abone olmak için JesseMode'yu aç.
+ميزة Pro	Pro özelliği
+ميزة Pro. اضغط للاشتراك.	Pro özelliği. Abone olmak için tıkla.
+نجلب الأسعار…	Fiyatlar alınıyor…
+نسخ البريد	E-postayı kopyala
+نسخ رقم Pro	Pro kimliğini kopyala
+نسخ	Kopyala
+نفتح صفحة الدفع الآمنة…	Güvenli ödeme sayfası açılıyor…
+نُسخ البريد	E-posta kopyalandı
+نُسخ رقم Pro	Pro kimliği kopyalandı
+وفّر {0}%	%{0} tasarruf
+يبقى Pro يعمل حتى نهاية المدة المدفوعة، ولن يُخصم منك شيء بعدها.	Pro ödenen dönemin sonuna kadar sürer, yeniden ücret alınmaz.
+يتجدد الاشتراك تلقائيًا حتى تلغيه من الإعدادات.	Abonelik Ayarlar'dan iptal edene kadar kendiliğinden yenilenir.
+يمكنك إيقاف التجديد التلقائي: يبقى Pro يعمل حتى {0} ثم ترجع إلى الباقة المجانية، دون خصم جديد.	Yenilemeyi kapatabilirsin: Pro {0} tarihine kadar sürer, sonra yeni ücret olmadan ücretsiz plana dönersin.
+يمكنك الإلغاء واسترداد المبلغ حتى {0}.	{0} tarihine kadar iadeli iptal edebilirsin.
+يمكنك الإلغاء واسترداد المبلغ كاملًا خلال {0} أيام من الدفع أو التجديد.	Ödeme veya yenilemeden sonraki {0} gün içinde tam iadeyle iptal edebilirsin.
+ينتهي Pro الآن وترجع إلى الباقة المجانية، ويُعاد إليك المبلغ كاملًا إلى طريقة الدفع نفسها خلال أيام.	Pro şimdi biter ve ücretsiz plana dönersin. Tutarın tamamı birkaç günde aynı ödeme yöntemine döner.
+استخدم الكود	Kodu kullan
+استخدمت هذا الكود من قبل.	Bu kodu zaten kullandın.
+اكتب الكود الذي وصلك من JesseMode لتحصل على Pro بدون دفع.	Ödemeden Pro almak için JesseMode'nun verdiği kodu yaz.
+الكود	Kod
+انتهى هذا الكود أو استُخدم كله.	Kodun süresi dolmuş veya tükenmiş.
+عندك كود خصم؟	İndirim kodun var mı?
+عندك كود هدية؟	Hediye kodun var mı?
+كود هدية	Hediye kodu
+نتحقق من الكود…	Kod kontrol ediliyor…
+هذا الكود غير صحيح. تأكد منه وحاول مرة أخرى.	Kod yanlış. Kontrol edip tekrar dene.
+عجلة الرياكشنات	Tepki çarkı
+عجلة الرياكشنات (اضغط مع الاستمرار)	Tepki çarkı (basılı tut)
+شغّل عجلة الرياكشنات	Tepki çarkını aç
+عدد الرياكشنات	Çarktaki tepkiler
+العد قبل التشغيل (ث)	Çalmadan önce geri sayım (sn)
+فورًا	Hemen
+سرعة المؤشر	İmleç hızı
+حجم العجلة	Çark boyutu
+لا توجد رياكشنات في العجلة بعد. أضف رياكشنات من صفحة الرياكشنات.	Çark için henüz tepki yok. Tepkiler sayfasından ekle.
+اضغط الاختصار مع الاستمرار: تظهر العجلة وسط الشاشة، والماوس يحرّك المؤشر بدل السهم. أفلت الاختصار ليعمل الرياكشن الذي يشير إليه بعد العد، أو اضغط الزر الأيسر لاختياره، أو Esc للإلغاء. تأخذ العجلة أول الرياكشنات بترتيب صفحة الرياكشنات، من الأعلى مع عقارب الساعة. الدائرة السفلية × تلغي بلا تشغيل.	Kısayolu basılı tut: çark ekranın ortasında belirir, fare ok yerine çarkın imlecini oynatır. Bırakınca geri sayımdan sonra gösterilen tepki çalar, seçmek için sol tıkla, iptal için Esc'ye bas. Çark ilk tepkileri sayfa sırasıyla, üstten saat yönünde alır. Alttaki × dairesi çalmadan iptal eder.
+تم تسجيل الدخول	Giriş yaptın
+أُلغي تسجيل الدخول	Giriş iptal edildi
+سجّلت الدخول عبر {0}، ورجعناك إلى JesseMode.	{0} ile giriş yaptın, seni JesseMode'ya döndürdük.
+لم يتغيّر شيء. ارجع إلى JesseMode وحاول مرة أخرى متى شئت.	Hiçbir şey değişmedi. JesseMode'ya dönüp istediğinde dene.
+أغلق هذه الصفحة من المتصفح، أو اضغط Ctrl+W.	Bu sayfayı tarayıcıda kapat veya Ctrl+W'ye bas.
+يمكنك إغلاق هذه الصفحة الآن.	Bu sayfayı kapatabilirsin.
+إغلاق الصفحة	Sayfayı kapat
+مغيّر صوت ومكسر ورياكشنات لـ Windows	Windows için ses değiştirici, mikser ve tepkiler
+تم تسجيل الدخول في المتصفح	Tarayıcıda giriş yapıldı
+نكمل هنا…	Burada tamamlanıyor…
+الأنماط الجاهزة للمايك	Mikrofon ön ayarları
+احفظ تعديلاتك على هذا النمط	Değişiklikleri bu ön ayara kaydet
+قياس حي لصوتك	Sesinin canlı ölçümü
+أرقام تُقاس الآن من صوتك الحقيقي، لا تقديرات. «ضوضاء الغرفة» مستواها حين تسكت، و«حُذف منها» كم خفّضتها التنقية، و«نقاء الصوت» كم يعلو كلامك فوق الضوضاء قبل التنقية وبعدها. كلما زاد الرقم كان صوتك أوضح.	Tahmin değil, gerçek sesinde şu an ölçülen sayılar. “Oda gürültüsü” sessizkenki düzey, “Giderilen” temizliğin aldığı, “Ses netliği” sesinin gürültünün ne kadar üstünde olduğu (önce ve sonra). Yüksek olan daha nettir.
+المايك يقطع الصوت (Clipping): اخفض مستوى المايك في إعدادات Windows، فهذا لا يُصلَح بعد التسجيل.	Mikrofonun patlıyor: Windows ayarlarından düzeyini kıs. Patlama sonradan düzeltilemez.
+كل الإعدادات الجاهزة…	Tüm ön ayarlar…
+تم حفظ التعديلات	Değişiklikler kaydedildi
+أدنى	En az
+أقصى	En çok
+الحماية من التشويش تعمل: 	Patlama koruması: 
+المايك لا يعمل الآن، فلا شيء يُقاس.	Mikrofon etkin değil, ölçüm yok.
+تكلّم قليلًا ثم اسكت لحظة، لنقيس الغرفة وصوتك…	Biraz konuş, sonra odayı ve sesini ölçmek için bir an sus…
+ضوضاء الغرفة: {0} dB   ·   حُذف منها: {1} dB	Oda gürültüsü: {0} dB   ·   Giderilen: {1} dB
+نقاء الصوت: {0} dB قبل التنقية ← {1} dB بعدها	Ses netliği: önce {0} dB → sonra {1} dB
+متوازن	Dengeli
+بث إذاعي - صوت حاد	Radyo: ince ses
+بث إذاعي - صوت غليظ	Radyo: kalın ses
+وضوح - صوت حاد	Netlik: ince ses
+وضوح - صوت غليظ	Netlik: kalın ses
+أقل خنّة	Daha az genizden
+يسمعه من معك	Başkaları duyar
+عند تشغيل صوت محفوظ يخرج مع المايك، فيسمعه من معك في الديسكورد أو اللعبة. أوقفه لتسمعه أنت فقط.	Kayıtlı ses mikrofonundan çalar, Discord'da veya oyunda duyulur. Yalnız sen duymak için kapat.
+الأصوات المحفوظة تسمعها أنت فقط	Artık kayıtlı sesleri yalnız sen duyuyorsun
+الأصوات المحفوظة تخرج مع المايك	Kayıtlı sesler artık mikrofonundan çalıyor
+تشغيل المقتطفات وإيقافها	Anlar'ı aç veya kapat
+بدون اختصار	Kısayol yok
+المقتطفات: تشغيل وإيقاف	Anlar: aç ve kapat
+المقتطفات تعمل الآن	Anlar açık
+توقفت المقتطفات	Anlar kapalı
+المقتطفات	Anlar
+الاشتراك يحتاج حساب Google. أنت داخل الآن بحساب {0}، فادخل بحساب Google لتكمل.	Pro için Google hesabı gerekir. {0} ile giriş yaptın; devam etmek için Google ile gir.
+سجّل الدخول بحساب Google أولًا: الاشتراك يُربط بحسابك، فيعمل على أجهزتك وتسترجعه متى شئت.	Önce Google ile gir: Pro hesabına bağlıdır, bilgisayarlarında çalışır ve istediğinde geri alırsın.
+الدخول بحساب Google	Google ile giriş yap
+أين الأيقونة الصغيرة؟	Küçük simge nerede?
+الأيقونة الصغيرة مخفية	Küçük simge gizli
+أخفيت الأيقونة الصغيرة التي تظهر يسار الشاشة. لإظهارها مرة أخرى اضغط «أظهرها الآن»، أو فعّلها من الإعدادات.	Ekranın solundaki küçük simgeyi gizledin. Geri getirmek için “Şimdi göster”e bas veya Ayarlar'dan aç.
+أخفيت الأيقونة الصغيرة التي تظهر يسار الشاشة. لإظهارها مرة أخرى اضغط الاختصار:	Ekranın solundaki küçük simgeyi gizledin. Geri getirmek için bu kısayola bas:
+أظهرها الآن	Şimdi göster
+الاشتراك يحتاج حساب Google. سجّل الخروج ثم ادخل بحساب Google.	Pro için Google hesabı gerekir. Çıkış yapıp Google ile gir.

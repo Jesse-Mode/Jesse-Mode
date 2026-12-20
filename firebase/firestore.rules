@@ -1,0 +1,59 @@
+rules_version = '2';
+// Jesse Mode community sounds.
+//   sounds/{id}  the sound's card: name, status ("pending" until a reviewer approves it), uploader, size, type
+//   audio/{id}   the sound itself (bytes), under the same id
+//   admins/{uid} the reviewers: add a document here by hand (in the Firebase console) with your own user id
+// Anyone signed in (the app signs in anonymously) may send a sound; it stays hidden until a reviewer approves it.
+// Everybody may read approved sounds. Only reviewers see pending ones, approve them or delete them.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function reviewer() { return signedIn() && exists(/databases/$(db)/documents/admins/$(request.auth.uid)); }
+    function approved(id) { return get(/databases/$(db)/documents/sounds/$(id)).data.status == 'approved'; }
+
+    match /sounds/{id} {
+      allow read: if resource.data.status == 'approved' || reviewer();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['name', 'status', 'uid', 'size', 'ext', 'pic'])
+        && (!('pic' in request.resource.data) || request.resource.data.pic is bool)
+        && request.resource.data.status == 'pending'
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 40
+        && request.resource.data.ext in ['mp3', 'wav', 'm4a', 'flac']
+        && request.resource.data.size is int && request.resource.data.size > 0 && request.resource.data.size <= 750000;
+      allow update: if reviewer() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'name'])
+        && request.resource.data.status in ['pending', 'approved'];
+      allow delete: if reviewer();
+    }
+
+    match /audio/{id} {
+      allow read: if reviewer() || approved(id);
+      // only the one who sent the card sends its sound, once, and it can never be replaced
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['data', 'uid'])
+        && request.resource.data.uid == request.auth.uid
+        && get(/databases/$(db)/documents/sounds/$(id)).data.uid == request.auth.uid
+        && get(/databases/$(db)/documents/sounds/$(id)).data.status == 'pending'
+        && request.resource.data.data is bytes && request.resource.data.data.size() <= 750000;
+      allow delete: if reviewer();
+    }
+
+    // the sound's picture, under the same id; sent by the one who sent the card
+    match /pics/{id} {
+      allow read: if reviewer() || approved(id);
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['data', 'uid'])
+        && request.resource.data.uid == request.auth.uid
+        && get(/databases/$(db)/documents/sounds/$(id)).data.uid == request.auth.uid
+        && get(/databases/$(db)/documents/sounds/$(id)).data.status == 'pending'
+        && request.resource.data.data is bytes && request.resource.data.data.size() <= 100000;
+      allow delete: if reviewer();
+    }
+
+    // Jesse Mode Pro (users, trials, trialDevices, proIds, events, gifts, settings, adminLog) has no rule here on purpose: nobody can read or write it from outside.
+    // Only the Pro server (the server folder, on Netlify) touches it, with its service account, which these rules do not limit.
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid; // the review site checks that you are a reviewer
+    }
+  }
+}

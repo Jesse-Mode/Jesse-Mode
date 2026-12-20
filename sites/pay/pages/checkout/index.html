@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Jesse Mode Pro</title>
+<meta name="theme-color" content="#E80028">
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")</script>
+<style>
+  body{min-height:100vh;display:grid;place-items:center}
+  .card{width:min(520px,92vw);margin:40px auto;padding:38px 34px;border-radius:24px;background:var(--panel);border:1px solid var(--line);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.25);position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:-120px -40px auto;height:260px;background:radial-gradient(260px 140px at 50% 60%,var(--glow),transparent 70%);pointer-events:none}
+  .card section{padding:0}
+  .mark{display:block;width:84px;height:84px;margin:0 auto 12px}
+  .badge{display:inline-block;padding:3px 12px;border-radius:99px;background:var(--red);color:#fff;font-weight:700;font-size:14px;letter-spacing:.5px}
+  h1{font-size:28px;margin:14px 0 6px}
+  p{color:var(--soft);margin:6px 0}
+  .card .en{direction:ltr;color:var(--dim);font-size:15px;border:0}
+  .spin{width:34px;height:34px;margin:22px auto 4px;border-radius:50%;border:3px solid var(--track);border-top-color:var(--red);animation:r 1s linear infinite}
+  @keyframes r{to{transform:rotate(1turn)}}
+  .ok{width:64px;height:64px;margin:18px auto 4px;border-radius:50%;background:#1fa463;display:grid;place-items:center;animation:pop .4s cubic-bezier(.2,.9,.3,1.4) both}
+  .ok svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  @keyframes pop{from{transform:scale(.3);opacity:0}}
+  .hide{display:none}
+  .small{font-size:13px;color:var(--dim);margin-top:18px}
+</style>
+</head>
+<body>
+<main class="card">
+  <svg class="mark" viewBox="0 0 1024 1024" aria-hidden="true">{{mark}}</svg>
+  <span class="badge">PRO</span>
+
+  <section id="wait">
+    <h1>جارٍ فتح صفحة الدفع</h1>
+    <p>الدفع آمن عبر Paddle. لا يصل رقم بطاقتك إلى Jesse Mode.</p>
+    <p class="en">Opening the secure checkout…</p>
+    <div class="spin"></div>
+  </section>
+
+  <section id="done" class="hide">
+    <div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1>تم! أهلًا بك في Pro</h1>
+    <p>ارجع إلى Jesse Mode، ستُفعَّل الباقة وحدها خلال ثوانٍ. يمكنك إغلاق هذه الصفحة.</p>
+    <p class="en">Done! Go back to Jesse Mode: Pro turns on by itself in a few seconds.</p>
+  </section>
+
+  <section id="closed" class="hide">
+    <h1>لم يكتمل الدفع</h1>
+    <p>أغلقت صفحة الدفع. للمحاولة مرة أخرى اضغط «اشترك في Pro» داخل البرنامج.</p>
+    <p class="en">The checkout was closed. To try again, press «Get Pro» in Jesse Mode.</p>
+  </section>
+
+  <section id="stuck" class="hide">
+    <h1>تعذّر فتح صفحة الدفع</h1>
+    <p>قد يكون مانع الإعلانات أوقفها، أو انقطع الإنترنت. أوقفه لهذه الصفحة ثم حدّثها. لم يُخصم منك شيء.</p>
+    <p class="en">The checkout could not open. Turn off your ad blocker for this page, then reload it. You were not charged.</p>
+  </section>
+
+  <section id="bad" class="hide">
+    <h1>افتح هذه الصفحة من البرنامج</h1>
+    <p>الاشتراك يبدأ من Jesse Mode: الإعدادات ← الحساب ← اشترك في Pro.</p>
+    <p class="en">Start from Jesse Mode: Settings › Account › Get Pro.</p>
+  </section>
+
+  <p class="small">الدعم: <a href="mailto:{{support}}">{{support}}</a></p>
+</main>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+(function () {
+  var show = function (id) { ["wait", "done", "closed", "stuck", "bad"].forEach(function (x) { document.getElementById(x).classList.toggle("hide", x !== id); }); };
+  // The checkout is made by the Jesse Mode server (price and account fixed there): it comes as ?_ptxn=txn_...
+  if (!/[?&]_ptxn=txn_[a-z0-9]+/i.test(location.search)) { show("bad"); return; }
+  // Paddle did not load (no internet, or an ad blocker stopped it)
+  if (!window.Paddle) { show("stuck"); return; }
+  var env = "{{paddleEnv}}", paid = false;
+  if (env === "sandbox") Paddle.Environment.set("sandbox");
+  // Paddle Retain: the Paddle customer id (ctm_...) the server adds for a returning customer
+  var ctm = (location.search.match(/[?&]ctm=(ctm_[a-z0-9]+)/i) || [])[1];
+  var init = {
+    token: "{{paddleToken}}", // public: it can only open a checkout
+    checkout: { settings: { displayMode: "overlay", theme: document.documentElement.dataset.theme === "light" ? "light" : "dark", locale: (navigator.language || "ar").slice(0, 2), allowLogout: false } },
+    eventCallback: function (e) {
+      if (e.name === "checkout.completed") { paid = true; show("done"); }
+      else if (e.name === "checkout.closed" && !paid) show("closed");
+      else if (e.name === "checkout.error" && !paid) show("stuck");
+    }
+  };
+  if (ctm) init.pwCustomer = { id: ctm };
+  Paddle.Initialize(init);
+})();
+</script>
+</body>
+</html>

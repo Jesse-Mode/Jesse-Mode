@@ -1,0 +1,4 @@
+LIBRARY JesseModeVoice
+EXPORTS
+    DllGetClassObject PRIVATE
+    DllCanUnloadNow PRIVATE

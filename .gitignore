@@ -1,0 +1,24 @@
+# The old program this one was copied from. Delete the folder when it is no longer needed
+JeffVoice/
+
+# Secrets: never in the repository (this folder is public on GitHub). Keep your own backup of keys/
+keys/*
+!keys/README.md
+!keys/*-public.xml
+*.pfx
+.env
+.env.*
+
+# Made by the build
+build/
+dist/
+apo/bin/
+sites/*/public/
+sites/pay/links.json
+node_modules/
+.netlify/
+*.exe
+*.sig
+*.msix
+*.log
+.claude/settings.local.json

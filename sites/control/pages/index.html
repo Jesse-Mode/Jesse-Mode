@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Jesse Mode - التحكم</title>
+<link rel="icon" href="logo.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="control.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="head"><img src="logo.png" alt=""><h1>التحكم في Jesse Mode</h1><span class="who" id="who"></span><button id="out" hidden>تسجيل الخروج</button></div>
+
+  <div class="box" id="gate">
+    <p>هذه الصفحة لفريق Jesse Mode فقط: المشتركون والأسعار والأكواد لصاحب البرنامج، ومراجعة أصوات المكتبة للمراجعين.</p>
+    <button class="red" id="in">سجّل الدخول بحساب Google</button>
+    <p class="warn" id="gateMsg" role="status"></p>
+  </div>
+
+  <div id="panel" hidden>
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-t="over">نظرة عامة</button>
+      <button role="tab" data-t="users">المشتركون</button>
+      <button role="tab" data-t="prices">الباقات والأسعار</button>
+      <button role="tab" data-t="disc">أكواد الخصم</button>
+      <button role="tab" data-t="gifts">أكواد الهدايا</button>
+      <button role="tab" data-t="lib">مكتبة الأصوات</button>
+      <button role="tab" data-t="reports">البلاغات</button>
+      <button role="tab" data-t="announce">الإعلان</button>
+      <button role="tab" data-t="log">السجل</button>
+      <span class="grow"></span>
+      <button id="pinBtn">تغيير PIN</button><button id="again" title="تحديث" aria-label="تحديث">↻</button>
+    </div>
+
+    <!-- overview -->
+    <section data-p="over" hidden>
+      <div class="row gap"><label>المدة<select id="days"><option value="7">آخر 7 أيام</option><option value="30" selected>آخر 30 يومًا</option><option value="90">آخر 90 يومًا</option><option value="365">آخر سنة</option></select></label></div>
+      <div id="overBody"></div>
+    </section>
+
+    <!-- subscribers -->
+    <section data-p="users" hidden>
+      <div class="row gap">
+        <input id="find" class="grow" type="search" placeholder="ابحث برقم Pro (JM-…) أو البريد أو رقم الحساب" aria-label="بحث">
+        <button id="findBtn">بحث</button>
+        <label class="inline"><input type="checkbox" id="onlyPro" checked> من اشترك فقط</label>
+      </div>
+      <div class="box scroll" id="usersBody"></div>
+    </section>
+
+    <!-- prices -->
+    <section data-p="prices" hidden>
+      <div class="box">
+        <h2>الباقات والأسعار</h2>
+        <p class="sub">السعر الجديد يُطبَّق على المشتركين الجدد فقط. من اشترك قبل ذلك يبقى على سعره حتى يلغي. يظهر السعر الجديد في البرنامج والمواقع خلال ساعة.</p>
+        <div id="pricesBody"></div>
+      </div>
+    </section>
+
+    <!-- discount codes -->
+    <section data-p="disc" hidden>
+      <div class="box">
+        <h2>كود خصم جديد</h2>
+        <div class="row">
+          <label>الكود<input id="dCode" class="ltr up" maxlength="32" placeholder="RAMADAN25"></label>
+          <label>النوع<select id="dType"><option value="percentage">نسبة %</option><option value="flat">مبلغ ثابت</option></select></label>
+          <label>القيمة<input id="dAmount" class="ltr w100" inputmode="decimal" placeholder="25"></label>
+          <label>عدد مرات الاستخدام<input id="dLimit" class="w130" type="number" min="0" placeholder="بلا حد"></label>
+          <label>ينتهي في<input id="dExpires" type="date"></label>
+        </div>
+        <div class="row">
+          <label class="inline"><input type="checkbox" class="dPlan" value="monthly" checked> شهري</label>
+          <label class="inline"><input type="checkbox" class="dPlan" value="yearly" checked> سنوي</label>
+          <label class="inline"><input type="checkbox" class="dPlan" value="lifetime" checked> مدى الحياة</label>
+          <label class="inline"><input type="checkbox" id="dRecur"> يتكرر مع التجديد</label>
+          <label id="dMonthsL" hidden>لعدد دورات<input id="dMonths" class="w100" type="number" min="0" placeholder="دائمًا"></label>
+          <label class="grow">ملاحظة لك<input id="dNote" maxlength="200"></label>
+          <button class="red" id="dMake">أنشئ الكود</button>
+        </div>
+        <p class="sub">يكتبه المستخدم في البرنامج قبل الدفع. بدون «يتكرر» يُخصم من أول دفعة فقط. الكود لـ Jesse Mode وحده، ولا يعمل مع منتجاتك الأخرى في Paddle.</p>
+      </div>
+      <div class="box scroll" id="discBody"></div>
+    </section>
+
+    <!-- gift codes -->
+    <section data-p="gifts" hidden>
+      <div class="box">
+        <h2>أكواد هدايا جديدة</h2>
+        <div class="row">
+          <label>المدة<select id="gDays"><option value="7">أسبوع</option><option value="30" selected>شهر</option><option value="90">3 أشهر</option><option value="365">سنة</option><option value="0">مدى الحياة</option></select></label>
+          <label>كم كود<input id="gCount" class="w100" type="number" min="1" max="200" value="1"></label>
+          <label>كم مستخدم لكل كود<input id="gUses" class="w130" type="number" min="1" value="1"></label>
+          <label>صالح حتى<input id="gExpires" type="date"></label>
+          <label>كود من اختيارك (اختياري)<input id="gCode" class="ltr up" maxlength="40" placeholder="GIFT-…"></label>
+          <label class="grow">ملاحظة لك<input id="gNote" maxlength="200" placeholder="مثلًا: مسابقة Discord"></label>
+          <button class="red" id="gMake">أنشئ</button>
+        </div>
+        <p class="sub">يكتبه المستخدم في البرنامج فيحصل على Pro للمدة المختارة بدون دفع. كل حساب يستخدم الكود مرة واحدة.</p>
+        <div id="gMade"></div>
+      </div>
+      <div class="box scroll" id="giftsBody"></div>
+    </section>
+
+    <!-- the community library -->
+    <section data-p="lib" hidden>
+      <div class="tabs" role="group" aria-label="أي الأصوات">
+        <button data-s="pending" class="on">بانتظار المراجعة<span class="count" id="nPending"></span></button>
+        <button data-s="approved">في المكتبة<span class="count" id="nApproved"></span></button>
+        <button data-s="all">الكل<span class="count" id="nAll"></span></button>
+        <input id="libFind" class="grow" type="search" placeholder="ابحث بالاسم…" aria-label="ابحث بالاسم">
+      </div>
+      <div class="bulk">
+        <label class="pick"><input type="checkbox" id="pickAll"> حدّد الكل</label>
+        <span class="grow" id="picked"></span>
+        <button id="okSel" class="red" disabled>اقبل المحدد</button>
+        <button id="backSel" disabled>أعد المحدد للمراجعة</button>
+        <button id="delSel" class="bad" disabled>احذف المحدد</button>
+      </div>
+      <div id="libBody"></div>
+    </section>
+
+    <!-- problem reports from the app -->
+    <section data-p="reports" hidden>
+      <div class="box"><h2>البلاغات</h2><p class="sub">ما يرسله المستخدمون من «أبلغ عن مشكلة» في البرنامج، الأحدث أولًا. يصلك كل بلاغ بالإيميل أيضًا.</p></div>
+      <div id="reportsBody"></div>
+    </section>
+
+    <!-- the announcement shown at every app start -->
+    <section data-p="announce" hidden>
+      <div class="box">
+        <h2>الإعلان</h2>
+        <p class="sub">يظهر للمستخدمين في نافذة عند كل تشغيل للبرنامج (ليس في أول تشغيل)، مع زر OK.</p>
+        <div class="row">
+          <label>الصورة<input id="aFile" type="file" accept="image/*"></label>
+          <label class="inline"><input id="aOn" type="checkbox"> مفعّل</label>
+          <button class="small" id="aClear">بدون صورة</button>
+        </div>
+        <img id="aPrev" alt="صورة الإعلان" hidden>
+        <div class="row"><label class="grow">نص (اختياري)<textarea id="aText" maxlength="500" rows="3"></textarea></label></div>
+        <div class="row"><button class="red" id="aSave">حفظ</button><span class="sub" id="aMsg"></span></div>
+      </div>
+    </section>
+
+    <!-- log -->
+    <section data-p="log" hidden><div class="box scroll" id="logBody"></div></section>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="ask" id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askMsg"><form class="card" id="askForm"><div id="askMsg"></div><input id="askPin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" hidden><div class="acts"><button class="red" id="askYes" type="submit">تأكيد</button><button id="askNo" type="button">تراجع</button></div></form></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

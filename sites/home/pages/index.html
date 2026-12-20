@@ -1,0 +1,145 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jesse Mode — مغيّر صوت ومكسر ورياكشنات لـ Windows</title>
+<meta name="description" content="Jesse Mode برنامج لنظام Windows، مجاني: مغيّر صوت مباشر، رياكشنات، مكسر لصوت كل برنامج، تنقية المايك، وتسجيل الشاشة.">
+<meta name="theme-color" content="#E80028">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#top" aria-label="Jesse Mode"><svg class="logo" viewBox="0 0 1024 1024" width="34" height="34" aria-hidden="true">{{mark}}</svg><span>Jesse Mode</span></a>
+  <nav><a href="#features">المزايا</a><a href="#pro">Pro والأسعار</a><a href="#start">التشغيل</a><a href="#warning">تحذير Windows</a><a href="#faq">أسئلة</a>
+    <button class="mode" type="button" aria-label="بدّل بين الوضع الداكن والفاتح" title="داكن / فاتح"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    <a class="pill" href="#download">تحميل</a></nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="pitch">
+      <div class="lockup" aria-hidden="true">
+        <svg class="j" viewBox="223 197 586 638"><path d="M498,197 L792,197 C804,197 811,206 808,218 L727,603 C697,741 575,835 420,835 C294,835 223,771 223,668 C223,649 225,630 229,613 C233,601 242,592 255,592 L422,592 C434,592 441,600 439,611 C435,638 439,650 465,650 C488,650 501,636 508,604 L553,390 L457,390 C446,390 439,381 441,369 L473,217 C476,206 486,197 498,197 Z"/></svg>
+        <div class="words"><span>JESSE</span><span>MODE</span></div>
+      </div>
+      <h1>صوتك وصوت ألعابك تحت يدك</h1>
+      <p class="lead">غيّر صوتك مباشرة في Discord والألعاب، شغّل رياكشن بضغطة، وارفع صوت اللعبة وأخفض المتصفح — كل برنامج على قناته.</p>
+      <div class="cta" id="download">
+        <a class="btn" href="{{download}}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
+          <span><b>حمّل البرنامج</b><small>لـ Windows 10 و 11 · الإصدار {{version}} · مجاني</small></span>
+        </a>
+        <p class="fine">لا يحتاج صلاحيات المدير. إذا ظهرت شاشة زرقاء من Windows <a href="#warning">هذا ما تفعله</a>. أو حمّله من <a href="{{releases}}">صفحة الإصدارات على GitHub</a>.</p>
+      </div>
+    </div>
+
+    <figure class="desk" aria-label="مكسر تجريبي: اسحب الأشرطة">
+      <div class="desk-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>المكسر</b><small>جرّبه — اسحب أي شريط</small></div>
+      <div class="strips">
+        <div class="strip" data-v="100"><i>🔈</i><b>Master</b><output>100%</output><div class="fader" role="slider" tabindex="0" aria-label="Master" aria-valuemin="0" aria-valuemax="100"><div class="fill"></div><div class="knob"></div></div></div>
+        <div class="strip" data-v="82"><i>🎮</i><b>Game</b><output>82%</output><div class="fader" role="slider" tabindex="0" aria-label="Game" aria-valuemin="0" aria-valuemax="100"><div class="fill"></div><div class="knob"></div></div></div>
+        <div class="strip" data-v="64"><i>💬</i><b>Chat</b><output>64%</output><div class="fader" role="slider" tabindex="0" aria-label="Chat" aria-valuemin="0" aria-valuemax="100"><div class="fill"></div><div class="knob"></div></div></div>
+        <div class="strip" data-v="38"><i>🎵</i><b>Media</b><output>38%</output><div class="fader" role="slider" tabindex="0" aria-label="Media" aria-valuemin="0" aria-valuemax="100"><div class="fill"></div><div class="knob"></div></div></div>
+        <div class="strip mic" data-v="90"><i>🎙️</i><b>Mic</b><output>90%</output><div class="fader" role="slider" tabindex="0" aria-label="Mic" aria-valuemin="0" aria-valuemax="100"><div class="fill"></div><div class="knob"></div></div></div>
+      </div>
+      <figcaption><span class="wave" aria-hidden="true"></span>صوتك الآن: <b>روبوت</b></figcaption>
+    </figure>
+  </section>
+
+  <section id="features" class="features">
+    <h2>ما الذي يفعله</h2>
+    <dl>
+      <div><dt><i>🎙️</i>مغيّر صوت مباشر</dt><dd>روبوت، وحش، شبح، سنجاب وعشرات غيرها. عدّل أي صوت بالأشرطة واحفظه باسمك.</dd></div>
+      <div><dt><i>🔊</i>رياكشنات بضغطة</dt><dd>مكتبة أصوات جاهزة، وأضف ملفاتك بالسحب. يسمعها أصحابك وتسمعها أنت، ولكل صوت اختصار.</dd></div>
+      <div><dt><i>🎚️</i>مكسر لكل برنامج</dt><dd>قنوات Game وChat وMedia وAux. اسحب أي برنامج إلى قناته وتحكم بمستواه وسماعته وChatMix.</dd></div>
+      <div><dt><i>✨</i>مايك نقي</dt><dd>إلغاء ضوضاء بالذكاء الاصطناعي، وأنماط جاهزة لصوت أوضح، ومعادل وبوابة وضاغط، وقياس حي لنقاء صوتك.</dd></div>
+      <div><dt><i>🎬</i>اللحظات والتسجيل</dt><dd>سجّل الشاشة، واحفظ آخر دقيقتين من اللعب بضغطة، وصوّر الشاشة — مع الكاميرا إن أردت.</dd></div>
+      <div><dt><i>⌨️</i>اختصارات في كل مكان</dt><dd>بدّل الصوت وشغّل الرياكشنات واكتم المايك حتى داخل الألعاب والبرنامج مصغّر.</dd></div>
+    </dl>
+  </section>
+
+  <section id="pro" class="features">
+    <h2>المجاني وJesse Mode Pro</h2>
+    <p>البرنامج مجاني بلا حد زمني: مغيّر الصوت كاملًا، والمكسر، وتنقية المايك، والتسجيل حتى 720p و60 FPS، و4 رياكشنات في العجلة، و5 رياكشنات من المكتبة، وملفاتك الخاصة بلا حد. باقة Pro اختيارية، وتفتح:</p>
+    <dl>
+      <div><dt><i>🎬</i>تسجيل أعلى جودة</dt><dd>فيديو ومقتطفات أعلى من 720p وأسرع من 60 FPS، وتعديل المقاطع، و«مقطع للنشر» لتيك توك وريلز وشورتس.</dd></div>
+      <div><dt><i>🔊</i>رياكشنات بلا حد</dt><dd>أكثر من 5 رياكشنات من المكتبة، وأكثر من 4 في العجلة، و«صوت واحد» لتحرير أصواتك ودمجها.</dd></div>
+      <div><dt><i>🎧</i>آخر كلمة</dt><dd>احفظ وأعد ما قاله أصحابك في اللعبة باختصار.</dd></div>
+    </dl>
+    <dl>
+      <div><dt>شهري</dt><dd><b dir="ltr" data-price="monthly">${{monthly}}</b> في الشهر.</dd></div>
+      <div><dt>سنوي</dt><dd><b dir="ltr" data-price="yearly">${{yearly}}</b> في السنة.</dd></div>
+      <div><dt>مدى الحياة</dt><dd><b dir="ltr" data-price="lifetime">${{lifetime}}</b> مرة واحدة.</dd></div>
+    </dl>
+    <p class="fine">الأسعار بالدولار الأمريكي، وقد تُضاف ضريبة حسب بلدك عند الدفع. تشترك من داخل البرنامج: الإعدادات ‹ الحساب ‹ «اشترك في Pro». الدفع عبر Paddle، البائع الرسمي لطلباتنا. إلغاء مع استرداد كامل خلال 7 أيام: <a href="refund.html">سياسة الاسترداد</a> · <a href="terms.html">شروط الاستخدام</a>.</p>
+  </section>
+
+  <section id="start" class="steps">
+    <h2>من التحميل إلى أول جملة بصوت جديد</h2>
+    <ol>
+      <li><b>حمّل وثبّت</b><span>افتح الملف الذي نزل. يُثبَّت لحسابك فقط في ثوانٍ.</span></li>
+      <li><b>جهّز المايك</b><span>عند أول تشغيل يجهّز Jesse Mode مايكك بنفسه، بموافقة واحدة من Windows. لا حاجة لتثبيت أي برنامج آخر.</span></li>
+      <li><b>اختر صوتك وتكلّم</b><span>أبقِ مايكك المعتاد في Discord واللعبة كما هو، وسيسمعون منه صوتك الجديد.</span></li>
+    </ol>
+  </section>
+
+  <section id="warning" class="warn">
+    <div class="warn-text">
+      <h2>إذا قال Windows «Windows protected your PC»</h2>
+      <p>هذه الرسالة تظهر لأي برنامج جديد لم يشترِ صاحبه شهادة توقيع بعد، وليست بسبب فيروس. البرنامج يعمل بلا صلاحيات مدير ولا يفتح أي منفذ على الإنترنت.</p>
+      <ol>
+        <li>اضغط <b>More info</b> تحت النص.</li>
+        <li>سيظهر زر <b>Run anyway</b> — اضغطه.</li>
+      </ol>
+      <p class="small"><b>إذا ظهرت رسالة Smart App Control</b> («Part of this app has been blocked») فلا يوجد زر للتجاوز: هذه الميزة في أجهزة Windows 11 الجديدة تسمح فقط بالبرامج الموقّعة بشهادة مدفوعة، ونعمل على توقيع البرنامج لهذا السبب. حتى يكتمل التوقيع لن يُثبَّت البرنامج على الأجهزة التي تعمل فيها هذه الميزة، ولا ننصح بإيقافها من أجله.</p>
+      <p class="small">إذا أوقف المتصفح التحميل: في Edge افتح التحميلات ← ⋯ ← <b>Keep</b> ← <b>Keep anyway</b>. في Chrome اضغط <b>Keep</b>.</p>
+    </div>
+    <div class="smart" aria-hidden="true">
+      <p class="t">Windows protected your PC</p>
+      <p>Microsoft Defender SmartScreen prevented an unrecognized app from starting.</p>
+      <p class="u"><span class="hint">١</span>More info</p>
+      <div class="sbtns"><span class="run"><span class="hint">٢</span>Run anyway</span><span>Don't run</span></div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <h2>أسئلة</h2>
+    <details><summary>هل البرنامج مجاني؟</summary><p>نعم، مجاني بلا حد زمني وبلا إعلانات، ضمن حدود الباقة المجانية. اشتراك <a href="#pro">Pro</a> اختياري، ويفتح تسجيلًا أعلى جودة ومزايا إضافية.</p></details>
+    <details><summary>كيف أتواصل معكم؟</summary><p>راسلنا على <a href="mailto:{{support}}">{{support}}</a>.</p></details>
+    <details><summary>هل البرنامج آمن؟</summary><p>لا يطلب صلاحيات المدير، ولا يستقبل اتصالات من الإنترنت، ولا يتصل بالإنترنت إلا لما تشرحه <a href="privacy.html">سياسة الخصوصية</a>: البحث عن تحديث، وإعلانات البرنامج، ومكتبة المجتمع، وحسابك إذا سجّلت الدخول. كل تحديث موقّع رقميًا، ولا يُثبَّت إلا بإذنك وبعد التأكد من توقيعه. بيانات الدخول مشفّرة على جهازك ولا يقرأها غير حسابك في Windows.</p></details>
+    <details><summary>لماذا تسجيل الدخول بحساب Google أو Discord أو Microsoft؟</summary><p>هو اختياري. يعرض اسمك وصورتك، ومع Google تُحفظ إعداداتك وأصواتك ورياكشناتك في مجلد خاص بالبرنامج داخل Google Drive لتسترجعها على جهاز آخر. لا يستطيع البرنامج رؤية بقية ملفاتك. مع Discord وMicrosoft يُعرض اسمك وصورتك فقط وتبقى إعداداتك على جهازك، والاشتراك في Pro يحتاج حساب Google.</p></details>
+    <details><summary>كيف أحصل على التحديثات؟</summary><p>تلقائيًا: عند كل تشغيل يبحث البرنامج عن إصدار جديد، فإن وجده سألك قبل أن يثبّته. ويمكنك البحث بنفسك من الإعدادات ← عام ← «ابحث عن تحديث الآن».</p></details>
+    <details><summary>كيف أحذف البرنامج؟</summary><p>من إعدادات Windows ← التطبيقات ← Jesse Mode ← إلغاء التثبيت.</p></details>
+  </section>
+
+  <section lang="en" dir="ltr" class="en">
+    <h2>Jesse Mode for Windows</h2>
+    <p>A voice changer, reaction soundboard, per-app sound mixer, microphone cleaner and screen recorder for Windows 10 and 11. It installs per user without admin rights and opens no network ports. It checks GitHub for updates when it starts and asks before installing one; every update is digitally signed and verified first. Signing in with Google is optional: it shows your name and picture and saves your settings, voices and reactions in a private app folder in your own Google Drive, so you can restore them on another PC. Jesse Mode can only access its own app folder.</p>
+    <p><a href="{{download}}">Download Jesse Mode</a> · <a href="{{repo}}">GitHub</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refund policy</a> · <a href="mailto:{{support}}">Contact</a></p>
+    <p>Jesse Mode is free to use with no time limit. The free version records up to 720p and 60 FPS, with 4 reactions on the wheel and 5 from the library; your own files are unlimited. The optional Jesse Mode Pro removes these limits and adds One Sound (edit and merge sounds), Last word (save what your teammates said), publishing clips and video editing. Prices: <b><span data-price="monthly">${{monthly}}</span>/month</b>, <b><span data-price="yearly">${{yearly}}</span>/year</b>, or <b data-price="lifetime">${{lifetime}}</b> once for lifetime. Taxes may apply at checkout. Payments are handled by Paddle.com, our Merchant of Record; full refund within 7 days.</p>
+  </section>
+</main>
+
+<footer><svg class="logo" viewBox="0 0 1024 1024" width="22" height="22" aria-hidden="true">{{mark}}</svg> Jesse Mode · <a href="{{repo}}">GitHub</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">شروط الاستخدام</a> · <a href="refund.html">الاسترداد</a> · <a href="mailto:{{support}}">تواصل معنا</a></footer>
+<script src="prices.js"></script>
+<script>
+document.querySelector(".mode").onclick=function(){var r=document.documentElement,n=r.dataset.theme==="light"?"dark":"light";r.dataset.theme=n;localStorage.setItem("theme",n)};
+// the demo mixer: faders rise to their level, then follow the pointer and the arrow keys
+document.querySelectorAll(".strip").forEach(function(s,i){
+  var f=s.querySelector(".fader"),o=s.querySelector("output");
+  function set(v){v=Math.max(0,Math.min(100,Math.round(v)));s.style.setProperty("--v",v);o.textContent=v+"%";f.setAttribute("aria-valuenow",v)}
+  s.style.setProperty("--v",0);f.setAttribute("aria-valuenow",0);
+  setTimeout(function(){set(+s.dataset.v)},250+i*90);
+  function at(e){var r=f.getBoundingClientRect();set((r.bottom-e.clientY)/r.height*100)}
+  f.addEventListener("pointerdown",function(e){s.classList.add("live");f.setPointerCapture(e.pointerId);at(e);f.onpointermove=at});
+  f.addEventListener("pointerup",function(){f.onpointermove=null});
+  f.addEventListener("keydown",function(e){var v=+f.getAttribute("aria-valuenow"),d={ArrowUp:5,ArrowRight:5,ArrowDown:-5,ArrowLeft:-5,PageUp:20,PageDown:-20}[e.key];if(d){s.classList.add("live");set(v+d);e.preventDefault()}});
+});
+</script>
+</body>
+</html>

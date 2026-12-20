@@ -1,0 +1,15 @@
+# The payment site and its server (netlify/functions/api.mjs, served at /api/*).
+# Publish from the main folder:  node tools/publish.js pay
+[build]
+  command = "node ../../tools/links.js --need pay"
+  publish = "public"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"

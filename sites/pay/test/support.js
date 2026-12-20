@@ -1,0 +1,63 @@
+// Problem reports and the start announcement
+'use strict';
+const { data, mails, net, ok, post: send, dev, run } = require('./fakes.js');
+data['admins/adm'] = { pro: true };
+const post = (path, body, admin) => send(path, body, admin ? 'owner' : '');
+const reports = () => Object.keys(data).filter((p) => p.startsWith('reports/')).map((p) => data[p]);
+
+run(async () => {
+  await post('/admin/pin', { newPin: '7391' }, true);
+  let r = await post('/report', { device: dev('a'), text: 'الصوت يتقطع', email: 'u@x.com', version: '1.0.0', os: 'Windows 11', log: 'boom' });
+  const m = mails[0] || { body: {}, headers: {} };
+  ok(r.status === 200 && r.body.ok && reports().length === 1 && reports()[0].mailed === true && reports()[0].done === false, 'report saved and mailed');
+  ok(JSON.stringify(m.body.to) === '["help@example.com"]' && m.body.text.includes('الصوت يتقطع') && m.body.text.includes('boom') && m.headers.Authorization === 'Bearer re_test' && m.body.reply_to === 'u@x.com', 'email goes to the developer with the report, and replies go to the user');
+
+  net.mailFails = true;
+  r = await post('/report', { device: dev('b'), text: 'x', version: '1.0.0', os: 'w' });
+  ok(r.status === 200 && r.body.ok && reports().some((x) => x.text === 'x' && x.mailed === false), 'report kept when mail fails');
+  net.mailFails = false;
+
+  delete process.env.RESEND_API_KEY;
+  r = await post('/report', { device: dev('b'), text: 'no key', version: '1.0.0', os: 'w' });
+  ok(r.status === 200 && reports().some((x) => x.text === 'no key' && x.mailed === false), 'report kept when the Resend key is not set');
+  process.env.RESEND_API_KEY = 're_test';
+
+  await post('/report', { device: dev('c'), text: 'y'.repeat(5000), email: 'e'.repeat(300), version: '1.0.0', os: 'w', log: 'l'.repeat(30000) });
+  const big = reports().find((x) => x.text[0] === 'y');
+  ok(big && big.text.length === 2000 && big.log.length === 20000 && big.email.length === 200, 'report parts cut to size');
+
+  const d = dev('d'); let last;
+  for (let i = 0; i < 11; i++) last = await post('/report', { device: d, text: 'r' + i, version: '1.0.0', os: 'w' });
+  ok(last.status === 429 && last.body.error === 'limit' && !reports().some((x) => x.text === 'r10'), '11th report of the day refused');
+
+  r = await post('/report', { device: dev('e'), text: '   ', version: '1.0.0', os: 'w' });
+  const r2 = await post('/report', { device: 'nope', text: 'x', version: '1.0.0', os: 'w' });
+  ok(r.status === 400 && r.body.error === 'text' && r2.status === 400 && r2.body.error === 'device', 'report needs text and a device');
+
+  r = await post('/announce', {});
+  ok(r.status === 200 && r.body.on === false, 'announce empty');
+
+  const img = 'data:image/jpeg;base64,' + 'A'.repeat(1000);
+  r = await post('/admin/announce/save', { on: true, img, text: 'عرض جديد', pin: '7391' }, true);
+  const a = await post('/announce', {});
+  ok(r.status === 200 && r.body.ok && a.body.on === true && a.body.img === img && a.body.text === 'عرض جديد' && a.body.id === r.body.id, 'announce saved and read');
+
+  r = await post('/admin/announce/save', { on: true, img: 'x'.repeat(900001), text: '', pin: '7391' }, true);
+  const r3 = await post('/admin/announce/save', { on: true, img: 'http://evil/x.png', text: '', pin: '7391' }, true);
+  ok(r.status === 413 && r.body.error === 'too_big' && r3.status === 400, 'announce too big or not an image is refused');
+
+  r = await post('/admin/announce/save', { on: true, img: '', text: 'x', pin: '1234' }, true);
+  const r4 = await post('/admin/announce/save', { on: true, img: '', text: 'x', pin: '7391' }, false);
+  ok(r.status === 403 && r4.status === 401, 'announce save needs the admin and the PIN');
+
+  const ad = await post('/admin/announce', {}, true);
+  ok(ad.status === 200 && ad.body.text === 'عرض جديد', 'admin reads the announcement');
+
+  r = await post('/admin/reports', {}, true);
+  const list = r.body.reports || [];
+  ok(r.status === 200 && list.length >= 5 && list.every((x, i) => !i || list[i - 1].at >= x.at) && list[0].id, 'admin reports list, newest first');
+  const id = list[list.length - 1].id;
+  r = await post('/admin/report/done', { id, pin: '7391' }, true);
+  ok(r.status === 200 && data['reports/' + id].done === true, 'admin marks a report done');
+
+});
