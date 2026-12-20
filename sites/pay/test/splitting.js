@@ -14,6 +14,8 @@ run(async () => {
   ok((await start('nobody', 5)).body.error === 'pro', 'only Pro can split');
   const one = await start('u', 60); ok(one.status === 200 && one.body.left === 9 && one.body.of === 10 && one.body.days === 30, 'the first sound: 9 of 10 left');
   ok((await ask('/split/status', 'u', { job: one.body.job })).body.state === 'done', 'and its two parts come back');
+  net.split = { inside: true }; const st = await ask('/split/status', 'u', { job: one.body.job }), part = await ask('/split/file', 'u', { job: one.body.job, part: 'music' }); net.split = {};
+  ok(st.body.state === 'done' && st.body.voice === '' && part.body.data === 'BAUG', 'also when the service puts them inside its answer');
   // a sound of 5 minutes in pieces
   const a = await start('u', 102), b = await start('u', 102, a.body.job), c = await start('u', 100, a.body.job);
   ok(b.status === 200 && c.status === 200 && used('u') === 2 && c.body.left === 8, 'a sound of 5 minutes in 3 pieces counts as one');

@@ -16,6 +16,14 @@ namespace JesseMode
             for (int i = 0; i < n; i++) { int from = (int)((long)(frames - ov) * i / n), to = (int)((long)(frames - ov) * (i + 1) / n) + ov; a[i] = new[] { from, to - from }; }
             return a;
         }
+        // Replicate gives a part as a link, or, when it is small, as the file itself inside the answer (a data: address). Null: it is a link.
+        public static byte[] Inside(string url)
+        {
+            int at = url == null || !url.StartsWith("data:", StringComparison.OrdinalIgnoreCase) ? -1 : url.IndexOf(','); if (at < 0) return null;
+            return url.Substring(0, at).EndsWith(";base64", StringComparison.OrdinalIgnoreCase) ? Convert.FromBase64String(url.Substring(at + 1)) : null;
+        }
+        // What the program's log says of an address: never the whole of it
+        public static string Kind(string url) { Uri u; return string.IsNullOrEmpty(url) ? "none" : url.StartsWith("data:") ? "data, " + url.Length : Uri.TryCreate(url, UriKind.Absolute, out u) ? u.Scheme + "://" + u.Host : "other"; }
         public static float[] Cut(float[] d, int[] piece) { var o = new float[piece[1] * 2]; Array.Copy(d, piece[0] * 2, o, 0, o.Length); return o; }
         // Puts a part that came back into its place; over the overlap the piece before fades out while this one fades in
         public static void Put(float[] all, float[] part, int[] piece)

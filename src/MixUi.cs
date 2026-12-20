@@ -287,9 +287,9 @@ namespace JesseMode
                         if (bad == null) { vraw = MixMp3(voice, 1); mraw = MixMp3(music, 1); } // what the project keeps
                     }
                 }
-                catch (ProException e) { bad = MixSplitError(e); }
+                catch (ProException e) { Program.Log(new Exception("split: " + e.Code)); bad = MixSplitError(e); }
                 catch (TimeoutException) { bad = L.T("استغرق الفصل وقتًا طويلًا. حاول مرة أخرى."); }
-                catch (System.Net.WebException) { bad = L.T("تعذّر الاتصال بالخادم. تأكد من الإنترنت ثم حاول."); }
+                catch (System.Net.WebException e) { Program.Log(e); bad = L.T("تعذّر الاتصال بالخادم. تأكد من الإنترنت ثم حاول."); }
                 catch (OutOfMemoryException) { bad = L.T("الملف كبير جدًا."); }
                 catch (Exception e) { Program.Log(e); bad = L.T("تعذّر فصل هذا الصوت. جرّب صوتًا آخر."); }
                 w.Dispatcher.BeginInvoke(new Action(delegate
@@ -337,10 +337,11 @@ namespace JesseMode
         // One part back from the server: straight from its link, or through the server if the link needs it. Made the same length as the sound.
         static float[] MixFetch(string job, string part, string url, int len, out byte[] raw)
         {
-            byte[] b = null;
-            if (!string.IsNullOrEmpty(url) && url.StartsWith("https://"))
-                try { using (var wc = new System.Net.WebClient()) { wc.Headers["User-Agent"] = "JesseMode"; b = wc.DownloadData(url); } } catch (System.Net.WebException) { b = null; }
-            if (b == null || b.Length < 100) b = Pro.SplitFile(job, part);
+            byte[] b = SplitPieces.Inside(url);
+            if (b == null && !string.IsNullOrEmpty(url) && url.StartsWith("https://"))
+                try { using (var wc = new System.Net.WebClient()) { wc.Headers["User-Agent"] = "JesseMode"; b = wc.DownloadData(url); } } catch (System.Net.WebException e) { Program.Log(e); b = null; }
+            if (b == null || b.Length < 100)
+                try { b = Pro.SplitFile(job, part); } catch (ProException e) { Program.Log(new Exception("split part " + part + " (" + SplitPieces.Kind(url) + "): " + e.Code)); throw; }
             raw = b;
             string p = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "jesse-" + part + "-" + Guid.NewGuid().ToString("N") + ".mp3");
             try

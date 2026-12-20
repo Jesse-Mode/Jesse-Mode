@@ -88,6 +88,7 @@ global.fetch = async (url, o) => {
   if (u.host === 'api.replicate.com') { // net.split: what the splitting service does now
     const say = net.split || {}; if (u.pathname === '/v1/files') return answer(200, { urls: { get: 'https://api.replicate.com/v1/files/f' } });
     if (method === 'POST') return say.refuse ? answer(402, { title: 'Insufficient credit' }) : answer(201, { id: 'jobjobjob' + ++auto });
+    if (say.inside) return answer(200, { status: 'succeeded', output: { vocals: 'data:audio/mpeg;base64,AQID', no_vocals: 'data:audio/mpeg;base64,BAUG' } });
     return answer(200, say.fail ? { status: 'failed' } : { status: 'succeeded', output: { vocals: 'https://replicate.delivery/v', no_vocals: 'https://replicate.delivery/m' } });
   }
   throw new Error('a request to ' + u.host + ' that no test expects');

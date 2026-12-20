@@ -282,6 +282,7 @@ namespace JesseMode
                 Ok(ok, "split " + sec + " s in " + plan.Length + " pieces");
             }
             { var src = VoiceLike(160, 48000 * 250); var whole = new float[src.Length]; foreach (var pc in SplitPieces.Plan(src.Length / 2)) SplitPieces.Put(whole, SplitPieces.Cut(src, pc), pc); double far = 0; for (int i = 0; i < src.Length; i++) far = Math.Max(far, Math.Abs(src[i] - whole[i])); Ok(far < 1e-5, "the pieces join into the same sound"); }
+            Ok(SplitPieces.Inside("data:audio/mpeg;base64,AQID").SequenceEqual(new byte[] { 1, 2, 3 }) && SplitPieces.Inside("https://a.example/x.mp3") == null && SplitPieces.Inside(null) == null && SplitPieces.Inside("data:,x") == null, "a part inside the answer is read, a link is left a link");
             // the reactions wheel: the cancel place is at the bottom, the first reaction is the place nearest the top, and they go clockwise
             for (int wn = 3; wn <= 12; wn++)
             {

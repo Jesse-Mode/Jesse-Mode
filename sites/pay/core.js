@@ -466,8 +466,9 @@ const routes = {
     const st = String(p.status || '');
     if (st === 'succeeded') {
       const o = p.output || {};
-      if (!o.vocals || !o.no_vocals) throw new Fail('split_failed', 502);
-      return { state: 'done', voice: String(o.vocals), music: String(o.no_vocals) };
+      if (!o.vocals || !o.no_vocals) { console.error('split without its parts', job, Object.keys(o).join()); throw new Fail('split_failed', 502); }
+      // a small part can come as the file itself (data:): the program asks for that one through /split/file, so this answer stays small
+      const link = (x) => (/^https:/.test(String(x)) ? String(x) : ''); return { state: 'done', voice: link(o.vocals), music: link(o.no_vocals) };
     }
     if (st === 'failed' || st === 'canceled') { console.error('split failed', job, p.error); await splitBack(uid, job, true); return { state: 'failed' }; }
     return { state: 'working' };
@@ -477,7 +478,9 @@ const routes = {
     const uid = await splitPro(b), job = await splitJob(b, uid); brake('splitfile:' + uid, 10);
     const p = await replicate('GET', '/v1/predictions/' + job), o = (p && p.output) || {};
     const url = b.part === 'voice' ? o.vocals : b.part === 'music' ? o.no_vocals : null;
-    if (!url || !/^https:\/\/([a-z0-9-]+\.)*replicate\.(delivery|com)\//.test(String(url))) throw new Fail('split_failed', 404);
+    const inside = /^data:[^,]*;base64,([A-Za-z0-9+/=]+)$/.exec(String(url || '')); // the file itself
+    if (inside) { if (inside[1].length > 5600000) throw new Fail('split_size', 413); return { data: inside[1] }; }
+    if (!url || !/^https:\/\/([a-z0-9-]+\.)*replicate\.(delivery|com)\//.test(String(url))) { console.error('split part from', String(url || 'nowhere').slice(0, 40)); throw new Fail('split_failed', 404); }
     const r = await fetch(url, { headers: { Authorization: 'Bearer ' + REPLICATE_API_TOKEN.value() } });
     if (!r.ok) throw new Fail('split_failed', 502);
     const buf = Buffer.from(await r.arrayBuffer()); if (buf.length > 4200000) throw new Fail('split_size', 413);
