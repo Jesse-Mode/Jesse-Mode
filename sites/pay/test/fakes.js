@@ -5,7 +5,7 @@ const Module = require('module'), crypto = require('crypto');
 const data = {}, calls = [], mails = [], net = { mailFails: false, discord: {}, google: {}, msKeys: [] };
 let auto = 0;
 const INC = (n) => ({ __inc: n });
-function merge(old, v) { const o = Object.assign({}, old); for (const k of Object.keys(v)) o[k] = v[k] && v[k].__inc !== undefined ? (o[k] || 0) + v[k].__inc : v[k] && typeof v[k] === 'object' && !Array.isArray(v[k]) ? merge(o[k], v[k]) : v[k]; return o; }
+function merge(old, v) { const o = Object.assign({}, old); for (const k of Object.keys(v)) o[k] = v[k] && v[k].__inc !== undefined ? (o[k] || 0) + v[k].__inc : v[k] && typeof v[k] === 'object' && !Array.isArray(v[k]) && !Buffer.isBuffer(v[k]) ? merge(o[k], v[k]) : v[k]; return o; }
 const snap = (p) => ({ exists: p in data, id: p.split('/').pop(), ref: doc(p), data: () => data[p] });
 function doc(p) {
   return {
@@ -87,7 +87,12 @@ global.fetch = async (url, o) => {
   }
   if (u.host === 'api.replicate.com') { // net.split: what the splitting service does now
     const say = net.split || {}; if (u.pathname === '/v1/files') return answer(200, { urls: { get: 'https://api.replicate.com/v1/files/f' } });
-    if (method === 'POST') return say.refuse ? answer(402, { title: 'Insufficient credit' }) : answer(201, { id: 'jobjobjob' + ++auto });
+    const kinds = (net.kinds = net.kinds || {}); // job -> 'caption' (the speech-to-text model takes a "language" input; the splitting one does not)
+    if (method === 'POST') { const id = 'jobjobjob' + ++auto; if ('language' in (JSON.parse(o.body).input || {})) kinds[id] = 'caption'; return say.refuse ? answer(402, { title: 'Insufficient credit' }) : answer(201, { id }); }
+    if (kinds[u.pathname.split('/').pop()] === 'caption') { // net.caption: what the captions service does now
+      const c = net.caption || {};
+      return answer(200, c.fail ? { status: 'failed' } : c.working ? { status: 'processing' } : { status: 'succeeded', output: { detected_language: 'english', segments: c.segments || [{ start: 0, end: 2.5, text: ' Hello   there ' }, { start: 3, end: 3, text: 'no time' }, { start: 4, end: 6, text: '  ' }] } });
+    }
     if (say.inside) return answer(200, { status: 'succeeded', output: { vocals: 'data:audio/mpeg;base64,AQID', no_vocals: 'data:audio/mpeg;base64,BAUG' } });
     return answer(200, say.fail ? { status: 'failed' } : { status: 'succeeded', output: { vocals: 'https://replicate.delivery/v', no_vocals: 'https://replicate.delivery/m' } });
   }

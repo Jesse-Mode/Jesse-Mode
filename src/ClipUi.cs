@@ -1,9 +1,13 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
+using System.Net;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Effects;
 using System.Windows.Media.Imaging;
@@ -23,7 +27,7 @@ namespace JesseMode
 
             // left: the clip as it will look, the whole game over a blurred copy
             var left = new StackPanel { Width = 216, Margin = new Thickness(0, 0, 20, 0) }; body.Children.Add(left);
-            var box = new Grid { Width = 216, Height = 384, ClipToBounds = true, Background = Brushes.Black };
+            var box = new Grid { Width = 216, Height = 384, ClipToBounds = true, Background = Brushes.Black, FlowDirection = FlowDirection.LeftToRight };
             var back = new MediaElement { LoadedBehavior = MediaState.Manual, UnloadedBehavior = MediaState.Close, Stretch = Stretch.UniformToFill, IsMuted = true, ScrubbingEnabled = true, Effect = new BlurEffect { Radius = 30 } };
             var front = new MediaElement { LoadedBehavior = MediaState.Manual, UnloadedBehavior = MediaState.Close, Stretch = Stretch.Uniform, ScrubbingEnabled = true };
             box.Children.Add(back); box.Children.Add(front); left.Children.Add(new Cut { CornerRadius = new CornerRadius(12), ClipChild = true, Child = box });
@@ -37,6 +41,27 @@ namespace JesseMode
             var ta = new TextBlock { Style = S("Sub"), HorizontalAlignment = HorizontalAlignment.Left }; var tb = new TextBlock { Style = S("Sub"), HorizontalAlignment = HorizontalAlignment.Right };
             var tl = new TextBlock { HorizontalAlignment = HorizontalAlignment.Center, FontWeight = FontWeights.SemiBold, Text = L.T("جارٍ تحميل الصوت…") };
             times.Children.Add(ta); times.Children.Add(tb); times.Children.Add(tl); right.Children.Add(times);
+            // the shape of the clip: the whole screen over a blur (as before), or the screen zoomed to fill it with the sides cut (drag the picture to choose which part stays)
+            bool fill = false, wantWords = false; double cropX = 0.5; int vw = 0, vh = 0;
+            var shapeHint = new TextBlock { Style = S("Sub"), TextWrapping = TextWrapping.Wrap, Text = L.T("اسحب الصورة لاختيار الجزء الظاهر منها."), Margin = new Thickness(0, 0, 0, 10), Visibility = Visibility.Collapsed };
+            Action applyShape = delegate
+            {
+                double aspect = vh > 0 ? (double)vw / vh : 0;
+                if (!fill || aspect <= 0) { back.Visibility = Visibility.Visible; front.Stretch = Stretch.Uniform; front.Width = front.Height = double.NaN; front.Margin = new Thickness(0); front.HorizontalAlignment = HorizontalAlignment.Stretch; box.Cursor = null; shapeHint.Visibility = Visibility.Collapsed; return; }
+                back.Visibility = Visibility.Collapsed;
+                if (aspect <= 9.0 / 16 + 0.001) { front.Stretch = Stretch.UniformToFill; front.Width = front.Height = double.NaN; front.Margin = new Thickness(0); front.HorizontalAlignment = HorizontalAlignment.Stretch; box.Cursor = null; shapeHint.Visibility = Visibility.Collapsed; return; }
+                front.Stretch = Stretch.Fill; front.Height = 384; front.Width = 384 * aspect; front.HorizontalAlignment = HorizontalAlignment.Left; front.Margin = new Thickness(-(front.Width - 216) * cropX, 0, 0, 0);
+                box.Cursor = Cursors.SizeWE; shapeHint.Visibility = Visibility.Visible;
+            };
+            bool sliding = false; double slideFrom = 0, slideCrop = 0;
+            box.MouseLeftButtonDown += delegate(object s0, MouseButtonEventArgs e0) { if (!fill || box.Cursor == null) return; sliding = true; slideFrom = e0.GetPosition(box).X; slideCrop = cropX; box.CaptureMouse(); };
+            box.MouseMove += delegate(object s0, MouseEventArgs e0) { if (!sliding) return; double span = front.Width - 216; if (span < 1) return; cropX = Math.Max(0, Math.Min(1, slideCrop - (e0.GetPosition(box).X - slideFrom) / span)); applyShape(); };
+            box.MouseLeftButtonUp += delegate { sliding = false; box.ReleaseMouseCapture(); };
+            right.Children.Add(new TextBlock { Style = S("Sub"), Text = L.T("شكل المقطع"), Margin = new Thickness(0, 0, 0, 6) });
+            right.Children.Add(Seg(new[] { L.T("شاشة مع تشويش"), L.T("تكبير وقص الجوانب") }, 0, delegate(int i) { fill = i == 1; applyShape(); }));
+            right.Children.Add(shapeHint);
+            var words = Tick(L.T("ترجمة المقطع"), false, delegate(bool on) { wantWords = on; }); words.Margin = new Thickness(0, 6, 0, 2); right.Children.Add(words);
+            right.Children.Add(new TextBlock { Style = S("Sub"), TextWrapping = TextWrapping.Wrap, Text = L.T("تُكتب بنفس لغة الكلام في المقطع."), Margin = new Thickness(0, 0, 0, 14) });
             var play = new Button { Content = "▶  " + L.T("تجربة"), MinWidth = 110, HorizontalAlignment = HorizontalAlignment.Left, IsEnabled = false }; right.Children.Add(play);
             var say = new TextBlock { Style = S("Sub"), TextWrapping = TextWrapping.Wrap, Foreground = B("RedHi"), Margin = new Thickness(0, 12, 0, 0), Visibility = Visibility.Collapsed }; right.Children.Add(say);
             var bar = new ProgressBar { Height = 8, Maximum = 1, Margin = new Thickness(0, 16, 0, 0), Visibility = Visibility.Collapsed }; right.Children.Add(bar);
@@ -87,18 +112,31 @@ namespace JesseMode
                 var doing = new TextBlock { Style = S("Sub"), Text = L.T("جارٍ صنع المقطع…"), Margin = new Thickness(0, 8, 0, 0) };
                 right.Children.Add(doing); right.Children.Add(stopB); stopB.Click += delegate { cancel = true; };
                 double a = Math.Round(wave.A * len, 3), b = Math.Round(wave.B * len, 3); string dst = Vertical.OutName(path);
+                bool zoom = fill, withWords = wantWords; double cx = cropX; words.IsEnabled = false;
                 Task.Run(delegate
                 {
-                    string err = null; bool ok = false;
-                    try { ok = Vertical.Make(path, dst, a, b, null, 0, 0, delegate(double f) { Ui(delegate { bar.Value = f; }); }, delegate { return cancel || exiting; }); }
-                    catch (Exception e) { err = e.Message; }
+                    string err = null; bool ok = false, noWords = false, writing = false;
+                    try
+                    {
+                        List<Captions.Phrase> list = null;
+                        if (withWords)
+                        {
+                            writing = true; Ui(delegate { doing.Text = L.T("جارٍ كتابة الترجمة…"); bar.IsIndeterminate = true; });
+                            list = CaptionsFor(path, a, b, delegate { return cancel || exiting; }); noWords = list == null;
+                            writing = false; Ui(delegate { bar.IsIndeterminate = false; doing.Text = L.T("جارٍ صنع المقطع…"); });
+                        }
+                        ok = Vertical.Make(path, dst, a, b, null, 0, 0, delegate(double f) { Ui(delegate { bar.Value = f; }); }, delegate { return cancel || exiting; }, zoom, cx, list, CaptionPicture);
+                    }
+                    catch (ProException e) { err = writing ? CaptionError(e) : L.T("تعذّر صنع المقطع: ") + e.Message; }
+                    catch (OperationCanceledException) { }
+                    catch (Exception e) { err = writing ? CaptionError(null) : L.T("تعذّر صنع المقطع: ") + e.Message; }
                     Ui(delegate
                     {
-                        making = false; right.Children.Remove(doing); right.Children.Remove(stopB); bar.Visibility = Visibility.Collapsed;
-                        if (ok) { if (open) close(); ShowToast(L.T("المقطع جاهز")); try { Process.Start("explorer.exe", "/select,\"" + dst + "\""); } catch (Exception) { } Shelves(); return; }
+                        making = false; right.Children.Remove(doing); right.Children.Remove(stopB); bar.Visibility = Visibility.Collapsed; bar.IsIndeterminate = false; words.IsEnabled = true;
+                        if (ok) { if (open) close(); ShowToast(L.T("المقطع جاهز") + (noWords ? " · " + L.T("لم نسمع كلامًا في هذا المقطع.") : "")); try { Process.Start("explorer.exe", "/select,\"" + dst + "\""); } catch (Exception) { } Shelves(); return; }
                         if (!open) return;
                         buttons.Visibility = Visibility.Visible; wave.IsEnabled = true; play.IsEnabled = media;
-                        if (err != null) { say.Text = L.T("تعذّر صنع المقطع: ") + err; say.Visibility = Visibility.Visible; }
+                        if (err != null) { say.Text = err; say.Visibility = Visibility.Visible; }
                     });
                 });
             };
@@ -109,7 +147,7 @@ namespace JesseMode
             Task.Run(delegate
             {
                 double l = 0; float[] snd = null; string err = null;
-                try { using (var g = Gpu.ForFiles()) using (var r = new VideoReader(g, path)) l = r.Duration / 1e7; } catch (Exception e) { err = e.Message; }
+                try { using (var g = Gpu.ForFiles()) using (var r = new VideoReader(g, path)) { l = r.Duration / 1e7; vw = r.W; vh = r.H; } } catch (Exception e) { err = e.Message; }
                 if (err == null) try { snd = Decoder.Load(path, 0); } catch (Exception) { }
                 Ui(delegate
                 {
@@ -120,9 +158,61 @@ namespace JesseMode
                     double a, b; Vertical.Range(len, Vertical.IsMoment(path), out a, out b);
                     wave.MinGap = Math.Min(1, Vertical.MinSec / len); wave.MaxGap = Math.Min(1, Vertical.MaxSec / len);
                     wave.A = a / len; wave.B = b / len; if (wave.B - wave.A > wave.MaxGap) wave.A = wave.B - wave.MaxGap;
-                    play.IsEnabled = media; ((Button)buttons.Children[0]).IsEnabled = true; show(); seek(a); wave.InvalidateVisual();
+                    play.IsEnabled = media; ((Button)buttons.Children[0]).IsEnabled = true; show(); seek(a); wave.InvalidateVisual(); applyShape();
                 });
             });
+        }
+
+        // ---------- captions ----------
+        // Writes the words said in a..b of the clip, with their times from a: the sound goes to the Pro server (Whisper), which answers with the phrases
+        // in the language they are spoken in. Blocks. Null: nobody speaks in it. Cancelled: OperationCanceledException.
+        static List<Captions.Phrase> CaptionsFor(string path, double a, double b, Func<bool> cancelled)
+        {
+            float[] snd = Decoder.LoadPart(path, a, b); float peak = 0;
+            if (snd != null) for (int i = 0; i < snd.Length; i += 8) peak = Math.Max(peak, Math.Abs(snd[i]));
+            if (snd == null || snd.Length < 2 || peak < 0.004f) return null; // silence: nothing to send
+            string job = Pro.CaptionStart(MixMp3(snd, 0)).job; var clock = Stopwatch.StartNew(); int lost = 0;
+            while (true)
+            {
+                System.Threading.Thread.Sleep(2000); if (cancelled()) throw new OperationCanceledException(); if (clock.Elapsed.TotalSeconds > 220) throw new TimeoutException();
+                Pro.CaptionR r; try { r = Pro.CaptionStatus(job); lost = 0; } catch (WebException) { if (++lost > 5) throw; continue; } // a short break in the line
+                if (r.state == "failed") throw new ProException("caption_failed");
+                if (r.state == "done") { var list = Captions.Split(r.segments, b - a); return list.Count == 0 ? null : list; }
+            }
+        }
+        // Only a word for a limit, like every limit
+        static string CaptionError(ProException e)
+        {
+            if (e != null) switch (e.Code)
+            {
+                case "caption_limit": case "limit": case "busy": return L.T("حاول لاحقًا.");
+                case "signin": return L.T("انتهت جلستك. سجّل الدخول من جديد ثم حاول.");
+            }
+            return L.T("تعذّر كتابة الترجمة. جرّب من جديد أو احفظ المقطع بدونها.");
+        }
+        // One caption as a Captions.W x Captions.H picture (premultiplied BGRA): big white letters with a dark outline, at the bottom, two lines at most.
+        // Called from the thread that makes the clip: the drawing itself happens on the window's thread.
+        byte[] CaptionPicture(string text)
+        {
+            byte[] px = null;
+            w.Dispatcher.Invoke(new Action(delegate { px = CaptionDraw(text); }));
+            return px;
+        }
+        static byte[] CaptionDraw(string text)
+        {
+            bool rtl = Captions.IsRtl(text);
+            var face = new Typeface(new FontFamily("Segoe UI, Segoe UI Emoji, Microsoft YaHei UI, Malgun Gothic, Yu Gothic UI, Nirmala UI"), FontStyles.Normal, FontWeights.Bold, FontStretches.Normal);
+            var ft = new FormattedText(text, CultureInfo.CurrentUICulture, rtl ? FlowDirection.RightToLeft : FlowDirection.LeftToRight, face, 58, Brushes.White);
+            ft.MaxTextWidth = Captions.W - 40; ft.MaxLineCount = 2; ft.TextAlignment = TextAlignment.Center; ft.Trimming = TextTrimming.None;
+            var dv = new DrawingVisual();
+            using (var dc = dv.RenderOpen())
+            {
+                var geo = ft.BuildGeometry(new Point(20, Math.Max(0, Captions.H - 12 - ft.Height)));
+                var pen = new Pen(new SolidColorBrush(Color.FromArgb(235, 0, 0, 0)), 8) { LineJoin = PenLineJoin.Round };
+                dc.DrawGeometry(null, pen, geo); dc.DrawGeometry(Brushes.White, null, geo);
+            }
+            var bmp = new RenderTargetBitmap(Captions.W, Captions.H, 96, 96, PixelFormats.Pbgra32); bmp.Render(dv);
+            var px = new byte[Captions.W * Captions.H * 4]; bmp.CopyPixels(px, Captions.W * 4, 0); return px;
         }
 
         // The watermark for free users: the logo and "JesseMode", white with a soft shadow, 40 px high, premultiplied BGRA

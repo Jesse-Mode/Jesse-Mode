@@ -206,6 +206,7 @@ namespace JesseMode
         // Every sound a user adds (on the reactions page, by dropping files, or from the library's button) also goes to the
         // review site with its picture. It stays hidden until a reviewer approves it for the library. Sounds the library
         // can't hold (too big, or not MP3/WAV/M4A/FLAC) only stay on this PC.
+        static DateTime lastLibLimit = DateTime.MinValue;
         void SendForReview(string name, string path, string img)
         {
             if (!Community.Ready) return;
@@ -218,6 +219,11 @@ namespace JesseMode
                     if (new FileInfo(path).Length > Community.MaxBytes) return;
                     byte[] b = File.ReadAllBytes(path); if (Community.Kind(b) == null) return;
                     Community.Send(name, b, pic);
+                }
+                catch (ProException e)
+                {
+                    Program.Log(new Exception("library send: " + e.Code));
+                    if (e.Code == "limit" && (DateTime.UtcNow - lastLibLimit).TotalMinutes > 1) { lastLibLimit = DateTime.UtcNow; Ui(delegate { ShowToast(name + ": " + L.T("حاول لاحقًا.")); }); } // only a word, and not for every file of a batch
                 }
                 catch (Exception e) { Program.Log(e); } // the reaction is added either way
             });

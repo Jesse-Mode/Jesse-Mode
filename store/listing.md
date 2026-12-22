@@ -44,93 +44,9 @@ Expected rating: 3+ / Everyone.
 ## Restricted capability explanation (runFullTrust, allowElevation, unvirtualizedResources)
 > Jesse Mode is a classic Win32 desktop app (WPF). It needs full trust to process microphone audio in real time through WASAPI and route it to a virtual audio device for voice changing. It also uses full trust to control the volume of other apps through the Windows audio session API, register global hotkeys that work inside games, and record the screen with Windows.Graphics.Capture. It does not install drivers or services. allowElevation is used only when the user turns on Jesse Mode's own microphone in Settings: Windows then shows a UAC prompt once to register the app's audio processing object (an APO, a DLL that ships with the app) on the user's microphone, and again to remove it when the user turns the feature off. The app never elevates on its own or at start-up, and everything else runs without administrator rights. unvirtualizedResources is used only to switch off registry write virtualization, so that the Windows notification sound the user chooses in the app is written to the real registry (HKCU), where Windows reads it. The old value is backed up and can be restored.
 
-## Store listing (Arabic — ar)
+## Store listing
 
-**Product name:** Jesse Mode
+The texts to paste are in `listing-ar.txt` (Arabic) and `listing-en.txt` (English), one part for every box of the form.
 
-**Description:**
-Jesse Mode برنامج يجمع ما يحتاجه اللاعب وصانع المحتوى في مكان واحد:
-
-• مغيّر صوت مباشر: روبوت، وحش، شبح، سنجاب وعشرات غيرها، وعدّل أي صوت بالأشرطة واحفظه باسمك. يعمل في Discord والألعاب.
-• رياكشنات بضغطة: مكتبة أصوات جاهزة، وأضف ملفاتك بالسحب. يسمعها أصحابك وتسمعها أنت، ولكل صوت اختصار.
-• مكسر لكل برنامج: قنوات Game وChat وMedia وAux، واسحب أي برنامج إلى قناته وتحكم بمستواه وسماعته وChatMix.
-• مايك نقي: إلغاء ضوضاء بالذكاء الاصطناعي، وأنماط جاهزة للوضوح (متوازن، بث إذاعي، وضوح، صوت عميق، أقل خنّة)، ومعادل وبوابة وضاغط، وقياس حي لنقاء صوتك قبل التنقية وبعدها.
-• المقتطفات والتسجيل: سجّل الشاشة، واحفظ آخر دقيقتين من اللعب بضغطة، وصوّر الشاشة.
-• اختصارات تعمل حتى داخل الألعاب والبرنامج مصغّر.
-
-بلا إعلانات.
-
-المجاني وحدوده
-البرنامج مجاني بلا حد زمني. حدود النسخة المجانية:
-• تسجيل الشاشة والمقتطفات حتى 720p و60 إطارًا في الثانية.
-• 4 رياكشنات في العجلة.
-• 5 رياكشنات من المكتبة (ملفاتك الخاصة بلا حد).
-• «صوت واحد» (تحرير الأصوات ودمجها) مجاني مع حفظ المشروع. تنزيل الصوت وتحويل الفيديو إلى صوت وفصل الكلام عن الموسيقى (10 مرات كل 30 يومًا، حتى 5 دقائق لكل صوت) تحتاج Pro.
-• «آخر كلمة»، و«مقطع للنشر»، وتعديل الفيديو: غير متاحة إلا مع Pro.
-
-باقة Pro (شراء اختياري)
-Pro يزيل الحدود السابقة كلها. ‎$3.25 شهريًا، أو ‎$9.25 سنويًا، أو ‎$19.25 مرة واحدة مدى الحياة. قد يختلف السعر حسب بلدك ويظهر قبل الدفع. الشراء يتم خارج متجر Microsoft عبر Paddle ويحتاج إلى حساب Google. الاشتراك الشهري والسنوي يتجددان تلقائيًا حتى تلغيهما من الإعدادات، ويمكنك استرداد المبلغ كاملًا خلال 7 أيام من الدفع.
-
-لا توجد تجربة مجانية لـ Pro
-لا توجد فترة تجريبية محدودة بوقت: يبدأ الدفع عند الشراء، والنسخة المجانية لا تنتهي. إذا ألغيت Pro أو انتهى، يرجع البرنامج إلى الحدود المجانية المذكورة أعلاه، وتبقى تسجيلاتك وأصواتك المحفوظة على جهازك.
-
-**What's new in this version:** الإصدار الأول.
-
-**Features (one per line, max 20):**
-مغيّر صوت مباشر للألعاب وDiscord
-رياكشنات وساوند بورد باختصارات
-عجلة رياكشنات فوق اللعبة
-تعديل المقاطع وتجهيزها لتيك توك وريلز
-علامة تصويب قابلة للتعديل
-مكسر يتحكم بصوت كل برنامج
-إلغاء ضوضاء المايك بالذكاء الاصطناعي
-تسجيل الشاشة وحفظ آخر دقيقتين
-وضع داكن وفاتح، و16 لغة للواجهة
-
-**Keywords:** مغير صوت, voice changer, soundboard, ساوند بورد, mixer, إلغاء الضوضاء, تسجيل الشاشة
-
-## Store listing (English — en-us)
-
-**Description:**
-Jesse Mode puts everything a gamer or streamer needs for sound in one app:
-
-• Live voice changer: robot, monster, ghost, chipmunk and dozens more. Tune any voice with sliders and save it under your own name. It works in Discord and games.
-• One-click reactions: a ready-made sound library, plus drag in your own files. Your friends hear them and so do you, and every sound can have a hotkey.
-• Per-app mixer: Game, Chat, Media and Aux channels. Drag any app to its channel and set its volume, output device and ChatMix.
-• Crystal-clear mic: AI noise cancellation, ready-made clarity presets (Balanced, Broadcast, Clarity, Deep Voice, Less Nasal), EQ, gate and compressor, with a live measurement of how clear your voice is before and after cleaning.
-• Moments and recording: record the screen, save the last two minutes of play with one key, and take screenshots.
-• Hotkeys that work inside games and while the app is minimized.
-
-No ads.
-
-FREE VERSION AND ITS LIMITS
-Jesse Mode is free to use with no time limit. The free version is limited to:
-• Screen recording and Moments up to 720p and 60 FPS.
-• 4 reactions on the wheel.
-• 5 reactions from the library (your own files are unlimited).
-• One Sound (edit and merge sounds) is free, and projects are saved. Downloading the sound, turning video into audio, and splitting voice from music (10 times every 30 days, up to 5 minutes each) need Pro.
-• Last word, publishing clips and video editing are not available without Pro.
-
-JESSE MODE PRO (OPTIONAL PURCHASE)
-Pro removes all the limits above. $3.25 per month, $9.25 per year, or $19.25 once for lifetime. The price may differ by country and is shown before you pay. Pro is bought outside the Microsoft Store, through Paddle, and needs a Google account. Monthly and yearly plans renew automatically until you cancel in Settings. You can get a full refund within 7 days of paying.
-
-NO FREE TRIAL
-There is no time-limited trial of Pro: you are charged when you buy it, and the free version never expires. If you cancel Pro or it ends, the app returns to the free limits listed above. Your saved recordings and sounds stay on your computer.
-
-**What's new in this version:** First version.
-
-**Features:**
-Live voice changer for games and Discord
-Reaction soundboard with hotkeys
-Reactions wheel over your game
-Trim clips and make them ready for TikTok and Reels
-Adjustable crosshair
-Per-app volume mixer with ChatMix
-AI microphone noise cancellation
-Screen recording and instant replay
-Light and dark mode, 16 interface languages
-
-**Keywords:** voice changer, soundboard, mixer, noise cancellation, screen recorder
-
-**Screenshots:** upload the PNG files in `store/screens/` (at least 1366×768).
+**Screenshots:** PNG files of the app, at least 1366×768.
 **Store logo:** Partner Center can use the package logo; if it asks for a 300×300 image, use `assets/logo.png`.

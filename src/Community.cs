@@ -112,14 +112,7 @@ namespace JesseMode
             string kind = Kind(data); if (kind == null) throw new InvalidDataException(L.T("هذا الملف ليس صوتًا"));
             if (data.Length > MaxBytes) throw new InvalidDataException(L.T("الملف كبير جدًا"));
             if (!IsPic(pic)) pic = null;
-            var a = Token(); string id = Guid.NewGuid().ToString("N");
-            var card = new FsSoundDoc { fields = new FsSoundFields { name = S(name), status = S("pending"), uid = S(a.Uid), size = new FsVal { integerValue = data.Length.ToString() }, ext = S(kind) } };
-            if (pic != null) card.fields.pic = new FsVal { booleanValue = true };
-            try { Http("POST", Docs + "/sounds?documentId=" + id, To(card), a.Token); }
-            catch (WebException) { if (pic == null) throw; pic = null; card.fields.pic = null; Http("POST", Docs + "/sounds?documentId=" + id, To(card), a.Token); } // rules from before pictures: the sound still goes
-            var sound = new FsAudioDoc { fields = new FsAudioFields { data = new FsVal { bytesValue = Convert.ToBase64String(data) }, uid = S(a.Uid) } };
-            Http("POST", Docs + "/audio?documentId=" + id, To(sound), a.Token);
-            if (pic != null) Http("POST", Docs + "/pics?documentId=" + id, To(new FsAudioDoc { fields = new FsAudioFields { data = new FsVal { bytesValue = Convert.ToBase64String(pic) }, uid = S(a.Uid) } }), a.Token);
+            Pro.LibrarySend(name, data, pic); // the server checks it again and limits how many a day; it writes the card and the sound itself
         }
         static FsVal S(string s) { return new FsVal { stringValue = s }; }
 

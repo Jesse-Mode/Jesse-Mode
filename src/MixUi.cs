@@ -298,7 +298,7 @@ namespace JesseMode
                     if (!mixTracks.Contains(t)) return; // deleted while it was being split
                     if (bad != null) { MixDraw(); ShowToast(bad); return; }
                     t.SrcVoice = voice; t.SrcMusic = music; t.VoiceRaw = vraw; t.MusicRaw = mraw; t.VoiceFile = t.MusicFile = null; t.Separated = true;
-                    MixApply(t, t.Edit, t.Name + ": " + (first != null && first.of > 0 ? string.Format(L.T("تم فصل الكلام عن الموسيقى. بقي لك {0} من {1}."), first.left, first.of) : L.T("تم فصل الكلام عن الموسيقى."))); // the editing tools go on the two parts too
+                    MixApply(t, t.Edit, t.Name + ": " + L.T("تم فصل الكلام عن الموسيقى.")); // the editing tools go on the two parts too
                 }));
             });
         }
@@ -321,7 +321,7 @@ namespace JesseMode
             switch (e.Code)
             {
                 case "pro": return L.T("الفصل متاح لمشتركي Pro فقط.");
-                case "split_limit": return string.Format(L.T("استخدمت كل مرات الفصل ({0} كل {1} يومًا). يمكنك الفصل من جديد في {2}."), e.Of, e.Days, new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddMilliseconds(e.Until).ToLocalTime().ToString("yyyy/MM/dd HH:mm", System.Globalization.CultureInfo.InvariantCulture));
+                case "split_limit": case "caption_limit": case "limit": return L.T("حاول لاحقًا."); // a limit: only that, no numbers or dates
                 case "signin": return L.T("انتهت جلستك. سجّل الدخول من جديد ثم حاول.");
                 case "split_size": return string.Format(L.T("الفصل متاح لصوت مدته {0} دقائق أو أقل. قصّه أولًا."), SplitPieces.Longest / 60);
                 case "split_format": return L.T("تعذّر تجهيز الصوت للفصل.");

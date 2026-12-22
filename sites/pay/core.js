@@ -11,6 +11,8 @@
 //
 // Routes (POST, JSON):  /auth  /status  /plans  /checkout  /cancel  /redeem  /store/ticket  /store/link
 //                       /split/start  /split/status  /split/file (One Sound: voice and music apart, Pro only)
+//                       /caption/start /caption/status (Clip to post: the words said in a clip, written with their times, Pro only)
+//                       /library/send (a sound sent to the community library for review)  /report (a problem report)
 //                       /prices (public: what the plans cost now)
 //                       /paddle (Paddle webhooks)   /admin/* (the control site, sites/control)
 'use strict';
@@ -201,10 +203,11 @@ async function planOfPrice(id) {
   for (const [k, v] of Object.entries(cfg.prices)) if (v && v === id) return k.replace('Trial', '');
   return s.known[id] || null;                                                          // a price that was replaced
 }
-// Is this payment, subscription or code ours? Our price, or our mark (put on every checkout made here).
+// Is this payment or subscription ours? Only by its price: the mark on a checkout can be put there by the buyer, so it proves nothing.
+// (Without this, anyone could open a checkout of another product of the shared Paddle account with our mark and get Pro for its price.)
 const marked = (d) => !!(d && d.custom_data && d.custom_data.app === cfg.app);
 const priceIds = (d) => ((d && d.items) || []).map((x) => (x && x.price && x.price.id) || (x && x.price_id)).filter(Boolean);
-async function ours(d) { if (marked(d)) return true; for (const id of priceIds(d)) if (await planOfPrice(id)) return true; return false; }
+async function ours(d) { for (const id of priceIds(d)) if (await planOfPrice(id)) return true; return false; }
 // every price id that is, or was, one of our plans
 async function allPrices() { const s = await settings(); return new Set(Object.values(s.prices).concat(Object.values(cfg.prices), Object.keys(s.known)).filter(Boolean)); }
 
@@ -315,7 +318,7 @@ function mp3Seconds(b) {
 }
 // Counts one sound before it is split, so two at once can't both slip under the limit; a further piece of the same sound is free.
 // Gives how many are left.
-async function splitCount(uid, next, sec) {
+async function splitCount(uid, next, sec, limit) {
   const ref = db.collection('splitUse').doc(uid), now = Date.now(), days = cfg.splitDays * DAY;
   if (next && !/^[a-z0-9]{8,64}$/.test(next)) throw new Fail('split_job');
   return db.runTransaction(async (tx) => {
@@ -324,11 +327,11 @@ async function splitCount(uid, next, sec) {
       const first = db.collection('splitJobs').doc(next), x = (await tx.get(first)).data();
       if (!x || x.uid !== uid || x.root || x.back || !x.sec || now - x.at > 36e5) throw new Fail('split_job', 404);
       if (x.sec + sec > cfg.splitSeconds + 10 || x.pieces >= 4) throw new Fail('split_size', 413); // 10: the pieces overlap a little
-      tx.set(first, { sec: x.sec + sec, pieces: x.pieces + 1 }, { merge: true }); return Math.max(0, cfg.splits - n);
+      tx.set(first, { sec: x.sec + sec, pieces: x.pieces + 1 }, { merge: true }); return Math.max(0, limit - n);
     }
     if (sec > cfg.splitSeconds + 5) throw new Fail('split_size', 413);
-    if (n >= cfg.splits) throw new Fail('split_limit', 429, { of: cfg.splits, days: cfg.splitDays, until: d.from + days });
-    tx.set(ref, { from: on ? d.from : now, n: n + 1, last: now }); return cfg.splits - n - 1;
+    if (n >= limit) throw new Fail('split_limit', 429, { of: limit, days: cfg.splitDays, until: d.from + days });
+    tx.set(ref, { from: on ? d.from : now, n: n + 1, last: now }); return limit - n - 1;
   });
 }
 // A sound that could not be split does not count. job: its first piece, if that one was taken. failed: the service took it and then gave
@@ -362,6 +365,47 @@ async function replicateUpload(mp3) {
   return j.urls.get;
 }
 function brake(uid, n) { const k = uid + ':' + Math.floor(Date.now() / 60000), c = (hits.get(k) || 0) + 1; hits.set(k, c); if (hits.size > 5000) hits.clear(); if (c > n) throw new Fail('busy', 429); }
+
+// Counts one use against several limits of the day at once: all of them, or none. False: one of them is full.
+// limits: [[who, most], ...]; the counts are the documents "<who>_<day>" of the collection.
+async function countDay(coll, limits) {
+  const day = new Date().toISOString().slice(0, 10), refs = limits.map(([who]) => db.collection(coll).doc(who + '_' + day));
+  return db.runTransaction(async (tx) => {
+    const snaps = await Promise.all(refs.map((r) => tx.get(r)));
+    if (snaps.some((s, i) => ((s.data() || {}).n || 0) >= limits[i][1])) return false;
+    refs.forEach((r, i) => tx.set(r, { n: ((snaps[i].data() || {}).n || 0) + 1, day }));
+    return true;
+  });
+}
+// The internet address of the one asking, as a short code (never kept as it is); '' when it is not known
+function ipOf(req) { const ip = String((req && req.get && req.get('x-nf-client-connection-ip')) || '').trim(); return ip ? crypto.createHash('sha256').update(ip).digest('hex').slice(0, 24) : ''; }
+// A file sent as base64 text: its bytes, or null when it is not base64, empty, or bigger than max
+function bytes(text, max) {
+  text = String(text || ''); if (!text || text.length > Math.ceil(max * 4 / 3) + 8 || !/^[A-Za-z0-9+/=]+$/.test(text)) return null;
+  const b = Buffer.from(text, 'base64'); return b.length && b.length <= max ? b : null;
+}
+// What a sound file is, from its first bytes (the program checks the same: Community.Kind). A video's mp4 is not a sound.
+function soundKind(b) {
+  if (b.length < 12) return null; const at = (i, s) => b.toString('latin1', i, i + s.length) === s;
+  if (at(0, 'RIFF') && at(8, 'WAVE')) return 'wav';
+  if (at(0, 'fLaC')) return 'flac';
+  if (at(4, 'ftyp') && (at(8, 'M4A ') || at(8, 'M4B '))) return 'm4a';
+  if (at(0, 'ID3') || (b[0] === 0xff && (b[1] & 0xe0) === 0xe0)) return 'mp3';
+  return null;
+}
+const picOk = (b) => b.length > 8 && ((b[0] === 0x89 && b.toString('latin1', 1, 4) === 'PNG') || (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff));
+// How many sounds the account may split in cfg.splitDays: Pro Max (the one-time plan) has more than Pro
+async function splitLimit(uid) { const u = await user(uid); return u && u.plan === 'lifetime' ? cfg.splitsMax : cfg.splits; }
+// Captions: the model, and the jobs that belong to one account
+const WHISPER = '8099696689d249cf8b122d833c36ac3f75505c666a395ca40ef26f68e7d3d16e'; // openai/whisper, set cfg.captionVersion to change it
+async function captionJob(b, uid) {
+  const job = String(b.job || ''); if (!/^[a-z0-9]{8,64}$/.test(job)) throw new Fail('split_job');
+  const d = await db.collection('captionJobs').doc(job).get();
+  if (!d.exists || d.data().uid !== uid) throw new Fail('split_job', 404);
+  return job;
+}
+// A clip whose captions could not be written does not count
+async function captionBack(uid) { try { await db.collection('captionUse').doc(uid + '_' + new Date().toISOString().slice(0, 10)).set({ n: FieldValue.increment(-1) }, { merge: true }); } catch (e) { console.error('caption back', e && e.message); } }
 
 // Paying and gift codes need a Google (g_) or Microsoft (m_) account, so that Pro can always be got back; Discord, or no account, cannot subscribe
 function payingAccount(uid) { if (!/^[gm]_./.test(String(uid || ''))) throw new Fail('need_account', 403); }
@@ -399,13 +443,12 @@ const routes = {
   async '/prices'() { return { prices: await shownPrices() }; },
 
   // A problem report from the app: kept in Firestore and emailed to the developer. A failed email never loses the report.
-  async '/report'(b) {
+  async '/report'(b, req) {
     if (!validDevice(b.device)) throw new Fail('device');
     const text = String(b.text || '').trim().slice(0, 2000); if (!text) throw new Fail('text');
-    brake('report:' + b.device, 12); // a burst guard; the real limit is 10 a day below
-    const day = new Date().toISOString().slice(0, 10), use = db.collection('reportUse').doc(b.device + '_' + day), n = ((await use.get()).data() || {}).n || 0;
-    if (n >= 10) throw new Fail('limit', 429);
-    await use.set({ n: n + 1, day });
+    brake('report:' + b.device, 12); // a burst guard; the daily limits are next
+    const ip = ipOf(req), limits = [[b.device, cfg.reportsPerDay], ['all', cfg.reportsAllDay]]; if (ip) limits.push(['ip' + ip, cfg.reportsPerIpDay]);
+    if (!(await countDay('reportUse', limits))) throw new Fail('limit', 429);
     const r = { at: Date.now(), device: b.device, text, email: String(b.email || '').trim().slice(0, 200), version: String(b.version || '').slice(0, 40), os: String(b.os || '').slice(0, 120), mailed: false, done: false };
     const ref = await db.collection('reports').add(r);
     if (await mailReport(r)) await ref.update({ mailed: true });
@@ -450,14 +493,14 @@ const routes = {
     const audio = String(b.audio || '');
     if (!audio || audio.length > 4600000 || !/^[A-Za-z0-9+/=]+$/.test(audio)) throw new Fail('split_size', 413);
     const mp3 = Buffer.from(audio, 'base64'), sec = mp3Seconds(mp3); if (!sec) throw new Fail('split_format');
-    const next = String(b.next || ''), left = await splitCount(uid, next, sec);
+    const limit = await splitLimit(uid), next = String(b.next || ''), left = await splitCount(uid, next, sec, limit);
     try {
       let url;
       try { url = await replicateUpload(mp3); } catch (e) { console.error('replicate upload', e.message); url = 'data:audio/mpeg;base64,' + audio; }
       const p = await replicate('POST', '/v1/predictions', { version: cfg.splitVersion || DEMUCS, input: { audio: url, isolate_stem: 'vocals', format: 'mp3' } });
       if (!p || !/^[a-z0-9]+$/.test(String(p.id || ''))) throw new Fail('split_failed', 502);
       await db.collection('splitJobs').doc(p.id).set(next ? { uid, at: Date.now(), root: next } : { uid, at: Date.now(), sec, pieces: 1 });
-      return { job: p.id, left, of: cfg.splits, days: cfg.splitDays };
+      return { job: p.id, left, of: limit, days: cfg.splitDays };
     } catch (e) { await splitBack(uid, next); throw e; } // the service did not take it: it does not count
   },
   async '/split/status'(b) {
@@ -485,6 +528,60 @@ const routes = {
     if (!r.ok) throw new Fail('split_failed', 502);
     const buf = Buffer.from(await r.arrayBuffer()); if (buf.length > 4200000) throw new Fail('split_size', 413);
     return { data: buf.toString('base64') };
+  },
+
+  // ---- Clip to post: the words said in a clip, in the language they are spoken in (Whisper on Replicate) ----
+  // The program sends the clip's sound (MP3, up to about 3 minutes), asks every few seconds, and gets the phrases with their times;
+  // it draws them on the video itself. Only for Pro (the clip itself is Pro), cfg.captionsPerDay a day for each account.
+  async '/caption/start'(b) {
+    const uid = await splitPro(b); brake('caption:' + uid, 6);
+    const audio = String(b.audio || '');
+    if (!audio || audio.length > 4600000 || !/^[A-Za-z0-9+/=]+$/.test(audio)) throw new Fail('split_size', 413);
+    const mp3 = Buffer.from(audio, 'base64'), sec = mp3Seconds(mp3); if (!sec) throw new Fail('split_format');
+    if (sec > cfg.captionSeconds) throw new Fail('split_size', 413);
+    if (!(await countDay('captionUse', [[uid, cfg.captionsPerDay]]))) throw new Fail('caption_limit', 429);
+    try {
+      let url;
+      try { url = await replicateUpload(mp3); } catch (e) { console.error('replicate upload', e.message); url = 'data:audio/mpeg;base64,' + audio; }
+      const p = await replicate('POST', '/v1/predictions', { version: cfg.captionVersion || WHISPER, input: { audio: url, language: 'auto', translate: false, transcription: 'plain text' } });
+      if (!p || !/^[a-z0-9]+$/.test(String(p.id || ''))) throw new Fail('split_failed', 502);
+      await db.collection('captionJobs').doc(p.id).set({ uid, at: Date.now() });
+      return { job: p.id };
+    } catch (e) { await captionBack(uid); throw e; } // the service did not take it: it does not count
+  },
+  async '/caption/status'(b) {
+    const uid = await splitPro(b), job = await captionJob(b, uid);
+    const p = await replicate('GET', '/v1/predictions/' + job), st = String(p.status || '');
+    if (st === 'succeeded') {
+      const o = p.output || {}, list = Array.isArray(o.segments) ? o.segments : [], r2 = (x) => Math.round(Math.max(0, Number(x) || 0) * 100) / 100;
+      const segments = list.slice(0, 600).map((x) => ({ s: r2(x && x.start), e: r2(x && x.end), t: String((x && x.text) || '').replace(/\s+/g, ' ').trim().slice(0, 300) })).filter((x) => x.t && x.e > x.s);
+      return { state: 'done', lang: String(o.detected_language || '').slice(0, 12), segments };
+    }
+    if (st === 'failed' || st === 'canceled') {
+      console.error('caption failed', job, p.error);
+      const j = db.collection('captionJobs').doc(job); if (!((await j.get()).data() || {}).back) { await j.set({ back: true }, { merge: true }); await captionBack(uid); }
+      return { state: 'failed' };
+    }
+    return { state: 'working' };
+  },
+
+  // ---- the community library: a sound sent for review. It stays hidden until a reviewer approves it (firebase/firestore.rules). ----
+  // It comes through here, not straight to the database, so that nobody can fill the database with sounds: cfg.libraryPerDay for each
+  // computer, cfg.libraryPerIpDay for each internet address and cfg.libraryAllDay in all, a day.
+  async '/library/send'(b, req) {
+    if (!validDevice(b.device)) throw new Fail('device');
+    const name = String(b.name || '').replace(/\s+/g, ' ').trim().slice(0, 40); if (!name) throw new Fail('text');
+    const sound = bytes(b.audio, 750000); if (!sound) throw new Fail('size', 413);
+    const ext = soundKind(sound); if (!ext) throw new Fail('format');
+    let pic = bytes(b.pic, 100000); if (pic && !picOk(pic)) pic = null;
+    brake('library:' + b.device, 6);
+    const ip = ipOf(req), limits = [[b.device, cfg.libraryPerDay], ['all', cfg.libraryAllDay]]; if (ip) limits.push(['ip' + ip, cfg.libraryPerIpDay]);
+    if (!(await countDay('libraryUse', limits))) throw new Fail('limit', 429);
+    const id = crypto.randomBytes(16).toString('hex'), uid = 'd_' + b.device.slice(0, 24);
+    await db.collection('audio').doc(id).set({ data: sound, uid });                 // the card last: a reviewer never sees a card without its sound
+    if (pic) await db.collection('pics').doc(id).set({ data: pic, uid });
+    await db.collection('sounds').doc(id).set(Object.assign({ name, status: 'pending', uid, size: sound.length, ext }, pic ? { pic: true } : {}));
+    return { ok: true };
   },
 
   async '/plans'(b) {
@@ -730,7 +827,7 @@ const adminRoutes = {
     if (overCache[key] && Date.now() - overCache[key].at < 120000) return overCache[key].data;
     const now = Date.now(), since = now - days * DAY, money = {}, daily = {};
     const txns = await paddleList('/transactions?status=completed&per_page=30&order_by=billed_at[DESC]&billed_at[GTE]=' + encodeURIComponent(iso(since)), 60);
-    const mine = new Set(), known = await allPrices(), isMine = (x) => marked(x) || priceIds(x).some((id) => known.has(id)); // the account has other products too
+    const mine = new Set(), known = await allPrices(), isMine = (x) => priceIds(x).some((id) => known.has(id)); // the account has other products too
     for (const x of txns) {
       if (!isMine(x)) continue; mine.add(x.id);
       const tt = (x.details && x.details.totals) || {}, cur = tt.currency_code || x.currency_code;
@@ -958,7 +1055,7 @@ async function handle({ method, path, header, raw }) {
       if (PIN_ACTIONS.has(path)) await checkPin(body.pin, path); delete body.pin; // the PIN never reaches a route, or the log
       return { status: 200, body: await adminRoutes[path](body, who) }; }
     if (!routes[path]) throw new Fail('route', 404);
-    return { status: 200, body: await routes[path](body) };
+    return { status: 200, body: await routes[path](body, req) };
   } catch (e) {
     if (e instanceof Fail) return { status: e.status, body: { error: e.code, ...e.more } };
     console.error(e); return { status: 500, body: { error: 'server' } };

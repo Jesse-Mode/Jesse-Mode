@@ -840,7 +840,6 @@ namespace JesseMode
             "أسرع من 60 FPS", "Faster than 60 FPS",
             "أكثر من 10 رياكشنات من المكتبة", "More than 10 reactions from the library",
             "أكثر من 5 رياكشنات من ملفاتك", "More than 5 reactions from your own files",
-            "أكثر من {0} رياكشنات من المكتبة", "More than {0} reactions from the library",
             "أكثر من {0} رياكشنات من ملفاتك", "More than {0} reactions from your own files",
             "أكمل الدفع في المتصفح", "Finish paying in your browser",
             "أكمل الشراء في نافذة المتجر…", "Finish the purchase in the Store window…",
@@ -887,9 +886,23 @@ namespace JesseMode
             "تعذّر المتابعة", "Couldn't continue",
             "تنتهي التجربة المجانية الآن وترجع إلى الباقة المجانية. لم يُخصم منك أي مبلغ.", "Your free trial ends now and you go back to the free plan. You haven't been charged anything.",
             "حسنًا", "OK",
-            "دفعة واحدة، وPro لك للأبد.", "Pay once, and Pro is yours for good.",
             "دقة أعلى من 720p", "Higher than 720p",
             "صوت واحد", "One Sound",
+            "حاول لاحقًا.", "Try again later.",
+            "دفعة واحدة، وPro Max لك للأبد.", "Pay once, and Pro Max is yours for good.",
+            "Pro Max ينتهي: للأبد.", "Pro Max ends: Forever.",
+            "المزيد من رياكشنات المكتبة", "More reactions from the library",
+            "ترجمة المقاطع بلغة الكلام نفسها", "Clip captions in the language spoken",
+            "فصل الكلام عن الموسيقى 60 مرة كل 30 يومًا.", "Separate voice from music 60 times every 30 days.",
+            "شكل المقطع", "Clip layout",
+            "شاشة مع تشويش", "Screen over a blur",
+            "تكبير وقص الجوانب", "Zoom in and crop the sides",
+            "اسحب الصورة لاختيار الجزء الظاهر منها.", "Drag the picture to choose which part shows.",
+            "ترجمة المقطع", "Captions",
+            "تُكتب بنفس لغة الكلام في المقطع.", "Written in the same language as the speech in the clip.",
+            "جارٍ كتابة الترجمة…", "Writing the captions…",
+            "تعذّر كتابة الترجمة. جرّب من جديد أو احفظ المقطع بدونها.", "Couldn't write the captions. Try again, or save the clip without them.",
+            "لم نسمع كلامًا في هذا المقطع.", "No speech was heard in this clip.",
             // the sound editor, the mini player, sharing
             "مربوط بـ MASTER: اضغط لفكه", "Linked to MASTER: click to unlink", "غير مربوط بـ MASTER: اضغط لربطه", "Not linked to MASTER: click to link",
             // the sound editor, the mini player, sharing
@@ -897,7 +910,7 @@ namespace JesseMode
             // the sound editor, the mini player, sharing
             "الخط الذي تعدّله", "Line you are editing", "أعلى", "Top", "أسفل", "Bottom", "يمين", "Right", "يسار", "Left", "إظهار هذا الخط", "Show this line", "اجعله مثل البقية", "Make it like the others",
             // the sound editor, the mini player, sharing
-            "أكثر من 5 رياكشنات من المكتبة", "More than 5 reactions from the library",
+            "أكثر من 30 رياكشنًا من المكتبة", "More than 30 reactions from the library",
             // the sound editor, the mini player, sharing
             "صوت واحد: تنزيل الصوت وتحويل الفيديو إلى صوت", "One Sound: download your sound and turn video into audio", "نشر المقاطع وتعديلها", "Publish and edit videos", "أكثر من 4 رياكشنات في العجلة", "More than 4 reactions in the wheel", "ما سبب الإلغاء؟", "Why are you cancelling?", "تفاصيل (اختياري)", "Details (optional)", "اختر سبب الإلغاء أولًا.", "Pick a reason first.", "إرسال وإلغاء الاشتراك", "Send and cancel", "السعر مرتفع", "The price is too high", "لا أستخدم البرنامج كثيرًا", "I don't use it much", "تنقصني ميزة أحتاجها", "It's missing a feature I need", "واجهت أعطالًا أو مشاكل", "I had crashes or problems", "وجدت برنامجًا آخر", "I found another app", "سبب آخر", "Another reason",
             // the sound editor, the mini player, sharing
@@ -911,7 +924,7 @@ namespace JesseMode
             // the sound editor, the mini player, sharing
             "مقطع للنشر", "Clip to post", "احفظ المقطع", "Save the clip", "المقطع جاهز", "The clip is ready", "جارٍ صنع المقطع…", "Making the clip…", "تعذّر صنع المقطع: ", "Couldn't make the clip: ", "العلامة تختفي مع Pro", "The watermark goes away with Pro", "المدة القصوى 3 دقائق", "3 minutes at most", "هذا الملف قيد التسجيل الآن", "This file is being recorded now", "المقطع أقصر من 3 ثوانٍ", "The video is shorter than 3 seconds",
             // the sound editor, the mini player, sharing
-            "أبلغ عن مشكلة", "Report a problem", "الدفع غير متاح الآن، وسيُفتح قريبًا. لم يُخصم منك شيء.", "Payment isn't open yet. It will open soon, and you haven't been charged.", "اكتب ما حدث، وما كنت تفعله وقتها:", "Write what happened, and what you were doing then:", "إيميلك للرد (اختياري)", "Your email for a reply (optional)", "إرسال", "Send", "جارٍ الإرسال…", "Sending…", "اكتب المشكلة أولًا.", "Write the problem first.", "وصلنا عدد كبير من بلاغاتك اليوم، حاول غدًا.", "We got many reports from you today. Try again tomorrow.", "تعذّر الإرسال، حاول مرة أخرى.", "Couldn't send. Try again.", "وصل بلاغك، شكرًا", "Report received, thank you", "إعلان", "Announcement",
+            "أبلغ عن مشكلة", "Report a problem", "الدفع غير متاح الآن، وسيُفتح قريبًا. لم يُخصم منك شيء.", "Payment isn't open yet. It will open soon, and you haven't been charged.", "اكتب ما حدث، وما كنت تفعله وقتها:", "Write what happened, and what you were doing then:", "إيميلك للرد (اختياري)", "Your email for a reply (optional)", "إرسال", "Send", "جارٍ الإرسال…", "Sending…", "اكتب المشكلة أولًا.", "Write the problem first.", "تعذّر الإرسال، حاول مرة أخرى.", "Couldn't send. Try again.", "وصل بلاغك، شكرًا", "Report received, thank you", "إعلان", "Announcement",
             // the sound editor, the mini player, sharing
             "اضغط هنا لتعديل صوتك", "Click here to change your voice", "اختر صوت «العملاق»", "Pick the “Giant” voice", "اضغط «اسمع نفسك» لتسمع صوتك الجديد (البس سماعة)", "Click “Hear myself” to hear your new voice (wear headphones)", "شغّل JesseMode من هنا", "Turn JesseMode on here", "الآن نجعل صوتك نقيًا: افتح لوحة التحكم", "Now let's make your voice clean: open the Control panel", "اضغط «إعداد» تحت المايك", "Click “Settings” under the mic", "اضغط هنا وتكلم بضع ثوانٍ ليُسجَّل صوتك", "Click here and talk for a few seconds to record your voice", "اختر إعدادًا جاهزًا يناسبك، مثل «وضوح» أو «غرفة مزعجة»", "Pick a ready-made setting that suits you, like “Clarity” or “Noisy room”", "اضغط «بعد» لتسمع صوتك نقيًا، و«قبل» للمقارنة", "Click “After” to hear your clean voice, and “Before” to compare", "الرياكشنات: أصوات تشغّلها لأصحابك بزر", "Reactions: sounds you play to your friends with one click", "آخر كلمة: اسمع آخر ما قاله أصحابك", "Last word: hear what your friends just said", "صوت واحد: حرّر الصوت وادمج المقاطع", "One Sound: edit audio and join clips", "المقتطفات: يحفظ أجمل لقطاتك تلقائيًا", "Moments: saves your best plays by itself", "تسجيل الشاشة: سجّل لعبك بصوتك", "Screen recording: record your games with your voice", "مكتبة المجتمع: أصوات من الناس", "Community library: sounds made by people", "الإعدادات: كل شيء آخر. اضغطها لتنهي الجولة", "Settings: everything else. Click it to finish the tour", "تخطي", "Skip", " من ", " of ", "انتهت الجولة. استمتع!", "Tour done. Have fun!",
             // the sound editor, the mini player, sharing
@@ -941,10 +954,8 @@ namespace JesseMode
             "استغرق الفصل وقتًا طويلًا. حاول مرة أخرى.", "Separating took too long. Try again.",
             "تعذّر الاتصال بالخادم. تأكد من الإنترنت ثم حاول.", "Couldn't reach the server. Check your internet and try again.",
             "تم فصل الكلام عن الموسيقى.", "Voice and music separated.",
-            "تم فصل الكلام عن الموسيقى. بقي لك {0} من {1}.", "Voice and music separated. {0} of {1} left.",
-            "فصل الكلام عن الموسيقى: 10 مرات كل 30 يومًا", "Separate voice from music: 10 times every 30 days",
+            "فصل الكلام عن الموسيقى: 15 مرة كل 30 يومًا", "Separate voice from music: 15 times every 30 days",
             "الفصل متاح لمشتركي Pro فقط.", "Separating is for Pro subscribers only.",
-            "استخدمت كل مرات الفصل ({0} كل {1} يومًا). يمكنك الفصل من جديد في {2}.", "You've used all your separations ({0} every {1} days). You can separate again on {2}.",
             "انتهت جلستك. سجّل الدخول من جديد ثم حاول.", "Your session ended. Sign in again, then try.",
             "الفصل متاح لصوت مدته {0} دقائق أو أقل. قصّه أولًا.", "Only sounds of {0} minutes or less can be separated. Trim it first.",
             "تعذّر تجهيز الصوت للفصل.", "Couldn't prepare the sound for separating.",
@@ -1089,7 +1100,6 @@ namespace JesseMode
             "ليس الآن", "Not now",
             "متابعة إلى الدفع", "Continue to payment",
             "محاولات كثيرة. انتظر دقيقة ثم حاول مرة أخرى.", "Too many tries. Wait a minute and try again.",
-            "مدى الحياة", "Lifetime",
             "مرة واحدة", "once",
             "من مزايا Pro. افتح JesseMode للاشتراك.", "A Pro feature. Open JesseMode to subscribe.",
             "ميزة Pro", "Pro feature",

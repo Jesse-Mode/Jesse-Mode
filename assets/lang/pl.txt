@@ -740,7 +740,6 @@ Pro {0}. ينتهي في {1} ولن يتجدد.	Pro {0}. Kończy się {1} bez od
 {0} أيام مجانًا	{0} dni za darmo
 «{0}» من مزايا Pro.	„{0}” to funkcja Pro.
 أسرع من 60 FPS	Ponad 60 FPS
-أكثر من {0} رياكشنات من المكتبة	Ponad {0} reakcji z biblioteki
 أكمل الدفع في المتصفح	Dokończ płatność w przeglądarce
 أنت على الباقة المجانية.	Masz plan darmowy.
 هذا الكود لباقة أخرى.	Ten kod jest do innego planu.
@@ -768,7 +767,6 @@ Pro {0}. ينتهي في {1} ولن يتجدد.	Pro {0}. Kończy się {1} bez od
 تعذّر المتابعة	Nie można kontynuować
 تنتهي التجربة المجانية الآن وترجع إلى الباقة المجانية. لم يُخصم منك أي مبلغ.	Okres próbny kończy się teraz i wracasz do planu darmowego. Nic nie pobrano.
 حسنًا	OK
-دفعة واحدة، وPro لك للأبد.	Płacisz raz i Pro jest twoje na zawsze.
 دقة أعلى من 720p	Ponad 720p
 صوت واحد	Jeden dźwięk
 مربوط بـ MASTER: اضغط لفكه	Połączony z MASTER: kliknij, by rozłączyć
@@ -781,7 +779,7 @@ Pro {0}. ينتهي في {1} ولن يتجدد.	Pro {0}. Kończy się {1} bez od
 يسار	Lewo
 إظهار هذا الخط	Pokaż tę linię
 اجعله مثل البقية	Jak pozostałe
-أكثر من 5 رياكشنات من المكتبة	Ponad 5 reakcji z biblioteki
+أكثر من 30 رياكشنًا من المكتبة	Ponad 30 reakcji z biblioteki
 صوت واحد: تنزيل الصوت وتحويل الفيديو إلى صوت	Jeden dźwięk: pobieranie dźwięku i zamiana wideo na dźwięk
 نشر المقاطع وتعديلها	Publikowanie i edycja filmów
 أكثر من 4 رياكشنات في العجلة	Ponad 4 reakcje w kole
@@ -828,7 +826,6 @@ Pro {0}. ينتهي في {1} ولن يتجدد.	Pro {0}. Kończy się {1} bez od
 إرسال	Wyślij
 جارٍ الإرسال…	Wysyłanie…
 اكتب المشكلة أولًا.	Najpierw opisz problem.
-وصلنا عدد كبير من بلاغاتك اليوم، حاول غدًا.	Dziś dostaliśmy od ciebie dużo zgłoszeń. Spróbuj jutro.
 تعذّر الإرسال، حاول مرة أخرى.	Nie udało się wysłać. Spróbuj ponownie.
 وصل بلاغك، شكرًا	Zgłoszenie odebrane, dziękujemy
 إعلان	Ogłoszenie
@@ -1076,7 +1073,6 @@ Pro ينتهي في {0}.	Pro kończy się {0}.
 ليس الآن	Nie teraz
 متابعة إلى الدفع	Przejdź do płatności
 محاولات كثيرة. انتظر دقيقة ثم حاول مرة أخرى.	Za dużo prób. Poczekaj minutę.
-مدى الحياة	Dożywotnio
 مرة واحدة	raz
 من مزايا Pro. افتح JesseMode للاشتراك.	Funkcja Pro. Otwórz JesseMode, by subskrybować.
 ميزة Pro	Funkcja Pro
@@ -1187,7 +1183,20 @@ Pro ينتهي في {0}.	Pro kończy się {0}.
 شروط الاستخدام	Warunki korzystania
 سياسة الخصوصية	Polityka prywatności
 سياسة الاسترداد	Zasady zwrotów
-استخدمت كل مرات الفصل ({0} كل {1} يومًا). يمكنك الفصل من جديد في {2}.	Wykorzystano wszystkie rozdzielenia ({0} co {1} dni). Ponownie rozdzielisz dźwięk {2}.
 الفصل متاح لصوت مدته {0} دقائق أو أقل. قصّه أولًا.	Można rozdzielić tylko dźwięki do {0} minut. Najpierw go przytnij.
-تم فصل الكلام عن الموسيقى. بقي لك {0} من {1}.	Głos i muzyka rozdzielone. Zostało {0} z {1}.
-فصل الكلام عن الموسيقى: 10 مرات كل 30 يومًا	Oddzielanie głosu od muzyki: 10 razy co 30 dni
+فصل الكلام عن الموسيقى: 15 مرة كل 30 يومًا	Oddzielanie głosu od muzyki: 15 razy co 30 dni
+حاول لاحقًا.	Spróbuj ponownie później.
+دفعة واحدة، وPro Max لك للأبد.	Płacisz raz i Pro Max jest twoje na zawsze.
+Pro Max ينتهي: للأبد.	Koniec Pro Max: nigdy.
+المزيد من رياكشنات المكتبة	Więcej reakcji z biblioteki
+شكل المقطع	Układ klipu
+شاشة مع تشويش	Ekran na rozmytym tle
+تكبير وقص الجوانب	Powiększ i przytnij boki
+اسحب الصورة لاختيار الجزء الظاهر منها.	Przeciągnij obraz, aby wybrać widoczną część.
+ترجمة المقطع	Napisy
+تُكتب بنفس لغة الكلام في المقطع.	Pisane w tym samym języku, w którym mówi się w klipie.
+جارٍ كتابة الترجمة…	Pisanie napisów…
+تعذّر كتابة الترجمة. جرّب من جديد أو احفظ المقطع بدونها.	Nie udało się napisać napisów. Spróbuj ponownie lub zapisz klip bez nich.
+لم نسمع كلامًا في هذا المقطع.	W tym klipie nie słychać mowy.
+ترجمة المقاطع بلغة الكلام نفسها	Napisy do klipów w języku mowy
+فصل الكلام عن الموسيقى 60 مرة كل 30 يومًا.	Rozdzielanie głosu i muzyki: 60 razy co 30 dni.

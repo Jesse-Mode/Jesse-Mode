@@ -42,6 +42,15 @@ run(async () => {
   await send('adjustment.updated', { action: 'refund', status: 'approved', transaction_id: 't1' });
   ok(!pro('a'), 'refunded: not Pro');
 
+  // The Paddle account is shared with other products. Our mark on a checkout is put there by the buyer, so it proves nothing: only our prices do.
+  const foreign = [{ price: { id: 'pri_another_product_cheaper' } }];
+  await send('subscription.created', Object.assign(sub('sub_fake', 'fk', 'monthly', 'active', 30), { custom_data: { app: cfg.app, uid: 'fk' }, items: foreign }));
+  ok(!pro('fk') && !user('fk').plan, 'a subscription of another product with our mark: not Pro');
+  await send('transaction.completed', Object.assign(txn('t_fake', 'fk', 'monthly', 500), { custom_data: { app: cfg.app, uid: 'fk' }, items: foreign, subscription_id: 'sub_fake' }));
+  ok(!pro('fk') && !user('fk').lastPaidAt && !user('fk').lastTxn, 'nor its payment: nothing is kept, so nothing can be refunded either');
+  await send('subscription.created', Object.assign(sub('sub_real', 'fk', 'monthly', 'active', 30), { custom_data: { app: cfg.app, uid: 'fk' } }));
+  ok(pro('fk') && user('fk').plan === 'monthly', 'the same account with our own price is Pro');
+
   // cancelling with a reason: the developer is emailed under that title
   await send('transaction.completed', txn('tr', 'g_r', 'monthly', 500)); await send('subscription.created', sub('sub_r', 'g_r', 'monthly', 'active', 30));
   const c = await post('/cancel', { session: session('g_r'), mode: 'refund', reason: 'السعر مرتفع' });
@@ -87,7 +96,7 @@ run(async () => {
   await send('transaction.completed', txn('tp', 'g_p', 'lifetime', 2499)); await send('subscription.created', other(sub('sub_o2', 'g_p', 'monthly', 'canceled', 30)));
   ok(pro('g_p') && user('g_p').plan === 'lifetime', 'and cannot take Pro away from a customer of both');
   const late = other(sub('sub_mark', 'g_q', 'monthly', 'active', 30)); late.custom_data.app = 'jessemode'; await send('subscription.created', late);
-  ok(pro('g_q'), 'a checkout made here counts by its mark, even at a price that is no longer listed');
+  ok(!pro('g_q') && !data['users/g_q'], 'our mark alone is not enough, at a price that is not ours (the buyer can put it there)');
 
   // the checkout: the price and the account are the server's
   const device = 'a'.repeat(64), buy = (u, x) => post('/checkout', Object.assign({ session: session(u), plan: 'yearly', device }, x));

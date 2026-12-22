@@ -1,6 +1,6 @@
 // Problem reports and the start announcement
 'use strict';
-const { data, mails, net, ok, post: send, dev, run } = require('./fakes.js');
+const { core, data, mails, net, ok, post: send, dev, run } = require('./fakes.js');
 data['admins/adm'] = { pro: true };
 const post = (path, body, admin) => send(path, body, admin ? 'owner' : '');
 const reports = () => Object.keys(data).filter((p) => p.startsWith('reports/')).map((p) => data[p]);
@@ -27,8 +27,15 @@ run(async () => {
   ok(big && big.text.length === 2000 && big.email.length === 200, 'report parts cut to size');
 
   const d = dev('d'); let last;
-  for (let i = 0; i < 11; i++) last = await post('/report', { device: d, text: 'r' + i, version: '1.0.0', os: 'w' });
-  ok(last.status === 429 && last.body.error === 'limit' && !reports().some((x) => x.text === 'r10'), '11th report of the day refused');
+  for (let i = 0; i < 4; i++) last = await post('/report', { device: d, text: 'r' + i, version: '1.0.0', os: 'w' });
+  ok(last.status === 429 && last.body.error === 'limit' && reports().some((x) => x.text === 'r2') && !reports().some((x) => x.text === 'r3'), 'the 4th report of the day from one computer is refused');
+  // one internet address, with a new computer every time (the device number can be made up): 20 a day. Everybody together: 150.
+  const day = new Date().toISOString().slice(0, 10), from = (ip, n) => core.handle({ method: 'POST', path: '/report', raw: JSON.stringify({ device: dev(n.toString(16) + 'a'), text: 'ip' + n, version: '1.0.0', os: 'w' }), header: (k) => (k.toLowerCase() === 'x-nf-client-connection-ip' ? ip : '') });
+  for (let i = 1; i <= 21; i++) last = await from('9.9.9.9', i);
+  ok(last.status === 429 && reports().filter((x) => /^ip\d+$/.test(x.text)).length === 20, 'the 21st report from one internet address in a day is refused');
+  ok((await from('8.8.8.8', 30)).status === 200, 'another address is not');
+  data['reportUse/all_' + day] = { n: 150, day }; ok((await from('7.7.7.7', 31)).status === 429, 'and the day is full for everybody at 150');
+  delete data['reportUse/all_' + day];
 
   r = await post('/report', { device: dev('e'), text: '   ', version: '1.0.0', os: 'w' });
   const r2 = await post('/report', { device: 'nope', text: 'x', version: '1.0.0', os: 'w' });

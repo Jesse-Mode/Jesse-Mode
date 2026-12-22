@@ -3,7 +3,9 @@ rules_version = '2';
 //   sounds/{id}  the sound's card: name, status ("pending" until a reviewer approves it), uploader, size, type
 //   audio/{id}   the sound itself (bytes), under the same id
 //   admins/{uid} the reviewers: add a document here by hand (in the Firebase console) with your own user id
-// Anyone signed in (the app signs in anonymously) may send a sound; it stays hidden until a reviewer approves it.
+// A sound is sent through the Pro server (/library/send), which limits how many one computer, one address and everybody may send a day,
+// and writes it here as "pending"; nobody can create one from outside. It stays hidden until a reviewer approves it.
+// (Versions of the program before 1.1.0 wrote here themselves: publish the server and release 1.1.0 before publishing these rules.)
 // Everybody may read approved sounds. Only reviewers see pending ones, approve them or delete them.
 service cloud.firestore {
   match /databases/{db}/documents {
@@ -13,14 +15,7 @@ service cloud.firestore {
 
     match /sounds/{id} {
       allow read: if resource.data.status == 'approved' || reviewer();
-      allow create: if signedIn()
-        && request.resource.data.keys().hasOnly(['name', 'status', 'uid', 'size', 'ext', 'pic'])
-        && (!('pic' in request.resource.data) || request.resource.data.pic is bool)
-        && request.resource.data.status == 'pending'
-        && request.resource.data.uid == request.auth.uid
-        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 40
-        && request.resource.data.ext in ['mp3', 'wav', 'm4a', 'flac']
-        && request.resource.data.size is int && request.resource.data.size > 0 && request.resource.data.size <= 750000;
+      allow create: if false;
       allow update: if reviewer() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'name'])
         && request.resource.data.status in ['pending', 'approved'];
       allow delete: if reviewer();
@@ -28,25 +23,14 @@ service cloud.firestore {
 
     match /audio/{id} {
       allow read: if reviewer() || approved(id);
-      // only the one who sent the card sends its sound, once, and it can never be replaced
-      allow create: if signedIn()
-        && request.resource.data.keys().hasOnly(['data', 'uid'])
-        && request.resource.data.uid == request.auth.uid
-        && get(/databases/$(db)/documents/sounds/$(id)).data.uid == request.auth.uid
-        && get(/databases/$(db)/documents/sounds/$(id)).data.status == 'pending'
-        && request.resource.data.data is bytes && request.resource.data.data.size() <= 750000;
+      allow create: if false; // written by the server together with the card
       allow delete: if reviewer();
     }
 
-    // the sound's picture, under the same id; sent by the one who sent the card
+    // the sound's picture, under the same id; written by the server together with the card
     match /pics/{id} {
       allow read: if reviewer() || approved(id);
-      allow create: if signedIn()
-        && request.resource.data.keys().hasOnly(['data', 'uid'])
-        && request.resource.data.uid == request.auth.uid
-        && get(/databases/$(db)/documents/sounds/$(id)).data.uid == request.auth.uid
-        && get(/databases/$(db)/documents/sounds/$(id)).data.status == 'pending'
-        && request.resource.data.data is bytes && request.resource.data.data.size() <= 100000;
+      allow create: if false;
       allow delete: if reviewer();
     }
 

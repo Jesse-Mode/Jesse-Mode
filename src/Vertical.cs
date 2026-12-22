@@ -55,6 +55,15 @@ namespace JesseMode
             int h = Math.Max(1, (int)Math.Round(tw * (double)H / W)), t = (th - h) / 2; return new RectI { L = 0, T = t, R = tw, B = t + h };
         }
 
+        // The part of a sw x sh picture that fills 9:16 when the sides are cut (the "zoom" clip): pos 0 = the left edge, 0.5 = the middle, 1 = the right edge.
+        // A picture taller than 9:16 is cut at the top and bottom, in the middle.
+        public static RectI Crop(int sw, int sh, double pos)
+        {
+            var c = Cover(sw, sh); if (c.T != 0 || c.B != sh) return c;
+            pos = Math.Max(0, Math.Min(1, double.IsNaN(pos) ? 0.5 : pos)); int w = c.R - c.L, l = (int)Math.Round((sw - w) * pos);
+            return new RectI { L = l, T = 0, R = l + w, B = sh };
+        }
+
         // The watermark: centred, its bottom edge 120 px above the frame's bottom
         public static RectI Mark(int mw, int mh)
         {

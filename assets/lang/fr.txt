@@ -740,7 +740,6 @@ Pro {0}. ينتهي في {1} ولن يتجدد.	Pro {0}. Se termine le {1} sans 
 {0} أيام مجانًا	{0} jours gratuits
 «{0}» من مزايا Pro.	« {0} » est une fonction Pro.
 أسرع من 60 FPS	Plus de 60 FPS
-أكثر من {0} رياكشنات من المكتبة	Plus de {0} réactions de la bibliothèque
 أكمل الدفع في المتصفح	Terminez le paiement dans le navigateur
 أنت على الباقة المجانية.	Vous êtes sur l’offre gratuite.
 هذا الكود لباقة أخرى.	Ce code est pour une autre formule.
@@ -768,7 +767,6 @@ Pro {0}. ينتهي في {1} ولن يتجدد.	Pro {0}. Se termine le {1} sans 
 تعذّر المتابعة	Impossible de continuer
 تنتهي التجربة المجانية الآن وترجع إلى الباقة المجانية. لم يُخصم منك أي مبلغ.	Votre essai gratuit s’arrête maintenant et vous revenez à l’offre gratuite. Rien ne vous a été débité.
 حسنًا	OK
-دفعة واحدة، وPro لك للأبد.	Payez une fois et Pro est à vous pour toujours.
 دقة أعلى من 720p	Au-delà de 720p
 صوت واحد	Un seul son
 مربوط بـ MASTER: اضغط لفكه	Lié à MASTER : cliquez pour délier
@@ -781,7 +779,7 @@ Pro {0}. ينتهي في {1} ولن يتجدد.	Pro {0}. Se termine le {1} sans 
 يسار	Gauche
 إظهار هذا الخط	Afficher cette ligne
 اجعله مثل البقية	Comme les autres
-أكثر من 5 رياكشنات من المكتبة	Plus de 5 réactions de la bibliothèque
+أكثر من 30 رياكشنًا من المكتبة	Plus de 30 réactions de la bibliothèque
 صوت واحد: تنزيل الصوت وتحويل الفيديو إلى صوت	Un seul son : télécharger le son et convertir une vidéo en audio
 نشر المقاطع وتعديلها	Publier et modifier des vidéos
 أكثر من 4 رياكشنات في العجلة	Plus de 4 réactions dans la roue
@@ -828,7 +826,6 @@ Pro {0}. ينتهي في {1} ولن يتجدد.	Pro {0}. Se termine le {1} sans 
 إرسال	Envoyer
 جارٍ الإرسال…	Envoi…
 اكتب المشكلة أولًا.	Décrivez d’abord le problème.
-وصلنا عدد كبير من بلاغاتك اليوم، حاول غدًا.	Nous avons reçu beaucoup de signalements aujourd’hui. Réessayez demain.
 تعذّر الإرسال، حاول مرة أخرى.	Envoi impossible. Réessayez.
 وصل بلاغك، شكرًا	Signalement reçu, merci
 إعلان	Annonce
@@ -1076,7 +1073,6 @@ Pro ينتهي في {0}.	Pro se termine le {0}.
 ليس الآن	Pas maintenant
 متابعة إلى الدفع	Continuer vers le paiement
 محاولات كثيرة. انتظر دقيقة ثم حاول مرة أخرى.	Trop d’essais. Attendez une minute.
-مدى الحياة	À vie
 مرة واحدة	une fois
 من مزايا Pro. افتح JesseMode للاشتراك.	Fonction Pro. Ouvrez JesseMode pour vous abonner.
 ميزة Pro	Fonction Pro
@@ -1187,7 +1183,20 @@ Pro ينتهي في {0}.	Pro se termine le {0}.
 شروط الاستخدام	Conditions d'utilisation
 سياسة الخصوصية	Politique de confidentialité
 سياسة الاسترداد	Politique de remboursement
-استخدمت كل مرات الفصل ({0} كل {1} يومًا). يمكنك الفصل من جديد في {2}.	Vous avez utilisé toutes vos séparations ({0} tous les {1} jours). Vous pourrez recommencer le {2}.
 الفصل متاح لصوت مدته {0} دقائق أو أقل. قصّه أولًا.	Seuls les sons de {0} minutes ou moins peuvent être séparés. Coupez-le d'abord.
-تم فصل الكلام عن الموسيقى. بقي لك {0} من {1}.	Voix et musique séparées. Il vous en reste {0} sur {1}.
-فصل الكلام عن الموسيقى: 10 مرات كل 30 يومًا	Séparer la voix de la musique : 10 fois tous les 30 jours
+فصل الكلام عن الموسيقى: 15 مرة كل 30 يومًا	Séparer la voix de la musique : 15 fois tous les 30 jours
+حاول لاحقًا.	Réessayez plus tard.
+دفعة واحدة، وPro Max لك للأبد.	Payez une fois et Pro Max est à vous pour toujours.
+Pro Max ينتهي: للأبد.	Fin de Pro Max : jamais.
+المزيد من رياكشنات المكتبة	Plus de réactions de la bibliothèque
+شكل المقطع	Format du clip
+شاشة مع تشويش	Écran sur fond flou
+تكبير وقص الجوانب	Zoomer et couper les côtés
+اسحب الصورة لاختيار الجزء الظاهر منها.	Faites glisser l’image pour choisir la partie visible.
+ترجمة المقطع	Sous-titres
+تُكتب بنفس لغة الكلام في المقطع.	Écrits dans la même langue que la parole du clip.
+جارٍ كتابة الترجمة…	Écriture des sous-titres…
+تعذّر كتابة الترجمة. جرّب من جديد أو احفظ المقطع بدونها.	Impossible d’écrire les sous-titres. Réessayez ou enregistrez le clip sans eux.
+لم نسمع كلامًا في هذا المقطع.	Aucune parole n’a été entendue dans ce clip.
+ترجمة المقاطع بلغة الكلام نفسها	Sous-titres des clips dans la langue parlée
+فصل الكلام عن الموسيقى 60 مرة كل 30 يومًا.	Séparer voix et musique : 60 fois tous les 30 jours.

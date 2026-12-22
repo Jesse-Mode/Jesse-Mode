@@ -22,8 +22,8 @@ using WF = System.Windows.Forms;
 [assembly: AssemblyCompany("Jesse Mode")]
 [assembly: AssemblyCopyright("© 2026 Jesse Mode")]
 [assembly: AssemblyDescription("Jesse Mode — voice changer, soundboard and mixer")]
-[assembly: AssemblyVersion("1.0.5.0")]
-[assembly: AssemblyFileVersion("1.0.5.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.1.0.0")]
 
 namespace JesseMode
 {

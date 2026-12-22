@@ -38,7 +38,7 @@ namespace JesseMode
     static class Pro
     {
         // What the free plan allows
-        public const int FreeHeight = 720, FreeFps = 60, FreeWheel = 4, FreeLibSounds = 5;
+        public const int FreeHeight = 720, FreeFps = 60, FreeWheel = 4, FreeLibSounds = 30;
 
         [DataContract] class Saved
         {
@@ -158,6 +158,9 @@ namespace JesseMode
         [DataContract] class UrlR { [DataMember] public string url; [DataMember] public bool trial; }
         [DataContract] class TicketR { [DataMember] public string ticket; }
         [DataContract] public class JobR { [DataMember] public string job; [DataMember] public int left, of, days; } // how many sounds are left to split, of how many, in how many days
+        [DataContract] public class CaptionSeg { [DataMember] public double s, e; [DataMember] public string t; }
+        [DataContract] public class CaptionR { [DataMember] public string job, state, lang; [DataMember] public CaptionSeg[] segments; }
+        [DataContract] class OkR { [DataMember] public bool ok; }
         [DataContract] public class SplitR { [DataMember] public string state, voice, music; }
         [DataContract] class DataR { [DataMember] public string data; }
 
@@ -218,6 +221,13 @@ namespace JesseMode
         public static JobR SplitStart(byte[] mp3, string next) { return Post<JobR>("/split/start", Body("session", s.Session, "device", Device, "next", next ?? "", "audio", Convert.ToBase64String(mp3)), 120000); }
         public static SplitR SplitStatus(string job) { return Post<SplitR>("/split/status", Body("session", s.Session, "device", Device, "job", job)); }
         public static byte[] SplitFile(string job, string part) { return Convert.FromBase64String(Post<DataR>("/split/file", Body("session", s.Session, "device", Device, "job", job, "part", part)).data ?? ""); }
+        // Clip to post: the words said in the clip (MP3 of its sound), then ask until the phrases with their times are ready. Pro only.
+        public static CaptionR CaptionStart(byte[] mp3) { return Post<CaptionR>("/caption/start", Body("session", s.Session, "device", Device, "audio", Convert.ToBase64String(mp3)), 120000); }
+        public static CaptionR CaptionStatus(string job) { return Post<CaptionR>("/caption/status", Body("session", s.Session, "device", Device, "job", job)); }
+        // A sound (and its picture) for the community library: through the server, which limits how many a day (20 for each computer)
+        public static void LibrarySend(string name, byte[] sound, byte[] pic) { Post<OkR>("/library/send", Body("device", Device, "name", name, "audio", Convert.ToBase64String(sound), "pic", pic == null ? "" : Convert.ToBase64String(pic)), 90000); }
+        // Pro Max: the one-time plan (it was called "lifetime"): more sounds to split each month
+        public static bool IsMax { get { var l = Now; return l != null && l.Pro && l.Plan == "lifetime"; } }
         public static PlansR Plans() { var r = Post<PlansR>("/plans", Body("session", s.Session, "device", Device)); lock (lk) s.Trial = r.trial; return r; }
         // The date on the terms, privacy and refund pages of the website: sent with a payment or a cancellation, as what was agreed to
         public const string PolicyVersion = "2026-12-20";

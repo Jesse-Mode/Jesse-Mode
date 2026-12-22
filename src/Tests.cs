@@ -227,7 +227,20 @@ namespace JesseMode
             Ok(new Settings().Lang == "en", "a new install starts in English");
             Ok(string.Join(",", Library.SoundsFor(new Settings()).Select(x => x.Name)) == "Rizz,Bruh,Get Out,SpongeBob,Faaah", "a new install starts with five reactions");
             Ok(Library.SoundsFor(new Settings { StarterSounds = false }).Count == Library.Sounds().Count, "an older install keeps all its reactions");
-            Ok(Pro.LibRoom(4, false) && !Pro.LibRoom(5, false) && Pro.LibRoom(50, true), "free: five reactions from the library");
+            Ok(Pro.LibRoom(29, false) && !Pro.LibRoom(30, false) && Pro.LibRoom(50, true), "free: thirty reactions from the library");
+            {
+                var cs = Captions.Split(new[] { new Pro.CaptionSeg { s = 0, e = 4, t = "  one two three four five six seven eight nine ten  " }, new Pro.CaptionSeg { s = 4, e = 4.05, t = "too short" }, new Pro.CaptionSeg { s = 5, e = 9, t = "Hello there. How are you doing today my friend" }, new Pro.CaptionSeg { s = 10, e = 99, t = "last one" }, new Pro.CaptionSeg { s = 3, e = 3, t = "none" }, new Pro.CaptionSeg { s = 1, e = 2, t = "   " } }, 12);
+                Ok(cs.Count == 5 && cs[0].T == "one two three four five six" && cs[1].T == "seven eight nine ten" && cs[2].T == "Hello there. How are you doing" && cs[3].T == "today my friend" && cs[4].T == "last one", "captions: long phrases are cut into short lines (" + string.Join("|", cs.ConvertAll(x => x.T)) + ")");
+                bool inOrder = true; for (int i = 0; i + 1 < cs.Count; i++) if (cs[i].E > cs[i + 1].S + 1e-9 || cs[i].S >= cs[i].E) inOrder = false;
+                Ok(inOrder && Math.Abs(cs[0].S) < 1e-9 && Math.Abs(cs[1].E - 4) < 0.4 && cs[cs.Count - 1].E <= 12.0001, "captions: lines follow each other without overlap, and stay inside the clip");
+                var one = Captions.Split(new[] { new Pro.CaptionSeg { s = 10, e = 99, t = "last one" } }, 12); Ok(one.Count == 1 && one[0].E == 12, "captions: the last line stops where the clip stops");
+                var cjk = Captions.Split(new[] { new Pro.CaptionSeg { s = 0, e = 6, t = "今天我们来看看这个游戏里最厉害的一个操作，你一定想不到。" } }, 10); Ok(cjk.Count >= 2 && cjk.TrueForAll(x => x.T.Length <= 14), "captions: a language without spaces is cut by letters (" + cjk.Count + ")");
+                Ok(Captions.IsRtl("مرحبا بكم") && Captions.IsRtl("123 שלום") && !Captions.IsRtl("Hello مرحبا") && !Captions.IsRtl("") && !Captions.IsRtl("你好"), "captions: Arabic and Hebrew are written right to left");
+                var cr = Vertical.Crop(1280, 720, 0); var cm = Vertical.Crop(1280, 720, 0.5); var cl = Vertical.Crop(1280, 720, 1); var cn = Vertical.Crop(1080, 1920, 0.2);
+                Ok(cr.L == 0 && cr.R == 405 && cm.L == 438 && cm.R == 843 && cl.L == 875 && cl.R == 1280 && cr.T == 0 && cr.B == 720, "zoom: the part that stays at the left, middle and right edge (" + cr.L + "-" + cr.R + ", " + cm.L + "-" + cm.R + ", " + cl.L + "-" + cl.R + ")");
+                Ok(cn.L == 0 && cn.R == 1080 && cn.T == 0 && cn.B == 1920 && Vertical.Crop(1000, 1000, 5).R == 1000 && Vertical.Crop(1280, 720, double.NaN).L == 438, "zoom: a picture already 9:16 is not cut, and a wrong position is held in range");
+                Ok(Pro.FreeLibSounds == 30 && Pro.FreeWheel == 4, "free: 30 library reactions, the wheel stays at 4");
+            }
         }
         static double Dominant(float[] b, int from)
         {

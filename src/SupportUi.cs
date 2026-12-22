@@ -38,7 +38,7 @@ namespace JesseMode
                 {
                     string err = null;
                     try { global::JesseMode.Support.Report(t, m, version); }
-                    catch (ProException e) { err = e.Code == "limit" ? L.T("وصلنا عدد كبير من بلاغاتك اليوم، حاول غدًا.") : L.T("تعذّر الإرسال، حاول مرة أخرى."); }
+                    catch (ProException e) { err = e.Code == "limit" ? L.T("حاول لاحقًا.") : L.T("تعذّر الإرسال، حاول مرة أخرى."); }
                     catch (Exception) { err = L.T("تعذّر الإرسال، حاول مرة أخرى."); }
                     Ui(delegate
                     {

@@ -131,6 +131,54 @@ namespace JesseMode
                 IntPtr tex; long t; int n = 0; while (r3.Next(out tex, out t)) n++;
                 ok(Math.Abs(r3.Fps - 60) < 0.5 && n >= 170 && n <= 185 && Math.Abs(r3.Duration / 1e7 - 3) < 0.1, "make: a 120 fps source gives 60 fps, 3 s (" + r3.Fps + " " + n + " " + r3.Duration / 1e7 + ")");
             }
+            // the zoomed clip: the screen fills the frame, the sides are cut; cropX says which part stays (the test picture: left half red, right half blue)
+            string halves = Path.Combine(dir, "halves.mp4"); MakeHalves(halves, 1280, 720, 3);
+            foreach (var c in new[] { new { X = 0.0, L = "red", R = "red" }, new { X = 1.0, L = "blue", R = "blue" }, new { X = 0.5, L = "red", R = "blue" } })
+            {
+                string zo = Path.Combine(dir, "zoom" + c.X + " 9x16.mp4");
+                bool made = Vertical.Make(halves, zo, 0, 3, null, 0, 0, delegate { }, delegate { return false; }, true, c.X);
+                using (var gz = Gpu.ForFiles()) using (var rz = new VideoReader(gz, zo))
+                {
+                    IntPtr tex; long t; rz.Seek(10000000); bool got = rz.Next(out tex, out t);
+                    string l = got ? Pixel(gz, tex, rz.W, rz.H, 150, 960) : "none", r = got ? Pixel(gz, tex, rz.W, rz.H, 930, 960) : "none", top = got ? Pixel(gz, tex, rz.W, rz.H, 150, 100) : "none";
+                    ok(made && l == c.L && r == c.R && top == c.L, "zoom: cropX " + c.X + " shows " + c.L + " on the left and " + c.R + " on the right, to the top edge (" + l + ", " + r + ", " + top + ")");
+                }
+            }
+            // captions: a picture on the clip while its phrase runs, none before and after (the picture here is plain white)
+            {
+                var caps = new List<Captions.Phrase> { new Captions.Phrase { S = 0.5, E = 1.5, T = "hello" }, new Captions.Phrase { S = 2, E = 2.5, T = "bye" } };
+                var drawn = new List<string>(); var white = new byte[Captions.W * Captions.H * 4]; for (int i = 0; i < white.Length; i++) white[i] = 255;
+                string co = Path.Combine(dir, "caps 9x16.mp4");
+                bool made = Vertical.Make(src, co, 0, 3, null, 0, 0, delegate { }, delegate { return false; }, false, 0.5, caps, delegate(string text) { drawn.Add(text); return white; });
+                var cp = Captions.Place(); int cx = (cp.L + cp.R) / 2, cy = (cp.T + cp.B) / 2;
+                using (var gc = Gpu.ForFiles()) using (var rc = new VideoReader(gc, co))
+                {
+                    IntPtr tex; long t; string before = "?", during = "?", between = "?", later = "?";
+                    foreach (var at in new[] { 0.2, 1.0, 1.8, 2.8 })
+                    {
+                        rc.Seek((long)(at * 1e7)); string px = rc.Next(out tex, out t) ? Pixel(gc, tex, rc.W, rc.H, cx, cy) : "none";
+                        if (at < 0.5) before = px; else if (at < 1.5) during = px; else if (at < 2) between = px; else later = px;
+                    }
+                    ok(made && before != "white" && during == "white" && between != "white" && later != "white", "captions: shown only while the phrase runs (" + before + ", " + during + ", " + between + ", " + later + ")");
+                }
+                ok(drawn.Count == 2 && drawn[0] == "hello" && drawn[1] == "bye", "captions: each phrase is drawn once (" + string.Join("|", drawn) + ")");
+                string bad = Path.Combine(dir, "badcaps 9x16.mp4");
+                ok(Vertical.Make(src, bad, 0, 3, null, 0, 0, delegate { }, delegate { return false; }, false, 0.5, caps, delegate(string text) { return new byte[10]; }), "captions: a picture of the wrong size is left out, the clip is still made");
+            }
+        }
+        // A test video: the left half red, the right half blue, a still picture
+        static void MakeHalves(string path, int w, int h, int sec)
+        {
+            using (var g = Gpu.ForFiles())
+            {
+                IntPtr tex = g.NewTex(w, h, 87, 0, 0x28, 0, 0);
+                try
+                {
+                    var px = new byte[w * h * 4]; for (int i = 0; i < px.Length; i += 4) { bool left = (i / 4) % w < w / 2; px[i] = (byte)(left ? 0 : 230); px[i + 1] = 0; px[i + 2] = (byte)(left ? 230 : 0); px[i + 3] = 255; } g.Upload(tex, px, w);
+                    using (var wr = new Writer(g, path, w, h, 30, 6000000, false)) { wr.Offline = true; wr.SrcW = w; wr.SrcH = h; for (int f = 0; f < sec * 30; f++) wr.Frame(tex, f * 10000000L / 30); wr.Finish(); }
+                }
+                finally { Marshal.Release(tex); }
+            }
         }
         // A test video: red for the first half, then blue, fps a second, with a 440 Hz tone when sound is on
         static void MakeTest(string path, int w, int h, int sec, bool sound, int fps = 60)

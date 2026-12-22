@@ -740,7 +740,6 @@ Pro {0}. ينتهي في {1} ولن يتجدد.	Pro {0}. {1} tarihinde biter, ye
 {0} أيام مجانًا	{0} gün ücretsiz
 «{0}» من مزايا Pro.	“{0}” bir Pro özelliğidir.
 أسرع من 60 FPS	60 FPS üstü
-أكثر من {0} رياكشنات من المكتبة	Kütüphaneden {0} tepkiden fazlası
 أكمل الدفع في المتصفح	Ödemeyi tarayıcında tamamla
 أنت على الباقة المجانية.	Ücretsiz plandasın.
 هذا الكود لباقة أخرى.	Bu kod başka bir plan için.
@@ -768,7 +767,6 @@ Pro {0}. ينتهي في {1} ولن يتجدد.	Pro {0}. {1} tarihinde biter, ye
 تعذّر المتابعة	Devam edilemiyor
 تنتهي التجربة المجانية الآن وترجع إلى الباقة المجانية. لم يُخصم منك أي مبلغ.	Ücretsiz deneme şimdi biter ve ücretsiz plana dönersin. Hiçbir ücret alınmadı.
 حسنًا	Tamam
-دفعة واحدة، وPro لك للأبد.	Bir kez öde, Pro sonsuza dek senin.
 دقة أعلى من 720p	720p üstü
 صوت واحد	Tek Ses
 مربوط بـ MASTER: اضغط لفكه	MASTER'a bağlı: ayırmak için tıkla
@@ -781,7 +779,7 @@ Pro {0}. ينتهي في {1} ولن يتجدد.	Pro {0}. {1} tarihinde biter, ye
 يسار	Sol
 إظهار هذا الخط	Bu çizgiyi göster
 اجعله مثل البقية	Diğerleriyle aynı yap
-أكثر من 5 رياكشنات من المكتبة	Kütüphaneden 5 tepkiden fazlası
+أكثر من 30 رياكشنًا من المكتبة	Kütüphaneden 30 tepkiden fazlası
 صوت واحد: تنزيل الصوت وتحويل الفيديو إلى صوت	Tek Ses: sesi indir, videoyu sese dönüştür
 نشر المقاطع وتعديلها	Video yayımlama ve düzenleme
 أكثر من 4 رياكشنات في العجلة	Çarkta 4 tepkiden fazlası
@@ -828,7 +826,6 @@ Pro {0}. ينتهي في {1} ولن يتجدد.	Pro {0}. {1} tarihinde biter, ye
 إرسال	Gönder
 جارٍ الإرسال…	Gönderiliyor…
 اكتب المشكلة أولًا.	Önce sorunu yaz.
-وصلنا عدد كبير من بلاغاتك اليوم، حاول غدًا.	Bugün senden çok bildirim geldi. Yarın dene.
 تعذّر الإرسال، حاول مرة أخرى.	Gönderilemedi. Tekrar dene.
 وصل بلاغك، شكرًا	Bildirim alındı, teşekkürler
 إعلان	Duyuru
@@ -1076,7 +1073,6 @@ Pro ينتهي في {0}.	Pro {0} tarihinde biter.
 ليس الآن	Şimdi değil
 متابعة إلى الدفع	Ödemeye geç
 محاولات كثيرة. انتظر دقيقة ثم حاول مرة أخرى.	Çok fazla deneme. Bir dakika bekle.
-مدى الحياة	Ömür boyu
 مرة واحدة	bir kez
 من مزايا Pro. افتح JesseMode للاشتراك.	Pro özelliği. Abone olmak için JesseMode'yu aç.
 ميزة Pro	Pro özelliği
@@ -1187,7 +1183,20 @@ Pro ينتهي في {0}.	Pro {0} tarihinde biter.
 شروط الاستخدام	Kullanım Koşulları
 سياسة الخصوصية	Gizlilik Politikası
 سياسة الاسترداد	İade Politikası
-استخدمت كل مرات الفصل ({0} كل {1} يومًا). يمكنك الفصل من جديد في {2}.	Tüm ayırma haklarını kullandın ({1} günde {0}). {2} tarihinde yeniden ayırabilirsin.
 الفصل متاح لصوت مدته {0} دقائق أو أقل. قصّه أولًا.	Yalnızca {0} dakika veya daha kısa sesler ayrılabilir. Önce kırp.
-تم فصل الكلام عن الموسيقى. بقي لك {0} من {1}.	Konuşma ve müzik ayrıldı. Kalan: {0}/{1}.
-فصل الكلام عن الموسيقى: 10 مرات كل 30 يومًا	Konuşmayı müzikten ayırma: 30 günde 10 kez
+فصل الكلام عن الموسيقى: 15 مرة كل 30 يومًا	Konuşmayı müzikten ayırma: 30 günde 15 kez
+حاول لاحقًا.	Daha sonra tekrar dene.
+دفعة واحدة، وPro Max لك للأبد.	Bir kez öde, Pro Max sonsuza dek senin.
+Pro Max ينتهي: للأبد.	Pro Max biter: asla.
+المزيد من رياكشنات المكتبة	Kütüphaneden daha fazla tepki
+شكل المقطع	Klip düzeni
+شاشة مع تشويش	Bulanık arka plan üstünde ekran
+تكبير وقص الجوانب	Yakınlaştır ve yanları kırp
+اسحب الصورة لاختيار الجزء الظاهر منها.	Görünecek bölümü seçmek için resmi sürükle.
+ترجمة المقطع	Altyazı
+تُكتب بنفس لغة الكلام في المقطع.	Klipteki konuşmayla aynı dilde yazılır.
+جارٍ كتابة الترجمة…	Altyazı yazılıyor…
+تعذّر كتابة الترجمة. جرّب من جديد أو احفظ المقطع بدونها.	Altyazı yazılamadı. Tekrar dene ya da klibi altyazısız kaydet.
+لم نسمع كلامًا في هذا المقطع.	Bu klipte konuşma duyulmadı.
+ترجمة المقاطع بلغة الكلام نفسها	Konuşulan dilde klip altyazısı
+فصل الكلام عن الموسيقى 60 مرة كل 30 يومًا.	Ses ve müziği ayırma: her 30 günde 60 kez.

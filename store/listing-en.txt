@@ -1,0 +1,54 @@
+﻿==================== Product name ====================
+Jesse Mode
+
+==================== Description ====================
+Jesse Mode puts everything a gamer or streamer needs for sound in one app:
+
+• Live voice changer: robot, monster, ghost, chipmunk and dozens more. Tune any voice with sliders and save it under your own name. It works in Discord and games.
+• One-click reactions: a ready-made sound library, plus drag in your own files. Your friends hear them and so do you, and every sound can have a hotkey.
+• Per-app mixer: Game, Chat, Media and Aux channels. Drag any app to its channel and set its volume, output device and ChatMix.
+• Crystal-clear mic: AI noise cancellation, ready-made clarity presets (Balanced, Broadcast, Clarity, Deep Voice, Less Nasal), EQ, gate and compressor, with a live measurement of how clear your voice is before and after cleaning.
+• Moments and recording: record the screen, save the last two minutes of play with one key, and take screenshots.
+• Hotkeys that work inside games and while the app is minimized.
+
+No ads.
+
+FREE VERSION AND ITS LIMITS
+Jesse Mode is free to use with no time limit. The free version is limited to:
+• Screen recording and Moments up to 720p and 60 FPS.
+• 4 reactions on the wheel.
+• 30 reactions from the library (your own files are unlimited).
+• One Sound (edit and merge sounds) is free, and projects are saved. Downloading the sound, turning video into audio, and splitting voice from music need Pro.
+• Last word, publishing clips and video editing are not available without Pro.
+
+JESSE MODE PRO (OPTIONAL PURCHASE)
+Pro removes all the limits above and adds Clip to post (the screen over a blur, or zoomed in with the sides cropped) with captions written in the same language as the speech. With Pro you can split voice from music 15 times every 30 days, up to 5 minutes per sound. $3.25 per month or $9.25 per year. Pro Max is $19.25 once, for life, and splits voice from music 60 times every 30 days. The price may differ by country and is shown before you pay. Pro is bought outside the Microsoft Store, through Paddle, and needs signing in with a Google or Microsoft account. Monthly and yearly plans renew automatically until you cancel in Settings. You can get a full refund within 7 days of paying.
+
+NO FREE TRIAL
+There is no time-limited trial of Pro: you are charged when you buy it, and the free version never expires. If you cancel Pro or it ends, the app returns to the free limits listed above. Your saved recordings and sounds stay on your computer.
+
+==================== What's new in this version ====================
+- Clip to post now has two looks: the screen over a blur at the top and bottom, or the screen zoomed in with the sides cropped (drag the picture to choose which part shows).
+- Clip captions: the words spoken in the clip are written in the same language and shown on the video (Pro).
+- A new plan called Pro Max (pay once): split voice from music 60 times every 30 days; monthly and yearly Pro give 15.
+- Free plan: you can now add up to 30 sounds from the library.
+- Daily limits on sending sounds to the library (20) and on problem reports (3); when a limit is reached you just see "Try again later".
+- Small fixes and improvements.
+
+==================== Product features: one line in each box ====================
+Live voice changer for games and Discord
+Reaction soundboard with hotkeys
+Reactions wheel over your game
+Trim clips and make them ready for TikTok and Reels
+Adjustable crosshair
+Per-app volume mixer with ChatMix
+AI microphone noise cancellation
+Screen recording and instant replay
+Light and dark mode, 16 interface languages
+
+==================== Keywords: one line for each ====================
+voice changer
+soundboard
+mixer
+noise cancellation
+screen recorder

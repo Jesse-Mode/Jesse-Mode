@@ -84,7 +84,7 @@ namespace JesseMode
         bool ProRoomLib()
         {
             if (Pro.LibRoom(st.UserSounds.Count(x => x.From != null), Pro.On)) return true;
-            ProLocked(string.Format(L.T("أكثر من {0} رياكشنات من المكتبة"), Pro.FreeLibSounds)); return false;
+            ProLocked(L.T("المزيد من رياكشنات المكتبة")); return false;
         }
         static Brush ProRed { get { var b = new SolidColorBrush(Color.FromRgb(0xE8, 0x00, 0x28)); b.Freeze(); return b; } }
         static Border ProTag(double size, bool locked = true)
@@ -171,8 +171,8 @@ namespace JesseMode
 
         // ---------- the payment window ----------
         static readonly string[] ProFeatures = {
-            "فيديو ولقطات بدقة أعلى من 720p وأسرع من 60 FPS", "صوت واحد: تنزيل الصوت وتحويل الفيديو إلى صوت", "فصل الكلام عن الموسيقى: 10 مرات كل 30 يومًا", "آخر كلمة",
-            "نشر المقاطع وتعديلها", "أكثر من 4 رياكشنات في العجلة", "أكثر من 5 رياكشنات من المكتبة" };
+            "فيديو ولقطات بدقة أعلى من 720p وأسرع من 60 FPS", "صوت واحد: تنزيل الصوت وتحويل الفيديو إلى صوت", "فصل الكلام عن الموسيقى: 15 مرة كل 30 يومًا", "آخر كلمة",
+            "نشر المقاطع وتعديلها", "ترجمة المقاطع بلغة الكلام نفسها", "أكثر من 4 رياكشنات في العجلة", "أكثر من 30 رياكشنًا من المكتبة" };
         int proTurn; // a newer window stops what an older one was waiting for
 
         TextBlock Line2(string s, double size, string color, double top) { return new TextBlock { Text = s, FontSize = size, Foreground = B(color), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, top, 0, 0) }; }
@@ -234,7 +234,7 @@ namespace JesseMode
         {
             int my = ++proTurn; var p = OpenOverlay(L.T("اختر باقتك")); p.Width = 580; string pick = "yearly";
             var row = new Grid { Margin = new Thickness(0, 0, 0, 14) }; var cards = new Dictionary<string, Button>();
-            string[] plans = { "monthly", "yearly", "lifetime" }; string[] names = { L.T("شهري"), L.T("سنوي"), L.T("مدى الحياة") };
+            string[] plans = { "monthly", "yearly", "lifetime" }; string[] names = { L.T("شهري"), L.T("سنوي"), "Pro Max" };
             Pro.Price[] price = { r.prices.monthly, r.prices.yearly, r.prices.lifetime }; string[] per = { L.T("كل شهر"), L.T("كل سنة"), L.T("مرة واحدة") };
             Action mark = null;
             for (int i = 0; i < 3; i++)
@@ -255,7 +255,7 @@ namespace JesseMode
                 foreach (var kv in cards) Lit(kv.Value, kv.Key == pick);
                 bool trial = pick != "lifetime" && r.trial;
                 note.Text = (trial ? string.Format(L.T("تجربة مجانية {0} أيام، مرة واحدة لكل حساب. تحتاج إلى إضافة طريقة دفع، ويُخصم المبلغ تلقائيًا بعد {0} أيام إن لم تلغِ قبلها. إن لم يتم الدفع تُلغى الباقة."), r.trialDays) + "\n" : "")
-                    + (pick == "lifetime" ? L.T("دفعة واحدة، وPro لك للأبد.") : L.T("يتجدد الاشتراك تلقائيًا حتى تلغيه من الإعدادات."))
+                    + (pick == "lifetime" ? L.T("دفعة واحدة، وPro Max لك للأبد.") + " " + L.T("فصل الكلام عن الموسيقى 60 مرة كل 30 يومًا.") : L.T("يتجدد الاشتراك تلقائيًا حتى تلغيه من الإعدادات."))
                     + "\n" + string.Format(L.T("يمكنك الإلغاء واسترداد المبلغ كاملًا خلال {0} أيام من الدفع أو التجديد."), r.refundDays);
             };
             p.Children.Add(row); p.Children.Add(note); mark();
@@ -356,7 +356,8 @@ namespace JesseMode
         {
             var l = Pro.Now;
             if (!Pro.On) return L.T("أنت على الباقة المجانية.");
-            if (l.Plan == "lifetime" || l.End <= 0) return L.T("Pro ينتهي: للأبد.");
+            if (l.Plan == "lifetime") return L.T("Pro Max ينتهي: للأبد.");
+            if (l.End <= 0) return L.T("Pro ينتهي: للأبد.");
             if (l.Plan == "gift") return string.Format(L.T("Pro ينتهي في {0}."), Day(l.End)); // a gift is not called a gift: only its end
             if (l.Status == "trialing") return string.Format(L.T("تجربة مجانية حتى {0}، ثم يُخصم الاشتراك تلقائيًا."), Day(l.TrialEnd));
             return string.Format(l.Renews ? L.T("Pro {0}. يتجدد تلقائيًا في {1}.") : L.T("Pro {0}. ينتهي في {1} ولن يتجدد."), l.Plan == "yearly" ? L.T("سنوي") : L.T("شهري"), Day(l.End));
