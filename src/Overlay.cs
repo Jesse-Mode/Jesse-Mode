@@ -26,10 +26,20 @@ namespace JesseMode
         [DllImport("user32.dll")] static extern int SetWindowLong(IntPtr h, int i, int v);
         [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int w, int hh, uint f);
         [DllImport("user32.dll")] static extern bool SetWindowDisplayAffinity(IntPtr h, uint a);
+        // The floating windows (messages, the wheel, the small icon): kept out of recordings, unless the user asked to see Jesse Mode in them
+        static readonly List<IntPtr> quiet = new List<IntPtr>(); static bool inVideo;
+        static bool Hidden { get { return !inVideo && !Environment.GetCommandLineArgs().Contains("--show-overlays"); } }
         public static void Quiet(Window w, bool clickThrough)
         {
             var h = new WindowInteropHelper(w).Handle; SetWindowLong(h, -20, GetWindowLong(h, -20) | 0x08000000 | 0x80 | (clickThrough ? 0x20 : 0));
-            if (!Environment.GetCommandLineArgs().Contains("--show-overlays")) SetWindowDisplayAffinity(h, 0x11); // not part of recordings
+            lock (quiet) quiet.Add(h); w.Closed += delegate { lock (quiet) quiet.Remove(h); };
+            SetWindowDisplayAffinity(h, Hidden ? 0x11u : 0u); // not part of recordings
+        }
+        // On while a recording runs and the user chose to show Jesse Mode in it: every floating window, the open ones too, can be seen by the recorder
+        public static void InVideo(bool on)
+        {
+            if (inVideo == on) return; inVideo = on; IntPtr[] all; lock (quiet) all = quiet.ToArray();
+            foreach (var h in all) SetWindowDisplayAffinity(h, Hidden ? 0x11u : 0u);
         }
         public static void Through(Window w, bool on) { var h = new WindowInteropHelper(w).Handle; int s = GetWindowLong(h, -20); SetWindowLong(h, -20, on ? s | 0x20 : s & ~0x20); }
         public static void Top(IntPtr h) { SetWindowPos(h, new IntPtr(-1), 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010); }

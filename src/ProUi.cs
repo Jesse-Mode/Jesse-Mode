@@ -87,9 +87,11 @@ namespace JesseMode
             ProLocked(L.T("المزيد من رياكشنات المكتبة")); return false;
         }
         static Brush ProRed { get { var b = new SolidColorBrush(Color.FromRgb(0xE8, 0x00, 0x28)); b.Freeze(); return b; } }
+        // What the badge says about the plan: PRO MAX for the one-time plan, PRO for the rest
+        static string ProName { get { return Pro.IsMax ? "PRO MAX" : "PRO"; } }
         static Border ProTag(double size, bool locked = true)
         {
-            var t = new TextBlock { Text = locked ? GLock + " PRO" : "PRO", FontSize = size, FontWeight = FontWeights.Bold, Foreground = Brushes.White, FlowDirection = FlowDirection.LeftToRight };
+            var t = new TextBlock { Text = locked ? GLock + " PRO" : ProName, FontSize = size, FontWeight = FontWeights.Bold, Foreground = Brushes.White, FlowDirection = FlowDirection.LeftToRight };
             TextOptions.SetTextFormattingMode(t, TextFormattingMode.Display); t.FontFamily = new FontFamily("Segoe UI, Segoe MDL2 Assets");
             return new Border { Background = ProRed, CornerRadius = new CornerRadius(8), Padding = new Thickness(6, 1, 6, 1), Child = t, IsHitTestVisible = false };
         }
@@ -375,7 +377,7 @@ namespace JesseMode
         }
         void ProPart(Panel p)
         {
-            var head = new StackPanel { Orientation = Orientation.Horizontal }; head.Children.Add(new TextBlock { Style = S("H2"), Text = L.Name + " Pro" }); p.Children.Add(head);
+            var head = new StackPanel { Orientation = Orientation.Horizontal }; head.Children.Add(new TextBlock { Style = S("H2"), Text = L.Name + (Pro.IsMax ? " Pro Max" : " Pro") }); p.Children.Add(head);
             if (!Pro.Ready) { p.Children.Add(Note(L.T("الاشتراك غير مجهّز بعد في هذه النسخة."), S("Sub"))); return; }
             var l = Pro.Now; bool on = Pro.On;
             if (on) { var tag = ProTag(10, false); tag.Margin = new Thickness(10, 0, 0, 0); tag.VerticalAlignment = VerticalAlignment.Center; head.Children.Add(tag); }

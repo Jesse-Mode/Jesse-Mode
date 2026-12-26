@@ -162,6 +162,15 @@ namespace JesseMode
                     ok(made && before != "white" && during == "white" && between != "white" && later != "white", "captions: shown only while the phrase runs (" + before + ", " + during + ", " + between + ", " + later + ")");
                 }
                 ok(drawn.Count == 2 && drawn[0] == "hello" && drawn[1] == "bye", "captions: each phrase is drawn once (" + string.Join("|", drawn) + ")");
+                // moved up: the picture is at the new place and no longer at the old one
+                string up = Path.Combine(dir, "capsup 9x16.mp4"); double yUp = 0.2; var cu = Captions.Place(yUp);
+                bool madeUp = Vertical.Make(src, up, 0, 3, null, 0, 0, delegate { }, delegate { return false; }, false, 0.5, caps, delegate(string text) { return white; }, yUp);
+                using (var gu = Gpu.ForFiles()) using (var ru = new VideoReader(gu, up))
+                {
+                    IntPtr tex; long t; ru.Seek((long)(1.0 * 1e7)); string nw = "?", old = "?";
+                    if (ru.Next(out tex, out t)) { nw = Pixel(gu, tex, ru.W, ru.H, (cu.L + cu.R) / 2, (cu.T + cu.B) / 2); old = Pixel(gu, tex, ru.W, ru.H, cx, cy); }
+                    ok(madeUp && nw == "white" && old != "white" && cu.T < cp.T, "captions: dragged up they are drawn higher (" + nw + ", " + old + ")");
+                }
                 string bad = Path.Combine(dir, "badcaps 9x16.mp4");
                 ok(Vertical.Make(src, bad, 0, 3, null, 0, 0, delegate { }, delegate { return false; }, false, 0.5, caps, delegate(string text) { return new byte[10]; }), "captions: a picture of the wrong size is left out, the clip is still made");
             }

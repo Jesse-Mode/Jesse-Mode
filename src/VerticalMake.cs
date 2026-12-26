@@ -13,7 +13,7 @@ namespace JesseMode
         // fill: the game zoomed to fill the whole screen, the sides cut (cropX: 0 left .. 1 right shows which part stays); otherwise the whole game over a blurred copy.
         // caps, draw: the captions (their times from the clip's start) and what turns one into a Captions.W x Captions.H premultiplied BGRA picture.
         public static bool Make(string src, string dst, double a, double b, byte[] mark, int markW, int markH, Action<double> progress, Func<bool> cancelled,
-            bool fill = false, double cropX = 0.5, System.Collections.Generic.IList<Captions.Phrase> caps = null, Func<string, byte[]> draw = null)
+            bool fill = false, double cropX = 0.5, System.Collections.Generic.IList<Captions.Phrase> caps = null, Func<string, byte[]> draw = null, double capY = -1)
         {
             float[] snd = null; try { snd = Decoder.LoadPart(src, a, b); } catch (Exception) { } // only the part kept; no sound: a silent clip
             bool hasSound = snd != null && snd.Length >= 2, done = false;
@@ -26,7 +26,7 @@ namespace JesseMode
                 down = new Scaler(g, tw, th, false, r.W, r.H); blur = new Scaler(g, W, H, false, tw, th); fit = new Scaler(g, W, H, false, r.W, r.H);
                 RectI whole = new RectI { R = r.W, B = r.H }, full = new RectI { R = W, B = H }, cover = Cover(tw, th), at = Fit(r.W, r.H), mr = new RectI();
                 if (mark != null) { mr = Mark(markW, markH); stage = g.NewTex(markW, markH, 87, 3, 0, 0x30000, 0); }
-                RectI crop = Crop(r.W, r.H, cropX), cp = Captions.Place(); bool words = caps != null && caps.Count > 0 && draw != null; int ci = 0; string shown = null; byte[] cpic = null;
+                RectI crop = Crop(r.W, r.H, cropX), cp = capY < 0 ? Captions.Place() : Captions.Place(capY); bool words = caps != null && caps.Count > 0 && draw != null; int ci = 0; string shown = null; byte[] cpic = null;
                 if (words) capStage = g.NewTex(Captions.W, Captions.H, 87, 3, 0, 0x30000, 0);
 
                 int fps = OutFps(r.Fps); long slot = -1;

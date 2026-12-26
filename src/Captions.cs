@@ -14,7 +14,10 @@ namespace JesseMode
 
         public class Phrase { public double S, E; public string T; }
 
-        public static RectI Place() { int l = (Vertical.W - W) / 2, b = Vertical.H - Bottom; return new RectI { L = l, T = b - H, R = l + W, B = b }; }
+        // Where the picture goes: y is the middle of it as a part of the clip's height (0 top .. 1 bottom), kept inside the clip. The user drags it up or down.
+        public static readonly double DefaultY = (Vertical.H - Bottom - H / 2.0) / Vertical.H;
+        public static RectI Place(double y) { int l = (Vertical.W - W) / 2, t = (int)Math.Round(Math.Max(0, Math.Min(1, y)) * Vertical.H - H / 2.0); t = Math.Max(0, Math.Min(Vertical.H - H, t)); return new RectI { L = l, T = t, R = l + W, B = t + H }; }
+        public static RectI Place() { return Place(DefaultY); }
 
         static bool Cjk(char c) { return (c >= 0x2E80 && c <= 0xA4CF) || (c >= 0xAC00 && c <= 0xD7AF) || (c >= 0xF900 && c <= 0xFAFF) || (c >= 0xFF00 && c <= 0xFFEF); }
         // Arabic, Hebrew and the like: the first letter that has a direction decides

@@ -235,6 +235,8 @@ namespace JesseMode
                 Ok(inOrder && Math.Abs(cs[0].S) < 1e-9 && Math.Abs(cs[1].E - 4) < 0.4 && cs[cs.Count - 1].E <= 12.0001, "captions: lines follow each other without overlap, and stay inside the clip");
                 var one = Captions.Split(new[] { new Pro.CaptionSeg { s = 10, e = 99, t = "last one" } }, 12); Ok(one.Count == 1 && one[0].E == 12, "captions: the last line stops where the clip stops");
                 var cjk = Captions.Split(new[] { new Pro.CaptionSeg { s = 0, e = 6, t = "今天我们来看看这个游戏里最厉害的一个操作，你一定想不到。" } }, 10); Ok(cjk.Count >= 2 && cjk.TrueForAll(x => x.T.Length <= 14), "captions: a language without spaces is cut by letters (" + cjk.Count + ")");
+                RectI cpA = Captions.Place(0), cpB = Captions.Place(1), cpC = Captions.Place(Captions.DefaultY), cpD = Captions.Place(5);
+                Ok(cpA.T == 0 && cpB.B == Vertical.H && cpC.B == Vertical.H - Captions.Bottom && cpD.B == Vertical.H && cpC.B - cpC.T == Captions.H, "captions: the place stays inside the clip, the default is where it was (" + cpA.T + ", " + cpB.B + ", " + cpC.B + ")");
                 Ok(Captions.IsRtl("مرحبا بكم") && Captions.IsRtl("123 שלום") && !Captions.IsRtl("Hello مرحبا") && !Captions.IsRtl("") && !Captions.IsRtl("你好"), "captions: Arabic and Hebrew are written right to left");
                 var cr = Vertical.Crop(1280, 720, 0); var cm = Vertical.Crop(1280, 720, 0.5); var cl = Vertical.Crop(1280, 720, 1); var cn = Vertical.Crop(1080, 1920, 0.2);
                 Ok(cr.L == 0 && cr.R == 405 && cm.L == 438 && cm.R == 843 && cl.L == 875 && cl.R == 1280 && cr.T == 0 && cr.B == 720, "zoom: the part that stays at the left, middle and right edge (" + cr.L + "-" + cr.R + ", " + cm.L + "-" + cm.R + ", " + cl.L + "-" + cl.R + ")");

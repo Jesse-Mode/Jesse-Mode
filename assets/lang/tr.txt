@@ -809,7 +809,6 @@ Pro {0}. ينتهي في {1} ولن يتجدد.	Pro {0}. {1} tarihinde biter, ye
 الفيديو أقصر من ثانية	Video bir saniyeden kısa
 اختر تسجيلًا للمقطع	Klip için bir kayıt seç
 اختر لقطة للمقطع	Klip için bir an seç
-اختر لقطة واصنع منها مقطعًا طوليًا جاهزًا لتيك توك وريلز وشورتس.	Bir an seç ve TikTok, Reels, Shorts için hazır dikey klibe çevir.
 لا توجد لقطات فيديو بعد. شغّل المقتطفات، ثم العب أو اضغط «احفظ اللقطة الآن».	Henüz video an yok. Anlar'ı açıp oyna veya “Anı şimdi kaydet”e bas.
 مقطع للنشر	Paylaşılacak klip
 احفظ المقطع	Klibi kaydet
@@ -1200,3 +1199,5 @@ Pro Max ينتهي: للأبد.	Pro Max biter: asla.
 لم نسمع كلامًا في هذا المقطع.	Bu klipte konuşma duyulmadı.
 ترجمة المقاطع بلغة الكلام نفسها	Konuşulan dilde klip altyazısı
 فصل الكلام عن الموسيقى 60 مرة كل 30 يومًا.	Ses ve müziği ayırma: her 30 günde 60 kez.
+إظهار Jesse Mode في التسجيل	Kayıtta Jesse Mode’u göster
+اسحب الترجمة في الصورة لأعلى أو لأسفل لتحدد مكانها.	Altyazıyı yerini seçmek için görüntüde yukarı veya aşağı sürükle.

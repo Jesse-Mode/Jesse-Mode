@@ -809,7 +809,6 @@ Pro {0}. ينتهي في {1} ولن يتجدد.	Pro {0}. Endet am {1} ohne Verl�
 الفيديو أقصر من ثانية	Das Video ist kürzer als eine Sekunde
 اختر تسجيلًا للمقطع	Aufnahme für den Clip wählen
 اختر لقطة للمقطع	Moment für den Clip wählen
-اختر لقطة واصنع منها مقطعًا طوليًا جاهزًا لتيك توك وريلز وشورتس.	Wähle einen Moment und mach daraus einen Hochkant-Clip für TikTok, Reels und Shorts.
 لا توجد لقطات فيديو بعد. شغّل المقتطفات، ثم العب أو اضغط «احفظ اللقطة الآن».	Noch keine Video-Momente. Schalte Momente ein und spiele, oder drücke „Moment jetzt speichern“.
 مقطع للنشر	Clip zum Posten
 احفظ المقطع	Clip speichern
@@ -1200,3 +1199,5 @@ Pro Max ينتهي: للأبد.	Pro Max endet: nie.
 لم نسمع كلامًا في هذا المقطع.	In diesem Clip war keine Sprache zu hören.
 ترجمة المقاطع بلغة الكلام نفسها	Clip-Untertitel in der gesprochenen Sprache
 فصل الكلام عن الموسيقى 60 مرة كل 30 يومًا.	Stimme von Musik trennen: 60-mal alle 30 Tage.
+إظهار Jesse Mode في التسجيل	Jesse Mode in der Aufnahme zeigen
+اسحب الترجمة في الصورة لأعلى أو لأسفل لتحدد مكانها.	Ziehe die Untertitel im Bild nach oben oder unten, um ihren Platz zu wählen.

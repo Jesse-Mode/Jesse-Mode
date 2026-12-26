@@ -809,7 +809,6 @@ Pro {0}. ينتهي في {1} ولن يتجدد.	Pro {0}. Kończy się {1} bez od
 الفيديو أقصر من ثانية	Film jest krótszy niż sekunda
 اختر تسجيلًا للمقطع	Wybierz nagranie na klip
 اختر لقطة للمقطع	Wybierz moment na klip
-اختر لقطة واصنع منها مقطعًا طوليًا جاهزًا لتيك توك وريلز وشورتس.	Wybierz moment i zrób z niego pionowy klip na TikTok, Reels i Shorts.
 لا توجد لقطات فيديو بعد. شغّل المقتطفات، ثم العب أو اضغط «احفظ اللقطة الآن».	Brak momentów wideo. Włącz Momenty i graj albo naciśnij „Zapisz moment teraz”.
 مقطع للنشر	Klip do publikacji
 احفظ المقطع	Zapisz klip
@@ -1200,3 +1199,5 @@ Pro Max ينتهي: للأبد.	Koniec Pro Max: nigdy.
 لم نسمع كلامًا في هذا المقطع.	W tym klipie nie słychać mowy.
 ترجمة المقاطع بلغة الكلام نفسها	Napisy do klipów w języku mowy
 فصل الكلام عن الموسيقى 60 مرة كل 30 يومًا.	Rozdzielanie głosu i muzyki: 60 razy co 30 dni.
+إظهار Jesse Mode في التسجيل	Pokaż Jesse Mode w nagraniu
+اسحب الترجمة في الصورة لأعلى أو لأسفل لتحدد مكانها.	Przeciągnij napisy na obrazie w górę lub w dół, aby wybrać ich miejsce.

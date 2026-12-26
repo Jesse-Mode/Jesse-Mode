@@ -53,6 +53,16 @@ namespace JesseMode
                 front.Stretch = Stretch.Fill; front.Height = 384; front.Width = 384 * aspect; front.HorizontalAlignment = HorizontalAlignment.Left; front.Margin = new Thickness(-(front.Width - 216) * cropX, 0, 0, 0);
                 box.Cursor = Cursors.SizeWE; shapeHint.Visibility = Visibility.Visible;
             };
+            // the captions: a sample line sits on the preview where they will be drawn; drag it up or down (capY: the middle of the line as a part of the clip's height)
+            double capY = Captions.DefaultY; const double Sc = 216.0 / Vertical.W; // the preview is the clip at this scale
+            var capSample = new Border { Height = Captions.H * Sc, Width = Captions.W * Sc, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Top, Background = new SolidColorBrush(Color.FromArgb(70, 255, 255, 255)), BorderBrush = Brushes.White, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(3), Cursor = Cursors.SizeNS, Visibility = Visibility.Collapsed,
+                Child = new TextBlock { Text = L.T("ترجمة المقطع"), Foreground = Brushes.White, FontWeight = FontWeights.Bold, FontSize = 58 * Sc, TextAlignment = TextAlignment.Center, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, 0, 12 * Sc), Effect = new DropShadowEffect { BlurRadius = 3, ShadowDepth = 0, Color = Colors.Black, Opacity = 1 } } };
+            Action placeSample = delegate { var r = Captions.Place(capY); capSample.Margin = new Thickness(0, r.T * Sc, 0, 0); };
+            placeSample(); box.Children.Add(capSample);
+            bool dragging = false; double dragFrom = 0, dragY = 0;
+            capSample.MouseLeftButtonDown += delegate(object s0, MouseButtonEventArgs e0) { dragging = true; dragFrom = e0.GetPosition(box).Y; dragY = capY; capSample.CaptureMouse(); e0.Handled = true; };
+            capSample.MouseMove += delegate(object s0, MouseEventArgs e0) { if (!dragging) return; capY = Math.Max(0, Math.Min(1, dragY + (e0.GetPosition(box).Y - dragFrom) / box.Height)); placeSample(); };
+            capSample.MouseLeftButtonUp += delegate { dragging = false; capSample.ReleaseMouseCapture(); };
             bool sliding = false; double slideFrom = 0, slideCrop = 0;
             box.MouseLeftButtonDown += delegate(object s0, MouseButtonEventArgs e0) { if (!fill || box.Cursor == null) return; sliding = true; slideFrom = e0.GetPosition(box).X; slideCrop = cropX; box.CaptureMouse(); };
             box.MouseMove += delegate(object s0, MouseEventArgs e0) { if (!sliding) return; double span = front.Width - 216; if (span < 1) return; cropX = Math.Max(0, Math.Min(1, slideCrop - (e0.GetPosition(box).X - slideFrom) / span)); applyShape(); };
@@ -60,8 +70,9 @@ namespace JesseMode
             right.Children.Add(new TextBlock { Style = S("Sub"), Text = L.T("شكل المقطع"), Margin = new Thickness(0, 0, 0, 6) });
             right.Children.Add(Seg(new[] { L.T("شاشة مع تشويش"), L.T("تكبير وقص الجوانب") }, 0, delegate(int i) { fill = i == 1; applyShape(); }));
             right.Children.Add(shapeHint);
-            var words = Tick(L.T("ترجمة المقطع"), false, delegate(bool on) { wantWords = on; }); words.Margin = new Thickness(0, 6, 0, 2); right.Children.Add(words);
-            right.Children.Add(new TextBlock { Style = S("Sub"), TextWrapping = TextWrapping.Wrap, Text = L.T("تُكتب بنفس لغة الكلام في المقطع."), Margin = new Thickness(0, 0, 0, 14) });
+            var wordsHint = new TextBlock { Style = S("Sub"), TextWrapping = TextWrapping.Wrap, Text = L.T("تُكتب بنفس لغة الكلام في المقطع."), Margin = new Thickness(0, 0, 0, 14) };
+            var words = Tick(L.T("ترجمة المقطع"), false, delegate(bool on) { wantWords = on; capSample.Visibility = on ? Visibility.Visible : Visibility.Collapsed; wordsHint.Text = on ? L.T("تُكتب بنفس لغة الكلام في المقطع.") + " " + L.T("اسحب الترجمة في الصورة لأعلى أو لأسفل لتحدد مكانها.") : L.T("تُكتب بنفس لغة الكلام في المقطع."); }); words.Margin = new Thickness(0, 6, 0, 2); right.Children.Add(words);
+            right.Children.Add(wordsHint);
             var play = new Button { Content = "▶  " + L.T("تجربة"), MinWidth = 110, HorizontalAlignment = HorizontalAlignment.Left, IsEnabled = false }; right.Children.Add(play);
             var say = new TextBlock { Style = S("Sub"), TextWrapping = TextWrapping.Wrap, Foreground = B("RedHi"), Margin = new Thickness(0, 12, 0, 0), Visibility = Visibility.Collapsed }; right.Children.Add(say);
             var bar = new ProgressBar { Height = 8, Maximum = 1, Margin = new Thickness(0, 16, 0, 0), Visibility = Visibility.Collapsed }; right.Children.Add(bar);
@@ -96,6 +107,7 @@ namespace JesseMode
                 media = false; play.Visibility = Visibility.Collapsed; box.Children.Clear();
                 var pic = Thumb.Get(path);
                 if (pic != null) { box.Children.Add(new Image { Source = pic, Stretch = Stretch.UniformToFill, Effect = new BlurEffect { Radius = 30 } }); box.Children.Add(new Image { Source = pic, Stretch = Stretch.Uniform }); }
+                box.Children.Add(capSample);
             };
             front.MediaOpened += delegate { front.Play(); front.Pause(); back.Play(); back.Pause(); seek(wave.A * len); };
             var uri = new Uri(path); front.Source = uri; back.Source = uri; front.Pause(); back.Pause(); // a Manual player opens the file only when asked to play or pause: this shows the first picture
@@ -112,7 +124,7 @@ namespace JesseMode
                 var doing = new TextBlock { Style = S("Sub"), Text = L.T("جارٍ صنع المقطع…"), Margin = new Thickness(0, 8, 0, 0) };
                 right.Children.Add(doing); right.Children.Add(stopB); stopB.Click += delegate { cancel = true; };
                 double a = Math.Round(wave.A * len, 3), b = Math.Round(wave.B * len, 3); string dst = Vertical.OutName(path);
-                bool zoom = fill, withWords = wantWords; double cx = cropX; words.IsEnabled = false;
+                bool zoom = fill, withWords = wantWords; double cx = cropX, cyy = capY; words.IsEnabled = false;
                 Task.Run(delegate
                 {
                     string err = null; bool ok = false, noWords = false, writing = false;
@@ -125,7 +137,7 @@ namespace JesseMode
                             list = CaptionsFor(path, a, b, delegate { return cancel || exiting; }); noWords = list == null;
                             writing = false; Ui(delegate { bar.IsIndeterminate = false; doing.Text = L.T("جارٍ صنع المقطع…"); });
                         }
-                        ok = Vertical.Make(path, dst, a, b, null, 0, 0, delegate(double f) { Ui(delegate { bar.Value = f; }); }, delegate { return cancel || exiting; }, zoom, cx, list, CaptionPicture);
+                        ok = Vertical.Make(path, dst, a, b, null, 0, 0, delegate(double f) { Ui(delegate { bar.Value = f; }); }, delegate { return cancel || exiting; }, zoom, cx, list, CaptionPicture, cyy);
                     }
                     catch (ProException e) { err = writing ? CaptionError(e) : L.T("تعذّر صنع المقطع: ") + e.Message; }
                     catch (OperationCanceledException) { }

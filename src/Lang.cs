@@ -899,7 +899,7 @@ namespace JesseMode
             "تكبير وقص الجوانب", "Zoom in and crop the sides",
             "اسحب الصورة لاختيار الجزء الظاهر منها.", "Drag the picture to choose which part shows.",
             "ترجمة المقطع", "Captions",
-            "تُكتب بنفس لغة الكلام في المقطع.", "Written in the same language as the speech in the clip.",
+            "إظهار Jesse Mode في التسجيل", "Show Jesse Mode in the recording", "اسحب الترجمة في الصورة لأعلى أو لأسفل لتحدد مكانها.", "Drag the captions in the picture up or down to choose where they go.", "تُكتب بنفس لغة الكلام في المقطع.", "Written in the same language as the speech in the clip.",
             "جارٍ كتابة الترجمة…", "Writing the captions…",
             "تعذّر كتابة الترجمة. جرّب من جديد أو احفظ المقطع بدونها.", "Couldn't write the captions. Try again, or save the clip without them.",
             "لم نسمع كلامًا في هذا المقطع.", "No speech was heard in this clip.",
@@ -920,7 +920,7 @@ namespace JesseMode
             // the sound editor, the mini player, sharing
             "اختر تسجيلًا للمقطع", "Choose a recording for the clip",
             // the sound editor, the mini player, sharing
-            "اختر لقطة للمقطع", "Choose a moment for the clip", "اختر لقطة واصنع منها مقطعًا طوليًا جاهزًا لتيك توك وريلز وشورتس.", "Pick a moment and turn it into a vertical clip ready for TikTok, Reels and Shorts.", "لا توجد لقطات فيديو بعد. شغّل المقتطفات، ثم العب أو اضغط «احفظ اللقطة الآن».", "No video moments yet. Turn on Moments, then play or press “Save the moment now”.",
+            "اختر لقطة للمقطع", "Choose a moment for the clip", "لا توجد لقطات فيديو بعد. شغّل المقتطفات، ثم العب أو اضغط «احفظ اللقطة الآن».", "No video moments yet. Turn on Moments, then play or press “Save the moment now”.",
             // the sound editor, the mini player, sharing
             "مقطع للنشر", "Clip to post", "احفظ المقطع", "Save the clip", "المقطع جاهز", "The clip is ready", "جارٍ صنع المقطع…", "Making the clip…", "تعذّر صنع المقطع: ", "Couldn't make the clip: ", "العلامة تختفي مع Pro", "The watermark goes away with Pro", "المدة القصوى 3 دقائق", "3 minutes at most", "هذا الملف قيد التسجيل الآن", "This file is being recorded now", "المقطع أقصر من 3 ثوانٍ", "The video is shorter than 3 seconds",
             // the sound editor, the mini player, sharing

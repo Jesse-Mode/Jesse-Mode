@@ -809,7 +809,6 @@ Pro {0}. ينتهي في {1} ولن يتجدد.	Pro {0}. Termina el {1} y no se 
 الفيديو أقصر من ثانية	El vídeo dura menos de un segundo
 اختر تسجيلًا للمقطع	Elige una grabación para el clip
 اختر لقطة للمقطع	Elige un momento para el clip
-اختر لقطة واصنع منها مقطعًا طوليًا جاهزًا لتيك توك وريلز وشورتس.	Elige un momento y conviértelo en un clip vertical listo para TikTok, Reels y Shorts.
 لا توجد لقطات فيديو بعد. شغّل المقتطفات، ثم العب أو اضغط «احفظ اللقطة الآن».	Aún no hay momentos en vídeo. Activa Momentos y juega, o pulsa «Guardar el momento ahora».
 مقطع للنشر	Clip para publicar
 احفظ المقطع	Guardar el clip
@@ -1200,3 +1199,5 @@ Pro Max ينتهي: للأبد.	Pro Max termina: nunca.
 لم نسمع كلامًا في هذا المقطع.	No se oyó ninguna voz en este clip.
 ترجمة المقاطع بلغة الكلام نفسها	Subtítulos de clips en el idioma hablado
 فصل الكلام عن الموسيقى 60 مرة كل 30 يومًا.	Separar voz y música: 60 veces cada 30 días.
+إظهار Jesse Mode في التسجيل	Mostrar Jesse Mode en la grabación
+اسحب الترجمة في الصورة لأعلى أو لأسفل لتحدد مكانها.	Arrastra los subtítulos en la imagen hacia arriba o abajo para elegir su lugar.

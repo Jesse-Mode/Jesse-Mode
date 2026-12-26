@@ -252,8 +252,8 @@ namespace JesseMode
             const string noMom = "لا توجد لقطات فيديو بعد. شغّل المقتطفات، ثم العب أو اضغط «احفظ اللقطة الآن».";
             var clipBig = BigButton("", "مقطع للنشر", delegate { ClipPicker("اختر لقطة للمقطع", st.Mom.Folder("Moments"), noMom, ClipDialog); });
             var editBig = BigButton("", "تعديل", delegate { ClipPicker("اختر لقطة للتعديل", st.Mom.Folder("Moments"), noMom, EditDialog); }); editBig.Margin = new Thickness(8, 0, 0, 0);
-            var bar = new WrapPanel { VerticalAlignment = VerticalAlignment.Center }; bar.Children.Add(clipBig); bar.Children.Add(editBig);
-            bar.Children.Add(new TextBlock { Style = S("Sub"), Text = L.T("اختر لقطة واصنع منها مقطعًا طوليًا جاهزًا لتيك توك وريلز وشورتس."), Margin = new Thickness(18, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap });
+            // the two buttons at the far end, like the Record page: beside the round «؟» of the page, not under it
+            editBig.Margin = new Thickness(8, 0, 28, 0); var bar = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center }; bar.Children.Add(clipBig); bar.Children.Add(editBig);
             var panel = new Cut { Background = B("Panel"), BorderBrush = B("Line"), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(14), Padding = new Thickness(16, 12, 16, 12), Margin = new Thickness(0, 4, 8, 12), Child = bar };
             Grid.SetRow(panel, 1); F<Grid>("PgMoments").Children.Add(panel);
         }
@@ -287,8 +287,11 @@ namespace JesseMode
             Action ch = delegate { Dirty(); };
             var bar = new WrapPanel { VerticalAlignment = VerticalAlignment.Center }; bar.Children.Add(recBig); bar.Children.Add(recPauseBtn);
             recBig.Margin = new Thickness(0, 4, 0, 4); recPauseBtn.Margin = new Thickness(8, 4, 0, 4); // room between rows when the toggles wrap
-            foreach (var t in new[] { Tick(L.T("تسجيل صوت الجهاز واللعبة"), st.Rec.Game, delegate(bool x) { st.Rec.Game = x; ch(); }), Tick(L.T("تسجيل المايك"), st.Rec.Mic, delegate(bool x) { st.Rec.Mic = x; ch(); }), Tick(L.T("إظهار مؤشر الفأرة"), st.Rec.Cursor, delegate(bool x) { st.Rec.Cursor = x; ch(); }) })
-            { t.Margin = new Thickness(18, 4, 0, 4); t.VerticalAlignment = VerticalAlignment.Center; bar.Children.Add(t); }
+            // after start and pause, four switches in two columns: the sound of the computer and the microphone, then the mouse and Jesse Mode itself
+            var tg = new Grid { Margin = new Thickness(18, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center }; tg.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto }); tg.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto }); tg.RowDefinitions.Add(new RowDefinition()); tg.RowDefinitions.Add(new RowDefinition());
+            var sw = new[] { Tick(L.T("تسجيل صوت الجهاز واللعبة"), st.Rec.Game, delegate(bool x) { st.Rec.Game = x; ch(); }), Tick(L.T("تسجيل المايك"), st.Rec.Mic, delegate(bool x) { st.Rec.Mic = x; ch(); }), Tick(L.T("إظهار مؤشر الفأرة"), st.Rec.Cursor, delegate(bool x) { st.Rec.Cursor = x; ch(); }), Tick(L.T("إظهار Jesse Mode في التسجيل"), st.Rec.Own, delegate(bool x) { st.Rec.Own = x; ch(); CapFaces(); }) };
+            for (int i = 0; i < sw.Length; i++) { sw[i].Margin = new Thickness(0, 3, 20, 3); sw[i].VerticalAlignment = VerticalAlignment.Center; Grid.SetColumn(sw[i], i / 2); Grid.SetRow(sw[i], i % 2); tg.Children.Add(sw[i]); }
+            bar.Children.Add(tg);
             const string noRec = "لا توجد تسجيلات بعد. اضغط «ابدأ التسجيل»."; // a 9:16 clip from a recording, or edit one
             var recClip = BigButton("", "مقطع للنشر", delegate { ClipPicker("اختر تسجيلًا للمقطع", st.Rec.Folder("Recordings"), noRec, ClipDialog); }); 
             var recEdit = BigButton("", "تعديل", delegate { ClipPicker("اختر تسجيلًا للتعديل", st.Rec.Folder("Recordings"), noRec, EditDialog); }); recEdit.Margin = new Thickness(8, 0, 28, 0); // beside the round «؟» of the page, not under it

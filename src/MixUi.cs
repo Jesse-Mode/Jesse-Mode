@@ -63,6 +63,7 @@ namespace JesseMode
             mixSaveBtn = new Button { Style = S("Primary"), MinWidth = 104, VerticalAlignment = VerticalAlignment.Center }; mixSaveBtn.Click += delegate { MixSave(); }; topActs.Children.Add(mixSaveBtn);
             Action face = delegate { mixSaveBtn.Content = WithLock("تنزيل"); MixToolsFace(); }; face(); proFaces.Add(face);
             topActs.Children.Insert(0, MixConvertButton()); // turn any clip into an MP3
+            if (L.En) { topActs.Children.Remove(mixAddBtn); topActs.Children.Insert(0, mixAddBtn); } // read right to left, + comes after Convert: in a left-to-right language it sits on the left of it (the Arabic order already puts it there)
             F<StackPanel>("MixHost").Children.Add(header);
 
             // the circles

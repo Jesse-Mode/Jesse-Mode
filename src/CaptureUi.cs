@@ -248,7 +248,7 @@ namespace JesseMode
         static string Span(long t) { var s = TimeSpan.FromTicks(t); return s.ToString(s.TotalHours >= 1 ? @"h\:mm\:ss" : @"mm\:ss", CultureInfo.InvariantCulture); }
         void CapFaces()
         {
-            if (recBig == null || momSwitch == null || exiting) return; bool on = rec != null;
+            if (recBig == null || momSwitch == null || exiting) return; bool on = rec != null; Float.InVideo(on && st.Rec.Own);
             if (!on) { recPrev.Visibility = Visibility.Collapsed; recBmp = null; recPrevImg.Source = null; } RecMidFace(); recTime.FontSize = on ? 40 : 76;
             recBig.Content = recCount != null ? L.T("إلغاء العد") + " ‎" + recLeft : recBusy ? L.T("لحظة…") : on ? L.T("إنهاء التسجيل") : L.T("ابدأ التسجيل"); recBig.IsEnabled = !recBusy; recPauseBtn.IsEnabled = on; recPauseBtn.Content = on && rec.Paused ? L.T("متابعة التسجيل") : L.T("إيقاف مؤقت");
             momSwitch.IsChecked = st.MomOn;

@@ -14,7 +14,7 @@ namespace JesseMode
     // Choices of one kind of video
     public class VideoSet
     {
-        public int Fps = 60, Quality = 2; public string Size = Best(Screens.MaxHeight()), Dir = ""; public bool Mic = true, Game = true, Cursor = true;
+        public int Fps = 60, Quality = 2; public string Size = Best(Screens.MaxHeight()), Dir = ""; public bool Mic = true, Game = true, Cursor = true, Own = false; // Own: Jesse Mode's own floating windows and messages are part of the recording
         public static readonly int ScreenHz = Screens.MaxHz(); // the fastest screen, as it is set now
         public static readonly int[] FpsList = Rates(ScreenHz); public static readonly string[] Sizes = { "2160", "1440", "1080", "720", "480" };
         // Only what this computer's screen shows: a 60 Hz screen has no more than 60 new pictures a second, a 300 Hz one has 300

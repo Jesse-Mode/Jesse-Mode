@@ -203,7 +203,9 @@ namespace JesseMode
             });
         }
         Border accTag;
-        static Border AccTag() { var t = ProTag(8, false); t.HorizontalAlignment = HorizontalAlignment.Center; t.VerticalAlignment = VerticalAlignment.Bottom; return t; }
+        static Border AccTag() { var t = ProTag(8, false); t.HorizontalAlignment = HorizontalAlignment.Center; t.VerticalAlignment = VerticalAlignment.Bottom; FitTag(t); return t; }
+        // PRO or PRO MAX under the picture; the longer one is a little smaller so the round button does not cut it
+        static void FitTag(Border t) { var x = (TextBlock)t.Child; x.Text = ProName; x.FontSize = Pro.IsMax ? 6.5 : 8; t.Padding = new Thickness(Pro.IsMax ? 3 : 6, 1, Pro.IsMax ? 3 : 6, 1); }
         void ShowAvatar()
         {
             var d = F<Disc>("AccDisc"); d.Source = null;
@@ -211,7 +213,7 @@ namespace JesseMode
             d.Visibility = d.Source == null ? Visibility.Collapsed : Visibility.Visible; F<System.Windows.Shapes.Ellipse>("AccGlow").Visibility = Pro.On ? Visibility.Visible : Visibility.Collapsed;
             var face = (Grid)F<Button>("BtnAccount").Content;
             if (accTag == null) { accTag = AccTag(); accTag.Margin = new Thickness(0, 0, 0, -6); face.Children.Add(accTag); }
-            accTag.Visibility = Pro.On ? Visibility.Visible : Visibility.Collapsed;
+            FitTag(accTag); accTag.Visibility = Pro.On ? Visibility.Visible : Visibility.Collapsed;
             F<TextBlock>("AccGlyph").Foreground = B(acc.SignedIn ? "RedHi" : "Dim"); F<Button>("BtnAccount").ToolTip = acc.SignedIn ? Me : L.T("تسجيل الدخول");
         }
         static TextBlock Note(string s, Style st) { return new TextBlock { Style = st, Text = s, FontSize = 13.5, Margin = new Thickness(0, 0, 0, 12) }; }
